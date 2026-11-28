@@ -11,6 +11,7 @@ export const ADMIN_SCREENS: { id: string; label: string; href?: string; fase?: s
   { id: "KIT", label: "Kit do SDM", href: "/admin/kit", grupo: "Operação" },
   { id: "AD08", label: "Acessos e webhooks", href: "/admin/acessos", grupo: "Operação" },
   { id: "AD05", label: "Aulas e trilhas", href: "/admin/aulas", grupo: "Operação" },
+  { id: "GRAV", label: "Gravação das aulas", href: "/admin/gravacao", grupo: "Operação" },
   { id: "SECRETO", label: "País Oculto", href: "/admin/pais-oculto", grupo: "Operação" },
   { id: "TIME", label: "Time do admin", href: "/admin/time", grupo: "Operação" },
   { id: "FLUXO", label: "Fluxo e textos", href: "/admin/fluxo", grupo: "Personalizar" },

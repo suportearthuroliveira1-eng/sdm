@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-28 · Gravação das aulas dentro do admin
+- Admin → **Gravação das aulas** (`/admin/gravacao`): as 130 aulas da versão final (v7, do PDF "SDM · Aulas finalizadas"), em 20 módulos mais o bônus, com objetivo e tarefa.
+- **Marcação**: Gravada, Editada e No ar (marcar uma fase marca as anteriores), "Parei aqui", data e anotação em cada aula. Fica salvo pra todo o time, com quem marcou.
+- **Resumo e filtros**: resumo com barras por módulo; filtros falta gravar, editar ou subir, no ar, sem App ou com App; busca.
+- **Atualização**: a tela atualiza sozinha a cada 20 s.
+- **Onde fica**: setting `gravacao_aulas` (gravação atômica por aula); dados em `src/lib/domain/aulas-v7.json`.
+
 ## 2026-11-28 · App mais fácil pra quem tem pouca intimidade com celular
 - Auditoria das 33 telas com a régua "uma pessoa leiga de 80 anos" (`docs/UX-AUDITORIA.md`).
 - **O que mudou**:
