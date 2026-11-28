@@ -34,7 +34,7 @@ export async function EtapaHead({ pastaId, pastaNome, etapa, etapas, tipo = "", 
         </Link>
       ) : null}
       <div className="flex items-center justify-between gap-3">
-        <Link href={`/app/p/${pastaId}`} className="flex min-h-11 min-w-0 items-center gap-1.5 text-sm font-semibold text-muted no-underline hover:text-text">
+        <Link href={`/app/p/${pastaId}`} className="hidden min-h-11 min-w-0 items-center gap-1.5 text-sm font-semibold text-muted no-underline hover:text-text lg:flex">
           <span aria-hidden>←</span> <span className="truncate">{pastaNome}</span>
         </Link>
         {feitas > 1 ? (
@@ -62,7 +62,7 @@ export async function EtapaHead({ pastaId, pastaNome, etapa, etapas, tipo = "", 
             return (
               <li key={f.k} className="relative z-[1] flex w-14 flex-col items-center gap-1 text-center">
                 {destino && !destino.travada && !agora ? <Link href={hrefEtapaCliente(pastaId, destino.slug)} aria-label={`Fase ${f.nome}`} className="no-underline">{bolinha}</Link> : bolinha}
-                <span className={`text-[11px] leading-tight ${agora ? "font-bold text-text" : "text-muted"}`}>{f.nome}</span>
+                <span className={`text-[0.75rem] leading-tight ${agora ? "font-bold text-text" : "text-muted"}`}>{f.nome}</span>
               </li>
             );
           })}
@@ -81,7 +81,7 @@ export async function EtapaHead({ pastaId, pastaNome, etapa, etapas, tipo = "", 
               const v = visualEtapa(e.slug);
               const conteudo = (
                 <>
-                  <span className={`grid size-6 shrink-0 place-items-center rounded-full text-[11px] font-bold ${e.ok ? "bg-ok text-accent-ink" : atual ? "text-accent-ink" : "border border-line-2 text-muted"}`} style={atual && !e.ok ? { background: v.cor } : undefined}>
+                  <span className={`grid size-6 shrink-0 place-items-center rounded-full text-[0.75rem] font-bold ${e.ok ? "bg-ok text-accent-ink" : atual ? "text-accent-ink" : "border border-line-2 text-muted"}`} style={atual && !e.ok ? { background: v.cor } : undefined}>
                     {e.ok ? <Icone nome="check" tamanho={12} espessura={3} /> : k + 1}
                   </span>
                   <span className={`truncate ${atual ? "font-bold text-text" : e.travada ? "text-muted" : "text-text-2"}`}>{e.nome}</span>
@@ -106,29 +106,29 @@ export async function EtapaHead({ pastaId, pastaNome, etapa, etapas, tipo = "", 
           <Icone nome={visualEtapa(etapa.slug).icone} tamanho={26} />
         </span>
         <span className="flex flex-col">
-          <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: fases[fAtual]?.cor }}>{fases[fAtual]?.nome}</span>
-          <h1 className="m-0 text-[24px] font-bold leading-tight lg:text-[30px]">{etapa.nome}</h1>
+          <span className="text-[0.75rem] font-bold uppercase tracking-wider" style={{ color: fases[fAtual]?.cor }}>{fases[fAtual]?.nome}</span>
+          <h1 className="m-0 text-[1.5rem] font-bold leading-tight lg:text-[1.875rem]">{etapa.nome}</h1>
         </span>
       </div>
       {etapa.ok ? <span className="-mt-1 text-sm font-bold text-ok">Etapa feita. Pode rever ou mudar o que quiser.</span> : null}
       {guia ? (
         <details open={!etapa.ok} className="group surge rounded-2xl border-[1.5px] bg-surface" style={{ borderColor: `color-mix(in srgb, ${cor} 45%, transparent)` }}>
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-4 py-2.5 [&::-webkit-details-marker]:hidden">
-            <span className="flex items-center gap-2 text-sm font-bold" style={{ color: cor }}><Icone nome="info" tamanho={16} /> O que é {artigo(etapa.nome)}?</span>
+            <span className="flex items-center gap-2 text-sm font-bold" style={{ color: cor }}><Icone nome="info" tamanho={16} /> O que é este passo?</span>
             <span className="mu text-xs transition group-open:rotate-90" aria-hidden>›</span>
           </summary>
           <div className="flex flex-col gap-2.5 px-4 pb-4">
-            <span className="text-[17px] font-bold leading-snug text-text">{guia.oQueE}</span>
+            <span className="text-[1.0625rem] font-bold leading-snug text-text">{guia.oQueE}</span>
             <span className="tx">{guia.praQue}</span>
             {guia.exemplo ? (
-              <span className="rounded-xl border-l-[3px] bg-surface-2 px-3 py-2 text-[13px] text-text-2" style={{ borderColor: cor }}><b className="text-text">Exemplo:</b> {guia.exemplo}</span>
+              <span className="rounded-xl border-l-[3px] bg-surface-2 px-3 py-2 text-[0.8125rem] text-text-2" style={{ borderColor: cor }}><b className="text-text">Exemplo:</b> {guia.exemplo}</span>
             ) : null}
             <div className="grid grid-cols-2 gap-2">
-              <span className="flex flex-col gap-0.5 rounded-xl bg-surface-2 p-2.5"><span className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-text-2"><Icone nome="pessoa" tamanho={12} /> Você</span><span className="text-[13px] leading-snug text-text">{guia.voce}</span></span>
-              <span className="flex flex-col gap-0.5 rounded-xl bg-surface-2 p-2.5"><span className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide" style={{ color: cor }}><Icone nome="varinha" tamanho={12} /> A IA</span><span className="text-[13px] leading-snug text-text">{guia.ia}</span></span>
+              <span className="flex flex-col gap-0.5 rounded-xl bg-surface-2 p-2.5"><span className="flex items-center gap-1 text-[0.75rem] font-bold uppercase tracking-wide text-text-2"><Icone nome="pessoa" tamanho={12} /> Você</span><span className="text-[0.8125rem] leading-snug text-text">{guia.voce}</span></span>
+              <span className="flex flex-col gap-0.5 rounded-xl bg-surface-2 p-2.5"><span className="flex items-center gap-1 text-[0.75rem] font-bold uppercase tracking-wide" style={{ color: cor }}><Icone nome="varinha" tamanho={12} /> A IA</span><span className="text-[0.8125rem] leading-snug text-text">{guia.ia}</span></span>
             </div>
             {aula ? (
-              <Link href={`/app/l02/${encodeURIComponent(aula.id)}`} className="flex items-center gap-2 self-start text-[13px] font-semibold text-ok no-underline">
+              <Link href={`/app/l02/${encodeURIComponent(aula.id)}`} className="flex items-center gap-2 self-start text-[0.8125rem] font-semibold text-ok no-underline">
                 <span aria-hidden>▶</span> Aula {aula.id} · {aula.titulo}
               </Link>
             ) : null}
@@ -137,17 +137,17 @@ export async function EtapaHead({ pastaId, pastaNome, etapa, etapas, tipo = "", 
       ) : tipo === "proprio" && etapa.slug === "entenda" ? null : (
         <details open={!etapa.ok} className="group rounded-[14px] border border-line bg-surface-2">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-2 [&::-webkit-details-marker]:hidden">
-            <span className="rounded-[10px] bg-warn-bg px-2 py-0.5 text-[11px] font-bold tracking-[0.5px] text-warn">ENTENDA</span>
+            <span className="rounded-[10px] bg-warn-bg px-2 py-0.5 text-[0.75rem] font-bold tracking-[0.5px] text-warn">ENTENDA</span>
             <span className="mu text-xs transition group-open:rotate-90" aria-hidden>›</span>
           </summary>
           <div className="flex flex-col gap-1.5 px-3.5 pb-3.5">
             <span className="tx">{etapa.entenda}</span>
             {aula ? (
-              <Link href={`/app/l02/${encodeURIComponent(aula.id)}`} className="flex items-center gap-2 self-start text-[13px] font-semibold text-ok no-underline">
+              <Link href={`/app/l02/${encodeURIComponent(aula.id)}`} className="flex items-center gap-2 self-start text-[0.8125rem] font-semibold text-ok no-underline">
                 <span aria-hidden>▶</span> Aula {aula.id} · {aula.titulo}
               </Link>
             ) : etapa.aula ? (
-              <span className="mu">Aula {etapa.aula} · [vídeo em breve]</span>
+              <span className="mu">Aula {etapa.aula}</span>
             ) : null}
           </div>
         </details>
@@ -157,13 +157,6 @@ export async function EtapaHead({ pastaId, pastaNome, etapa, etapas, tipo = "", 
   );
 }
 
-/** "a Oferta", "o Ebook", "a Ficha do produto"... (nome da etapa com artigo, minúsculo). */
-function artigo(nome: string) {
-  const n = nome.replace(/^(Pago|Orgânico) · /, "");
-  if (n.endsWith("?")) return "isso";
-  const art = /^(ideias|regras)/i.test(n) ? "as" : /^(números|criativos|roteiros)/i.test(n) ? "os" : /^(oferta|ficha|revis|página|plataforma|conta|base|rede)/i.test(n) ? "a" : "o";
-  return `${art} ${n.charAt(0).toLowerCase()}${n.slice(1)}`;
-}
 
 /** Mesmo endereço de hrefEtapa (server), sem importar código de servidor aqui. */
 const hrefEtapaCliente = (pastaId: string, slug: string) => (slug === "criativos" || slug === "roteiros" ? `/app/dv01/${pastaId}?aba=${slug === "roteiros" ? "roteiros" : "anuncios"}` : `/app/p/${pastaId}/${slug}`);
@@ -177,7 +170,7 @@ export function NavEtapas({ pastaId, etapas, slug }: { pastaId: string; etapas: 
     <nav aria-label="Navegar entre os passos" className="mt-4 grid grid-cols-2 gap-2 border-t border-line pt-4">
       {ant ? (
         <Link href={hrefEtapaCliente(pastaId, ant.slug)} className="flex min-h-12 flex-col justify-center rounded-[14px] border border-line px-3 text-left no-underline hover:border-accent/60">
-          <span className="text-[11px] text-muted">← Anterior</span>
+          <span className="text-[0.75rem] text-muted">← Anterior</span>
           <span className="truncate text-sm font-semibold text-text">{ant.nome}</span>
         </Link>
       ) : (
@@ -185,19 +178,18 @@ export function NavEtapas({ pastaId, etapas, slug }: { pastaId: string; etapas: 
       )}
       {prox ? (
         prox.travada ? (
-          <span className="flex min-h-12 flex-col justify-center rounded-[14px] border border-line px-3 text-right opacity-60" title={prox.travada}>
-            <span className="text-[11px] text-muted">Próxima (fechada)</span>
-            <span className="truncate text-sm font-semibold text-muted">{prox.nome}</span>
+          <span className="flex min-h-12 flex-col justify-center px-1 text-right text-[0.85rem] text-text-2">
+            Depois vem: <b className="text-text">{prox.nome}</b>
           </span>
         ) : (
           <Link href={hrefEtapaCliente(pastaId, prox.slug)} className="flex min-h-12 flex-col justify-center rounded-[14px] border border-line px-3 text-right no-underline hover:border-accent/60">
-            <span className="text-[11px] text-muted">Próxima →</span>
+            <span className="text-[0.75rem] text-muted">Próxima →</span>
             <span className="truncate text-sm font-semibold text-text">{prox.nome}</span>
           </Link>
         )
       ) : (
         <Link href={`/app/p/${pastaId}`} className="flex min-h-12 flex-col justify-center rounded-[14px] border border-line px-3 text-right no-underline">
-          <span className="text-[11px] text-muted">Fim</span>
+          <span className="text-[0.75rem] text-muted">Fim</span>
           <span className="text-sm font-semibold text-text">Voltar pra pasta</span>
         </Link>
       )}
@@ -231,7 +223,7 @@ export async function PassoAPasso({ chaves }: { chaves: string[] }) {
             <ol className="m-0 flex flex-col gap-1.5 px-4 pb-3 pl-8">
               {d[1].map((s) => <li key={s} className="tx">{s}</li>)}
             </ol>
-            <span className="mu block px-4 pb-3">[print do passo] · aula {d[2]}</span>
+            {d[2] ? <span className="mu block px-4 pb-3">Tem aula sobre isso: {d[2]}</span> : null}
           </details>
         );
       })}
@@ -259,7 +251,7 @@ export function SubPassos({ base, partes, atual, children }: { base: string; par
       <nav aria-label="Partes desta etapa" className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${partes.length}, minmax(0, 1fr))` }}>
         {partes.map((x, k) => (
           <Link key={x.k} href={`${base}?parte=${x.k}`} aria-current={k === i ? "step" : undefined} className={`flex min-h-12 flex-col justify-center rounded-xl border px-2.5 py-1.5 no-underline ${k === i ? "border-accent bg-sel" : "border-line bg-surface"}`}>
-            <span className={`text-[10px] font-bold uppercase tracking-wider ${x.ok ? "text-ok" : k === i ? "text-accent-2" : "text-muted"}`}>{x.ok ? "✓ feito" : `parte ${k + 1}`}</span>
+            <span className={`text-[0.75rem] font-bold uppercase tracking-wider ${x.ok ? "text-ok" : k === i ? "text-accent-2" : "text-muted"}`}>{x.ok ? "✓ feito" : `parte ${k + 1}`}</span>
             <span className="truncate text-xs font-semibold text-text">{x.nome}</span>
           </Link>
         ))}

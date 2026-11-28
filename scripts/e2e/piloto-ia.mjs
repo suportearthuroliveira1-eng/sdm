@@ -23,7 +23,7 @@ try {
     if (Array.isArray(r)) await p.getByRole("button", { name: /^Confirmar/ }).click();
     await p.waitForTimeout(500);
   }
-  await p.waitForURL(/a06/); await p.getByRole("link", { name: "Está certo" }).click(); await p.waitForURL(/caminho/);
+  await p.waitForURL(/a06/); await p.getByRole("link", { name: /está certo/i }).click(); await p.waitForURL(/caminho/);
   await p.locator("form").filter({ hasText: "Criar meu produto com a IA" }).getByRole("button", { name: "Escolher" }).click(); await p.waitForURL(B + "/app");
   await p.getByRole("link", { name: "Fazer agora" }).click(); await p.waitForURL(/\/entenda/); log("1 entenda"); await shot("entenda");
   await p.getByRole("button", { name: /A IA faz tudo pra mim/ }).click(); await p.getByRole("button", { name: "Pode fazer" }).click(); log("2 piloto rodando");

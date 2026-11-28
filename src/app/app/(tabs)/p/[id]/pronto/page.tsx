@@ -57,7 +57,7 @@ export default async function Pronto({ params }: PageProps<"/app/p/[id]/pronto">
       <div className="flex flex-col gap-1 pt-3 lg:pt-0">
         <Link href={`/app/p/${pasta.id}`} className="mu self-start text-sm no-underline hover:text-text">← {pasta.nome}</Link>
         <span className="kk">TUDO PRONTO · {feitas} DE {etapas.length} ETAPAS</span>
-        <h1 className="m-0 text-[26px] font-bold leading-tight lg:text-[30px]">{pasta.nome}</h1>
+        <h1 className="m-0 text-[1.625rem] font-bold leading-tight lg:text-[1.875rem]">{pasta.nome}</h1>
         <span className="mu">Tudo o que você e a IA já fizeram, num lugar só, pra ver, baixar e copiar.</span>
       </div>
 
@@ -67,8 +67,8 @@ export default async function Pronto({ params }: PageProps<"/app/p/[id]/pronto">
             <a href={`/api/ebook/${pasta.id}`} target="_blank" rel="noreferrer" className="flutua relative flex aspect-[3/4] flex-col justify-end gap-2 overflow-hidden rounded-lg p-4 text-white no-underline shadow-2xl" style={{ background: tema.capa }}>
               <span className="absolute -right-10 -top-10 size-36 rounded-full opacity-40" style={{ background: tema.destaque }} />
               <span className="h-1 w-10 rounded" style={{ background: tema.destaque }} />
-              <span className="text-[15px] font-extrabold leading-tight">{ideia.titulo?.x ?? eb?.titulo}</span>
-              <span className="text-[10px] opacity-80">{ideia.subtitulo?.x}</span>
+              <span className="text-[0.9375rem] font-extrabold leading-tight">{ideia.titulo?.x ?? eb?.titulo}</span>
+              <span className="text-[0.75rem] opacity-80">{ideia.subtitulo?.x}</span>
             </a>
             <div className="flex flex-col gap-2">
               <span className="text-sm text-text-2">{capsProntos} capítulos · tema {tema.nome} · {eb?.idioma === "es" ? "espanhol" : eb?.idioma === "pt" ? "português" : "inglês"}</span>
@@ -94,7 +94,7 @@ export default async function Pronto({ params }: PageProps<"/app/p/[id]/pronto">
           {oferta ? (
             <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
               <div className="flex flex-col gap-1">
-                <span className="text-[17px] font-bold">{oferta.nome.x}</span>
+                <span className="text-[1.0625rem] font-bold">{oferta.nome.x}</span>
                 <span className="tx">{oferta.promessa.x}</span>
                 {oferta.promessa.pt !== oferta.promessa.x ? <span className="mu">{oferta.promessa.pt}</span> : null}
                 {oferta.bonus?.length ? <span className="mu mt-1">Bônus: {oferta.bonus.map((b) => b.titulo.x).join(" · ")}</span> : null}
@@ -111,7 +111,7 @@ export default async function Pronto({ params }: PageProps<"/app/p/[id]/pronto">
       ) : null}
 
       {pasta.tipo === "proprio" ? (
-        <Secao slug="ficha" titulo="Ficha do produto" pastaId={pasta.id} falta={ficha ? null : "Ainda não foi feita."}>
+        <Secao slug="ficha" titulo="Resumo do produto" pastaId={pasta.id} falta={ficha ? null : "Ainda não foi feita."}>
           {ficha ? (
             <dl className="m-0 grid gap-2 sm:grid-cols-2">
               {([["Pra quem é", ficha.publico], ["A dor", ficha.dor], ["A promessa", ficha.promessa], ["O que é", ficha.o_que_e]] as const).map(([l, v]) => (

@@ -44,8 +44,8 @@ export function PortaoCastelo({ nome, jaAbriu, onAbrir, onEntrar }: { nome: stri
       </svg>
 
       <div className="absolute inset-x-0 top-[9%] z-10 flex flex-col items-center gap-2 px-6 text-center">
-        <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-c-amber">Só pra convidadas</span>
-        <h1 className="oc-titulo m-0 text-[30px] font-extrabold leading-tight sm:text-[38px]">País Oculto</h1>
+        <span className="text-[0.75rem] font-bold uppercase tracking-[0.3em] text-c-amber">Só pra convidadas</span>
+        <h1 className="oc-titulo m-0 text-[1.875rem] font-extrabold leading-tight sm:text-[2.375rem]">País Oculto</h1>
         <p className={`m-0 max-w-xs text-sm text-text-2 transition-opacity duration-700 ${fase === "fechado" ? "opacity-100" : "opacity-0"}`}>{nome}, atrás desse portão tem mercados que quase ninguém do Brasil enxerga. E a estratégia pra chegar lá.</p>
       </div>
 
@@ -110,7 +110,7 @@ export function PortaoCastelo({ nome, jaAbriu, onAbrir, onEntrar }: { nome: stri
           </div>
         ) : (
           <>
-            <button type="button" onClick={abrir} disabled={fase !== "fechado"} className="press flex min-h-14 w-full max-w-xs items-center justify-center gap-2 rounded-2xl text-[17px] font-extrabold text-[#2a1a0e] shadow-[0_0_30px_color-mix(in_srgb,var(--c-amber)_55%,transparent)]" style={{ background: "linear-gradient(135deg, #ffe08a, var(--c-amber), #ffb86b)" }}>
+            <button type="button" onClick={abrir} disabled={fase !== "fechado"} className="press flex min-h-14 w-full max-w-xs items-center justify-center gap-2 rounded-2xl text-[1.0625rem] font-extrabold text-[#2a1a0e] shadow-[0_0_30px_color-mix(in_srgb,var(--c-amber)_55%,transparent)]" style={{ background: "linear-gradient(135deg, #ffe08a, var(--c-amber), #ffb86b)" }}>
               {fase === "fechado" ? "Girar a chave e abrir" : "Abrindo..."}
             </button>
             {jaAbriu && fase === "fechado" ? <button type="button" className="b3 text-sm text-text-2" onClick={onEntrar}>Pular a abertura</button> : null}

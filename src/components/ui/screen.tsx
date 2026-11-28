@@ -24,7 +24,7 @@ export function Screen({
           <BackButton fallback={back ?? "/app"} />
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span className="mu">{head.k}</span>
-            <h1 className="m-0 text-[17px] font-bold leading-tight">{head.t}</h1>
+            <h1 className="m-0 text-[1.0625rem] font-bold leading-tight">{head.t}</h1>
           </div>
         </header>
       ) : null}
@@ -38,7 +38,7 @@ export function Notice({ tone = "info", children }: { tone?: "info" | "ok" | "wa
     info: "cd text-sm text-text-2",
     ok: "good",
     warn: "warn",
-    danger: "rounded-[14px] border border-danger/40 bg-danger/10 px-3.5 py-3 text-[13px] text-danger",
+    danger: "rounded-[14px] border border-danger/40 bg-danger/10 px-3.5 py-3 text-[0.8125rem] text-danger",
   }[tone];
   return (
     <p role={tone === "danger" ? "alert" : "status"} className={`m-0 ${c}`}>
@@ -55,7 +55,7 @@ export function Brand({ size = 44, src }: { size?: number; src?: string }) {
     <span
       aria-hidden
       style={{ width: size, height: size }}
-      className="flex flex-none items-center justify-center rounded-[14px] bg-accent text-[15px] font-bold text-accent-ink"
+      className="flex flex-none items-center justify-center rounded-[14px] bg-accent text-[0.9375rem] font-bold text-accent-ink"
     >
       SDM
     </span>

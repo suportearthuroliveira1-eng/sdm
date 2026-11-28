@@ -24,8 +24,8 @@ export function CartaoPorque({ icone, cor, rotulo, valor, porque, destaque = fal
       <div className="flex items-center gap-3">
         <span className="oc-selo grid size-12 shrink-0 place-items-center rounded-2xl" style={{ color: cor, background: `color-mix(in srgb, ${cor} 16%, transparent)`, animationDelay: `${atraso + 120}ms` }}><Icone nome={icone} tamanho={24} /></span>
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: cor }}>{rotulo}</span>
-          <span className="text-[17px] font-bold leading-snug">{valor}</span>
+          <span className="text-[0.75rem] font-bold uppercase tracking-wider" style={{ color: cor }}>{rotulo}</span>
+          <span className="text-[1.0625rem] font-bold leading-snug">{valor}</span>
         </span>
       </div>
       <button type="button" aria-expanded={aberto} onClick={() => setAberto(!aberto)} className="inline-flex min-h-9 items-center gap-1 self-start text-xs font-bold text-text-2 hover:text-text">

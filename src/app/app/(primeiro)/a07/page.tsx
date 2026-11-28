@@ -23,8 +23,8 @@ export default async function A07() {
     <>
       <Passos atual={2} rotulo="Combinado" />
       <div className="surge flex flex-col gap-1.5">
-        <h1 className="m-0 text-[26px] font-bold leading-tight">{tx.combinado.titulo || "O nosso combinado"}</h1>
-        <p className="m-0 text-[15px] text-text-2">A gente faz a parte da gente. Você faz a sua.</p>
+        <h1 className="m-0 text-[1.625rem] font-bold leading-tight">{tx.combinado.titulo || "O nosso combinado"}</h1>
+        <p className="m-0 text-[0.9375rem] text-text-2">A gente faz a parte da gente. Você faz a sua.</p>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         {[
@@ -36,7 +36,7 @@ export default async function A07() {
             {col.l.map((x, i) => (
               <div key={x} className="oc-revela flex items-start gap-2.5" style={{ animationDelay: `${c * 200 + 150 + i * 110}ms` }}>
                 <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-accent-ink" style={{ background: col.cor }}><Icone nome="check" tamanho={12} espessura={3} /></span>
-                <span className="text-[14px] leading-snug text-text">{x}</span>
+                <span className="text-[0.875rem] leading-snug text-text">{x}</span>
               </div>
             ))}
           </section>

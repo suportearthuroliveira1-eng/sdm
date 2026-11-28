@@ -30,15 +30,15 @@ export default async function F02({ params }: PageProps<"/app/f02/[id]">) {
             <form key={k} action={escolherFunil.bind(null, pasta.id, k)} className={`flex flex-col gap-2 rounded-[14px] border-[1.5px] p-3.5 ${sel ? "border-accent bg-sel" : "border-line bg-surface"}`}>
               <div className="flex items-center gap-2">
                 <span className="flex-1 text-base font-bold">{f.nome}</span>
-                {k === indicado ? <span className="rounded-[10px] bg-accent px-2 py-1 text-[11px] font-bold text-accent-ink">INDICADO</span> : null}
+                {k === indicado ? <span className="rounded-[10px] bg-accent px-2 py-1 text-[0.75rem] font-bold text-accent-ink">INDICADO</span> : null}
               </div>
-              <span className="tx text-[13px]">{f.d}</span>
+              <span className="tx text-[0.8125rem]">{f.d}</span>
               <span className="kk mt-1">QUANDO USAR</span>
-              <span className="tx text-[13px]">{f.quando}</span>
+              <span className="tx text-[0.8125rem]">{f.quando}</span>
               <span className="text-xs text-ok">+ {f.pros}</span>
               <span className="text-xs text-warn">− {f.contras}</span>
               <span className="kk mt-1">O QUE VOCÊ VAI FAZER</span>
-              <span className="tx text-[13px]">{f.monta}</span>
+              <span className="tx text-[0.8125rem]">{f.monta}</span>
               <SubmitButton className={`${sel ? "b2" : "b1"} mt-auto min-h-[46px] text-sm`} pendente="Preparando o kit...">{sel ? `Usando ${f.nome} · gerar de novo` : `Usar ${f.nome}`}</SubmitButton>
             </form>
           );

@@ -27,7 +27,7 @@ export function LoginForm({ mode }: { mode: "aluna" | "admin" }) {
       {state.error ? <Notice tone="danger">{state.error}</Notice> : null}
       <button className={admin ? "ab1" : "b1"} disabled={pending || state.ok}>{pending || state.ok ? "Entrando..." : "Entrar"}</button>
       {admin ? null : (
-        <Link href="/app/cadastro" className="b2 no-underline">Criar conta</Link>
+        <Link href="/app/cadastro" className="b2 no-underline">Primeira vez aqui? Criar minha conta</Link>
       )}
     </form>
   );

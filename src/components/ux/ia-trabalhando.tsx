@@ -68,7 +68,7 @@ export function IaTrabalhando({ ativo, titulo = "A IA está trabalhando", passos
       <ol className="m-0 flex w-full list-none flex-col gap-1.5 p-0 text-left" aria-hidden>
         {passos.map((p, j) => (
           <li key={p} className={`flex items-center gap-2 text-xs transition-colors ${j < i ? "text-ok" : j === i ? "font-bold text-text" : "text-muted"}`}>
-            <span className={`grid size-4 shrink-0 place-items-center rounded-full border text-[9px] ${j < i ? "border-ok bg-ok text-accent-ink" : j === i ? "border-accent" : "border-line-2"}`}>
+            <span className={`grid size-4 shrink-0 place-items-center rounded-full border text-[0.75rem] ${j < i ? "border-ok bg-ok text-accent-ink" : j === i ? "border-accent" : "border-line-2"}`}>
               {j < i ? "✓" : j === i ? <span className="size-1.5 animate-pulse rounded-full bg-accent" /> : ""}
             </span>
             {p}
@@ -79,7 +79,7 @@ export function IaTrabalhando({ ativo, titulo = "A IA está trabalhando", passos
         <div className="h-2 overflow-hidden rounded-full bg-line">
           <div className="ia-barra h-full rounded-full" style={{ width: `${pct}%` }} />
         </div>
-        <span className="text-[11px] text-muted">{t < duracao * 1.6 ? `Costuma levar uns ${Math.round(duracao)} segundos` : "Ainda pensando, já quase lá. Não feche a tela."}</span>
+        <span className="text-[0.75rem] text-muted">{t < duracao * 1.6 ? `Costuma levar uns ${Math.round(duracao)} segundos` : "Ainda pensando, já quase lá. Não feche a tela."}</span>
       </div>
     </div>
   );

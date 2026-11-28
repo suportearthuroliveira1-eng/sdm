@@ -95,8 +95,7 @@ export function InstallGuide() {
           </li>
         ))}
       </ol>
-      <div className="mu flex h-[120px] items-center justify-center rounded-2xl border border-dashed border-[#4A4058]">[print do passo no {NOME[dev]}]</div>
-      {dev === "iphone" ? <div className="warn">No iPhone, instale antes de entrar. Aviso no celular (notificação) só funciona a partir do iOS 16.4.</div> : null}
+      {dev === "iphone" ? <div className="warn">No iPhone, use o Safari (a bússola azul) pra instalar.</div> : null}
       <button type="button" className="b1" onClick={instalei} disabled={busy}>Já instalei</button>
     </>
   );

@@ -19,7 +19,7 @@ export default async function L04() {
           <div key={g.id} className="cd">
             <dt className="flex items-center justify-between gap-2 text-sm font-bold">
               {g.termo}
-              {!g.oficial ? <span className="rounded-lg bg-sel px-2 py-0.5 text-[10px] font-bold text-accent-2">DO APP</span> : null}
+              {!g.oficial ? <span className="rounded-lg bg-sel px-2 py-0.5 text-[0.75rem] font-bold text-accent-2">DO APP</span> : null}
             </dt>
             <dd className="m-0 tx">{g.definicao}</dd>
             {g.aula ? <Link href={`/app/l02/${encodeURIComponent(g.aula)}`} className="mu self-start">Aula {g.aula}</Link> : null}

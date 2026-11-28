@@ -66,7 +66,7 @@ function PromptAgente({ a }: { a: AgenteView }) {
           </select>
         ) : null}
       </div>
-      <textarea id={`pr-${a.k}`} className="ain min-h-48 py-2 font-mono text-[13px] leading-relaxed" value={txt} onChange={(e) => setTxt(e.target.value)} />
+      <textarea id={`pr-${a.k}`} className="ain min-h-48 py-2 font-mono text-[0.8125rem] leading-relaxed" value={txt} onChange={(e) => setTxt(e.target.value)} />
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" className="ab1" disabled={pend || txt === salvo} onClick={() => rodar(() => salvarPromptAgente(a.k, txt), () => setSalvo(txt))}>
           {pend ? <><Spinner /> Salvando...</> : "Salvar como nova versão"}
@@ -135,7 +135,7 @@ export function EditorIa({ cfg, modelos, quotas, regrasPadrao, professoraPadrao,
           <h2 id="ia-reg" className="m-0 text-lg font-bold">Regras base</h2>
           <p className="mu m-0 text-sm">Valem pra toda IA do app: jeito de falar, o que nunca fazer, idioma, tradução. Mudar aqui muda tudo.</p>
         </div>
-        <textarea aria-labelledby="ia-reg" className="ain min-h-72 py-2 font-mono text-[13px] leading-relaxed" value={regras} onChange={(e) => setRegras(e.target.value)} />
+        <textarea aria-labelledby="ia-reg" className="ain min-h-72 py-2 font-mono text-[0.8125rem] leading-relaxed" value={regras} onChange={(e) => setRegras(e.target.value)} />
         {regras.trim() !== regrasPadrao.trim() ? <button type="button" className="ab2 self-start" onClick={() => setRegras(regrasPadrao)}>Voltar ao texto padrão</button> : null}
       </section>
 
@@ -155,7 +155,7 @@ export function EditorIa({ cfg, modelos, quotas, regrasPadrao, professoraPadrao,
           </select>
         </Campo>
         <Campo id="prof-tx" label="Jeito da Professora" ajuda="O glossário e a lista de aulas entram sozinhos depois deste texto.">
-          <textarea id="prof-tx" className="ain min-h-40 py-2 font-mono text-[13px] leading-relaxed" value={prof} onChange={(e) => setProf(e.target.value)} />
+          <textarea id="prof-tx" className="ain min-h-40 py-2 font-mono text-[0.8125rem] leading-relaxed" value={prof} onChange={(e) => setProf(e.target.value)} />
         </Campo>
       </section>
 
@@ -186,7 +186,7 @@ export function EditorIa({ cfg, modelos, quotas, regrasPadrao, professoraPadrao,
             <div key={a.k} className={`acd flex flex-col gap-3 p-4 ${ab ? "border-accent" : ""}`}>
               <div className="flex flex-wrap items-center gap-3">
                 <button type="button" className="flex min-h-11 flex-1 flex-col items-start text-left" aria-expanded={ab} onClick={() => setAberto(ab ? null : a.k)}>
-                  <span className="font-bold">{a.nome} {a.versaoAtiva ? <span className="ml-1 rounded-md bg-sel px-1.5 py-0.5 text-[11px] text-accent-2">editado v{a.versaoAtiva}</span> : null}</span>
+                  <span className="font-bold">{a.nome} {a.versaoAtiva ? <span className="ml-1 rounded-md bg-sel px-1.5 py-0.5 text-[0.75rem] text-accent-2">editado v{a.versaoAtiva}</span> : null}</span>
                   <span className="text-xs text-muted">{usoTxt(a.uso)}</span>
                 </button>
                 <select aria-label={`Modelo do agente ${a.nome}`} className="ain w-auto" value={ajuste(a.k).classe ?? a.classe} onChange={(e) => setAjuste(a.k, { classe: e.target.value as "text_cheap" })}>

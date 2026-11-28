@@ -7,7 +7,7 @@ import { agoraFacaLink } from "@/lib/domain/screens";
 import { AULAS_VISUAL_KEY, imagemDaAula, lerAulasVisual } from "@/lib/domain/aulas-visual";
 import { getJornada } from "@/lib/server/aluna";
 import { getSetting } from "@/lib/server/settings";
-import { AulaAcoes } from "./acoes";
+import { AulaAcoes, TarefaFeita } from "./acoes";
 import { marcarOndeParou } from "@/lib/server/onde-parou";
 
 export const metadata: Metadata = { title: "Aula" };
@@ -35,7 +35,7 @@ export default async function L02({ params }: PageProps<"/app/l02/[id]">) {
       ) : null}
       <div className="flex flex-col gap-0.5">
         <span className="mu text-sm">Aula {aula.id} · {mod.id} {mod.nome}</span>
-        <h1 className="m-0 text-[24px] font-bold leading-tight lg:text-[30px]">{aula.titulo}</h1>
+        <h1 className="m-0 text-[1.5rem] font-bold leading-tight lg:text-[1.875rem]">{aula.titulo}</h1>
       </div>
       {aula.lock.travado ? (
         <div className="warn flex flex-col gap-2">
@@ -59,21 +59,21 @@ export default async function L02({ params }: PageProps<"/app/l02/[id]">) {
           ) : (
             <div className="flex min-h-[160px] flex-col items-center justify-center gap-2 rounded-[18px] border border-dashed border-line-2 bg-surface-2 px-4 text-center">
               <span className="text-sm font-bold">O vídeo desta aula chega em breve</span>
-              <span className="mu text-xs">Enquanto isso, leia o resumo e faça o &quot;Agora faça&quot; abaixo.</span>
+              <span className="mu">Enquanto isso, faça a tarefa aqui embaixo.</span>
             </div>
           )}
           <div className="mu">{[aula.tipo, aula.minutos ? `${aula.minutos} min` : null].filter(Boolean).join(" · ")}</div>
           {aula.agoraFacaTexto ? (
             <div className="flex flex-col gap-2 rounded-2xl border border-accent bg-sel p-4">
-              <span className="kk">AGORA FAÇA</span>
-              <span className="text-[15px] font-bold leading-snug">{aula.agoraFacaTexto}</span>
+              <span className="text-[0.85rem] font-bold text-accent-2">Sua tarefa desta aula</span>
+              <span className="text-[0.9375rem] font-bold leading-snug">{aula.agoraFacaTexto}</span>
               {aula.agoraFacaAlvo === "fora" ? <span className="mu text-text-2">Essa parte você faz fora do app.</span> : null}
-              {alvo ? <Link href={alvo.href} className="b1 no-underline">Fazer agora no app</Link> : aula.agoraFacaAlvo && !["fora", "pergunta"].includes(aula.agoraFacaAlvo) ? <span className="mu text-text-2">[a tela {aula.agoraFacaAlvo} chega nas próximas fases]</span> : null}
+              {alvo ? <Link href={alvo.href} className="b2 no-underline">Fazer agora no app</Link> : null}
+              <TarefaFeita id={aula.id} feita={aula.feita} />
             </div>
           ) : null}
-          <AulaAcoes id={aula.id} vista={aula.vista} feita={aula.feita} />
-          <Link href={`/app/q01?aula=${encodeURIComponent(aula.id)}`} className="b2 no-underline lg:max-w-md">Tenho dúvida (abre a Professora já sabendo a aula)</Link>
-          {prox ? <Link href={`/app/l02/${encodeURIComponent(prox.id)}`} className="b3 self-start">Próxima aula: {prox.id} · {prox.titulo}</Link> : null}
+          <AulaAcoes id={aula.id} vista={aula.vista} prox={prox ? { id: prox.id, titulo: prox.titulo } : null} />
+          <Link href={`/app/q01?aula=${encodeURIComponent(aula.id)}`} className="b3 self-center no-underline">Tenho uma dúvida sobre esta aula</Link>
         </>
       )}
     </div>

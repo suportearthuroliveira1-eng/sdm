@@ -21,7 +21,7 @@ export default async function V05({ params }: PageProps<"/app/v05/[id]">) {
     <div className="flex flex-col gap-3.5 lg:max-w-3xl">
       <div className="flex flex-col gap-1 pt-3 lg:pt-0">
         <span className="kk">{pasta.code}</span>
-        <h1 className="m-0 text-[26px] font-bold leading-tight lg:text-[30px]">{vit?.nome ?? "[produto]"}</h1>
+        <h1 className="m-0 text-[1.625rem] font-bold leading-tight lg:text-[1.875rem]">{vit?.nome ?? "[produto]"}</h1>
         <span className="mu">{vit?.assunto}{pasta.paisVenda ? ` · vende pra ${pasta.paisVenda.toUpperCase()}` : ""}</span>
       </div>
       {pasta.precisaRefazer ? <div className="warn">Você trocou o país. Refaça o kit e os criativos no idioma novo (etapas 2 e 3).</div> : null}
@@ -39,7 +39,7 @@ export default async function V05({ params }: PageProps<"/app/v05/[id]">) {
                 {e.ok ? "✓" : e.n}
               </span>
               <span className="flex flex-1 flex-col gap-0.5">
-                <span className="text-[15px] font-semibold">{e.n} · {e.nome}</span>
+                <span className="text-[0.9375rem] font-semibold">{e.n} · {e.nome}</span>
                 <span className={`text-xs ${e.ok ? "text-ok" : at ? "text-accent-2" : "text-muted"}`}>
                   {e.ok ? "pronto · toque pra rever" : at ? "agora: comece por aqui" : e.travada ?? ""}
                 </span>

@@ -1,4 +1,7 @@
+import { primeiroNome } from "@/lib/domain/nome";
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
+import { TamanhoLetra } from "@/components/ux/letra";
 import { Passos } from "@/components/app/passos";
 import { SubmitButton } from "@/components/ux/submit-button";
 import { boasVindas } from "@/lib/actions/onboarding";
@@ -15,10 +18,11 @@ export const metadata: Metadata = { title: "Boas-vindas" };
 
 // Tela 3 do fluxo ideal / A04 do protótipo: o primeiro contato é com a Amanda, não com formulário.
 export default async function A04() {
-  const [{ student }, fluxo, tx, marca] = await Promise.all([requireStudent(), configFluxo(), textosApp(), marcaApp()]);
+  const [{ student }, fluxo, tx, marca, ck] = await Promise.all([requireStudent(), configFluxo(), textosApp(), marcaApp(), cookies()]);
+  const letra = ck.get("letra")?.value ?? "normal";
   if (fluxo.pularBoasVindas) redirect(depoisDe("a04", fluxo));
   const bv = tx.boasVindas;
-  const nome = student.nome.split(/\s+/)[0] ?? "";
+  const nome = primeiroNome(student.nome);
   const nomeAmanda = marca.nomeAmanda ?? "Amanda Gomes";
   return (
     <>
@@ -33,8 +37,8 @@ export default async function A04() {
             <span className="flutua relative block"><Robo tamanho={110} /></span>
           )}
         </div>
-        <h1 className="m-0 text-[28px] font-bold leading-tight">{bv.titulo ? bv.titulo.replace("{nome}", nome) : `Oi, ${nome}!`}</h1>
-        <p className="m-0 max-w-xs text-[15px] text-text-2">{bv.texto || `Eu sou a ${nomeAmanda.split(" ")[0]}. Aqui você aprende a vender pela internet, um passo por dia.`}</p>
+        <h1 className="m-0 text-[1.75rem] font-bold leading-tight">{bv.titulo ? bv.titulo.replace("{nome}", nome) : `Oi, ${nome}!`}</h1>
+        <p className="m-0 max-w-xs text-[0.9375rem] text-text-2">{bv.texto || `Eu sou a ${nomeAmanda.split(" ")[0]}. Aqui você aprende a vender pela internet, um passo por dia.`}</p>
       </section>
       {bv.videoUrl ? (
         <div className="surge overflow-hidden rounded-[18px] border border-line bg-surface-2" style={{ animationDelay: "120ms" }}>
@@ -61,11 +65,18 @@ export default async function A04() {
             <div key={x.t} className="oc-revela flex flex-col items-center gap-1.5 rounded-2xl border border-line bg-surface px-2 py-3 text-center" style={{ animationDelay: `${250 + i * 150}ms` }}>
               <span className="oc-selo grid size-11 place-items-center rounded-2xl" style={{ color: x.cor, background: `color-mix(in srgb, ${x.cor} 16%, transparent)`, animationDelay: `${350 + i * 150}ms` }}><Icone nome={x.icone} tamanho={22} /></span>
               <span className="text-sm font-bold">{i + 1}. {x.t}</span>
-              <span className="text-[11px] leading-tight text-muted">{x.d}</span>
+              <span className="text-[0.75rem] leading-tight text-muted">{x.d}</span>
             </div>
           ))}
         </div>
       </section>
+      <details className="group rounded-2xl border border-line bg-surface p-3">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 font-bold [&::-webkit-details-marker]:hidden">
+          <span className="flex items-center gap-2"><span className="text-[1.1rem]">Aa</span> Letra pequena? Aumente aqui</span>
+          <span aria-hidden className="text-muted transition group-open:rotate-90">›</span>
+        </summary>
+        <div className="pt-2"><TamanhoLetra inicial={letra} compacto /></div>
+      </details>
       <PraQueServe rotulo="Como funciona o app?">Primeiro você responde umas perguntas rápidas. A IA entende o seu jeito e sugere por onde começar. Depois, o app mostra sempre um próximo passo só.</PraQueServe>
       <form action={boasVindas.bind(null, "a07")} className="sticky bottom-0 -mx-5 mt-auto flex flex-col gap-2 bg-bg/95 px-5 pb-[max(env(safe-area-inset-bottom),16px)] pt-3 backdrop-blur">
         <SubmitButton pendente="Abrindo...">Vamos começar</SubmitButton>

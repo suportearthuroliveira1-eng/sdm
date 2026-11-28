@@ -33,19 +33,19 @@ export function PreviaPagina({ blocos, titulo }: { blocos: Bloco[]; titulo: stri
         <div className={`max-h-[640px] overflow-y-auto ${web ? "px-10 py-8" : "px-5 py-6"}`}>
           {topo ? (
             <header className="mb-6 text-center">
-              <p className="mb-2 text-[10px] font-bold uppercase tracking-[2px] text-[#7c5ce0]">{titulo}</p>
+              <p className="mb-2 text-[0.75rem] font-bold uppercase tracking-[2px] text-[#7c5ce0]">{titulo}</p>
               <h3 className={`m-0 font-extrabold leading-tight ${web ? "text-3xl" : "text-2xl"}`}>{txt(topo)}</h3>
             </header>
           ) : null}
           {meio.map((b, i) => (
             <section key={i} className={`mb-5 ${i % 3 === 1 ? "rounded-xl bg-[#f4f0ff] p-4" : ""}`}>
-              <p className="mb-1 text-[10px] font-bold uppercase tracking-[1.5px] text-[#7c5ce0]">{b.n}</p>
-              <p className="m-0 whitespace-pre-line text-[15px] leading-relaxed">{txt(b)}</p>
+              <p className="mb-1 text-[0.75rem] font-bold uppercase tracking-[1.5px] text-[#7c5ce0]">{b.n}</p>
+              <p className="m-0 whitespace-pre-line text-[0.9375rem] leading-relaxed">{txt(b)}</p>
             </section>
           ))}
           {fim ? (
             <div className="mt-6 rounded-2xl bg-[#2a2240] p-5 text-center text-white">
-              <p className="m-0 mb-3 whitespace-pre-line text-[15px] leading-relaxed">{txt(fim)}</p>
+              <p className="m-0 mb-3 whitespace-pre-line text-[0.9375rem] leading-relaxed">{txt(fim)}</p>
               <span className="inline-block rounded-xl bg-[#a98bff] px-5 py-3 text-sm font-extrabold text-[#140f1f]">{pt ? "Quero o meu" : "Get it now"}</span>
             </div>
           ) : null}

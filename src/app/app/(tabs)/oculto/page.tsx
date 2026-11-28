@@ -1,3 +1,4 @@
+import { primeiroNome } from "@/lib/domain/nome";
 import type { Metadata } from "next";
 import { PaisOcultoApp, type Estrategia, type ProdutoOculto } from "@/components/oculto/oculto-app";
 import { PreviaOculto } from "@/components/oculto/previa";
@@ -17,7 +18,7 @@ export default async function PaisOculto() {
   const { student } = await requireStudent();
   const { cfg, pode } = await podeEntrarNoOculto(student.id);
   const dados = (((student.cartoes ?? {}) as { oculto?: DadosOculto }).oculto ?? {}) as DadosOculto;
-  const primeiro = student.nome.split(/\s+/)[0] ?? "";
+  const primeiro = primeiroNome(student.nome);
 
   if (!pode) {
     const e = escassez(cfg.venda, cfg.alunas.length, new Date());

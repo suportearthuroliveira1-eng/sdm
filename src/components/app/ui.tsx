@@ -6,7 +6,7 @@ export function PageTitle({ k, children, right }: { k?: string; children: ReactN
     <div className="mb-4 flex items-end justify-between gap-3 pt-3 lg:pt-0">
       <div className="flex flex-col gap-0.5">
         {k ? <span className="mu text-sm">{k}</span> : null}
-        <h1 className="m-0 text-[26px] font-bold leading-tight lg:text-[30px]">{children}</h1>
+        <h1 className="m-0 text-[1.625rem] font-bold leading-tight lg:text-[1.875rem]">{children}</h1>
       </div>
       {right}
     </div>

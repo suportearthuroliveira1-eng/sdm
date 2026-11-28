@@ -14,7 +14,7 @@ export default async function AD11() {
     <section className="flex max-w-4xl flex-col gap-8">
       <AdminHead id="AD11" t="Configurações" />
       <div>
-        <p className="mu text-[13px]">Itens marcados como <span className="text-warn">pendente</span> ainda esperam decisão da dona do produto. Toda mudança fica na auditoria.</p>
+        <p className="mu text-[0.8125rem]">Itens marcados como <span className="text-warn">pendente</span> ainda esperam decisão da dona do produto. Toda mudança fica na auditoria.</p>
       </div>
       {groups.map((g) => (
         <div key={g} className="flex flex-col gap-3">

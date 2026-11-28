@@ -68,7 +68,7 @@ try {
     if (Array.isArray(r)) await p.getByRole("button", { name: /^Confirmar/ }).click();
     await p.waitForTimeout(500);
   }
-  await p.waitForURL(/a06/); await p.getByRole("link", { name: "Está certo" }).click(); await p.waitForURL(/caminho/);
+  await p.waitForURL(/a06/); await p.getByRole("link", { name: /está certo/i }).click(); await p.waitForURL(/caminho/);
   await p.locator("form").filter({ hasText: "Os dois" }).getByRole("button", { name: "Escolher" }).click(); await p.waitForURL(B + "/app");
   const [aluna] = await q("select id from students where email=$1", [email]);
   const pastas = await q("select id, tipo from student_products where student_id=$1", [aluna.id]);

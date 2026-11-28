@@ -34,14 +34,14 @@ export function AdminNav() {
     <>
       {grupos.map((g) => (
         <div key={g} className="flex shrink-0 gap-0.5 lg:mb-3 lg:flex-col">
-          <span className="hidden px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-muted/70 lg:block">{g}</span>
+          <span className="hidden px-3 pb-1 pt-2 text-[0.75rem] font-bold uppercase tracking-wider text-muted/70 lg:block">{g}</span>
       {ADMIN_SCREENS.filter((s) => s.grupo === g).map((s) => {
         const on = s.href && (s.href === "/admin" ? path === "/admin" : path.startsWith(s.href));
         if (!s.href)
           return (
             <span key={s.id} aria-disabled="true" title={`Entra na ${s.fase}`} className="flex min-h-11 shrink-0 items-center justify-between gap-2 rounded-[10px] px-3 text-sm text-muted/60">
               {s.label}
-              <span className="text-[10px]">{s.fase}</span>
+              <span className="text-[0.75rem]">{s.fase}</span>
             </span>
           );
         return (

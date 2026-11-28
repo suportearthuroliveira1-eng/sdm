@@ -41,9 +41,9 @@ export default async function V01() {
                 return (
                   <Link key={p.id} href={href} className="flex flex-col gap-2 rounded-[14px] border border-line bg-surface p-4 text-text no-underline">
                     <span className="kk">{p.code}</span>
-                    <span className="text-[17px] font-bold">{p.nome}</span>
+                    <span className="text-[1.0625rem] font-bold">{p.nome}</span>
                     <span className="mu">{FASES[p.fase]}{p.etapas.length ? ` · ${feitas} de ${p.etapas.length} etapas` : ""}</span>
-                    {agora ? <span className="text-[13px] font-semibold text-accent-2">Agora: {agora.nome}</span> : null}
+                    {agora ? <span className="text-[0.8125rem] font-semibold text-accent-2">Agora: {agora.nome}</span> : null}
                     {p.etapas.length ? (
                       <div className="flex h-1.5 overflow-hidden rounded-[3px] bg-line"><div className="rounded-[3px] bg-accent" style={{ width: `${(feitas / p.etapas.length) * 100}%` }} /></div>
                     ) : null}

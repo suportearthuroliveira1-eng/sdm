@@ -1,6 +1,5 @@
 import { and, eq } from "drizzle-orm";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { EtapaHead, NavEtapas } from "@/components/etapas/comum";
 import { BaseAnuncios, Divulgar, Numeros, Perfil, Pixel } from "@/components/etapas/divulgacao";
@@ -26,17 +25,11 @@ export default async function Etapa({ params, searchParams }: PageProps<"/app/p/
   const et = etapas[i];
   if (!et) notFound();
   if (et.travada) {
-    return (
-      <div className="flex flex-col gap-3 lg:max-w-3xl">
-        <EtapaHead pastaId={pasta.id} pastaNome={pasta.nome ?? ""} etapa={et} etapas={etapas} tipo={pasta.tipo} oculto={((pasta.dados ?? {}) as { oculto?: { nome?: string } }).oculto?.nome ?? null} />
-        <div className="warn">Essa etapa ainda está fechada. {et.travada}</div>
-        {(() => {
-          const agora = etapas.find((e) => e.agora);
-          return agora ? <Link href={hrefEtapa(pasta.id, agora.slug)} className="b1 no-underline">Ir pro passo de agora: {agora.nome}</Link> : <Link href={`/app/p/${pasta.id}`} className="b1 no-underline">Ver o que falta</Link>;
-        })()}
-      </div>
-    );
+    // etapa fechada: não mostra uma tela "trancada"; leva direto pro passo que ela precisa fazer agora
+    const agora = etapas.find((e) => e.agora) ?? etapas.find((e) => !e.ok && !e.travada);
+    redirect(agora ? `${hrefEtapa(pasta.id, agora.slug)}?antes=${encodeURIComponent(et.nome)}` : `/app/p/${pasta.id}`);
   }
+  const antes = String((await searchParams).antes ?? "");
   await marcarOndeParou(pasta.studentId, { path: hrefEtapa(pasta.id, slug), titulo: `${pasta.nome ?? "Pasta"}: ${et.nome}`, tipo: "etapa" });
   // a próxima na ordem (destrava quando esta ficar pronta)
   const prox = etapas[i + 1];
@@ -83,6 +76,7 @@ export default async function Etapa({ params, searchParams }: PageProps<"/app/p/
   return (
     <div className="flex flex-col gap-3.5 lg:max-w-4xl">
       <EtapaHead pastaId={pasta.id} pastaNome={pasta.nome ?? ""} etapa={et} etapas={etapas} tipo={pasta.tipo} oculto={((pasta.dados ?? {}) as { oculto?: { nome?: string } }).oculto?.nome ?? null} />
+      {antes ? <div className="warn">Antes de &quot;{antes.slice(0, 60)}&quot;, termine este passo aqui. É rapidinho.</div> : null}
       {corpo}
       <NavEtapas pastaId={pasta.id} etapas={etapas} slug={slug} />
     </div>

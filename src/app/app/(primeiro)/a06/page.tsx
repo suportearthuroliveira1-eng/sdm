@@ -30,11 +30,11 @@ export default async function A06() {
       <section className="surge flex items-start gap-3">
         <span className="shrink-0"><Robo tamanho={72} /></span>
         <div className="relative mt-1 flex-1 rounded-2xl rounded-tl-sm border border-accent/40 bg-sel p-3">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-accent-2">A IA entendeu</span>
-          <p className="m-0 text-[14px] leading-snug text-text">{r.perfil}</p>
+          <span className="text-[0.75rem] font-bold uppercase tracking-wider text-accent-2">A IA entendeu</span>
+          <p className="m-0 text-[0.875rem] leading-snug text-text">{r.perfil}</p>
         </div>
       </section>
-      <h1 className="m-0 text-[22px] font-bold leading-tight">Por onde começar</h1>
+      <h1 className="m-0 text-[1.375rem] font-bold leading-tight">Por onde começar</h1>
       <div className="flex flex-col gap-2.5">
         <CartaoPorque icone="passos" cor="var(--accent)" rotulo="Seu caminho" valor={CAMINHO[r.caminho.valor]} porque={r.caminho.porque} destaque atraso={150} />
         <CartaoPorque icone="globo" cor="var(--c-sky)" rotulo="Vender pra" valor={pais} porque={`${r.pais_venda.porque} Dá pra trocar depois.`} atraso={400} />
@@ -45,8 +45,9 @@ export default async function A06() {
           <ul className="m-0 flex list-none flex-col gap-1 p-0">{r.cuidados.map((c) => <li key={c}>• {c}</li>)}</ul>
         </PraQueServe>
       ) : null}
-      <div className="sticky bottom-0 -mx-5 mt-auto flex flex-col gap-2 bg-bg/95 px-5 pb-[max(env(safe-area-inset-bottom),16px)] pt-3 backdrop-blur">
-        <Link href="/app/caminho" className="b1 no-underline">Está certo</Link>
+      <div aria-hidden className="h-2" />
+      <div className="sticky bottom-0 -mx-5 mt-auto flex flex-col gap-2 border-t border-line bg-bg/95 px-5 pb-[max(env(safe-area-inset-bottom),16px)] pt-3 backdrop-blur">
+        <Link href="/app/caminho" className="b1 no-underline">Sim, está certo</Link>
         <Link href="/app/a05?q=0" className="b3 no-underline">Corrigir uma resposta</Link>
       </div>
     </>

@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-11-28 · App mais fácil pra quem tem pouca intimidade com celular
+- Auditoria das 33 telas com a régua "uma pessoa leiga de 80 anos" (`docs/UX-AUDITORIA.md`).
+- **O que mudou**:
+  - letra maior e com mais contraste, e opção "Letra maior";
+  - saiu todo texto provisório em colchetes;
+  - "Oi, Maria" em vez de "Oi, Dona";
+  - etapas com nomes simples;
+  - ideias e resumo do produto mais curtos;
+  - um "Voltar" com texto, e etapa fechada leva pro passo certo;
+  - no Início, o próximo passo vem primeiro, com a frase "nada é publicado nem cobrado sem você aprovar";
+  - aula com um botão só;
+  - Perfil sem códigos nem preços;
+  - Professora com sugestões simples.
+- Varredura: produto próprio 19/19, afiliada 10/10.
+
 ## 2026-11-19 · Colar vídeos de várias aulas de uma vez
 - Admin → Aulas e trilhas → "Colar vídeos de várias aulas": um por linha, "0.1 https://link" (aceita colar de planilha). Valida a aula e o link (mesmas regras do player) e diz quais não salvou. Mostra quantas aulas já têm vídeo. `docs/aulas-videos.csv` traz as 117 aulas pra preencher.
 

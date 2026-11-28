@@ -16,7 +16,7 @@ const marcados = (p: P, k: string) => ((p.dados.checks as Record<string, number[
 export async function SdmEntenda({ p, proxima }: { p: P; proxima: string }) {
   const comissao = await getSetting<string | null>("sdm_comissao", null);
   const cards = [
-    ["COMO VOCÊ GANHA", `Cada venda do SDM pelo seu link rende uma comissão de ${comissao ?? "[valor]"}. Ela cai na sua conta em dólar.`],
+    ["COMO VOCÊ GANHA", comissao ? `Cada venda do SDM pelo seu link rende ${comissao} pra você. O dinheiro cai na sua conta.` : "Cada venda do SDM pelo seu link rende uma parte pra você. O dinheiro cai na sua conta."],
     ["O QUE VOCÊ FAZ", "Pede a afiliação, pega o seu link, usa as peças prontas do kit e divulga (anúncio ou vídeo)."],
     ["O QUE O TIME FAZ", "Aprova a sua afiliação, mantém o kit atualizado, cuida da página e do checkout e responde as suas dúvidas."],
   ];
@@ -65,7 +65,7 @@ export function SdmAfiliacao({ p, proxima }: { p: P; proxima: string }) {
     <>
       <div className="cd gap-1.5" role="status">
         <span className="kk">STATUS</span>
-        <span className="text-[17px] font-bold text-warn">Em análise</span>
+        <span className="text-[1.0625rem] font-bold text-warn">Em análise</span>
         <span className="mu">Pedido feito em {af.pedidoEm ? new Date(af.pedidoEm).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }) : "—"}. O time confere e aprova [prazo: regra do time].</span>
       </div>
       <p className="tx">Enquanto o time confere, você já pode abrir a conta pra receber e ler as regras.</p>
@@ -121,7 +121,7 @@ export async function SdmKit({ p, proxima }: { p: P; proxima: string }) {
           return (
             <article key={pc.id} className="cd gap-2">
               <span className="kk">{pc.tipo.toUpperCase()}</span>
-              <span className="text-[15px] font-bold">{pc.titulo}</span>
+              <span className="text-[0.9375rem] font-bold">{pc.titulo}</span>
               {pc.texto ? <p className="tx m-0 whitespace-pre-line">{pc.texto}</p> : null}
               <div className="flex flex-wrap gap-2">
                 {pc.texto ? <CopyButton text={pc.texto} label="Copiar texto" /> : null}

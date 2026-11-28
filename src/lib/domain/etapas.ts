@@ -23,39 +23,39 @@ const d = (e: EstadoPasta, k: string) => e.dados[k];
 const marcado = (e: EstadoPasta, k: string) => Boolean((e.dados.feito as Record<string, unknown> | undefined)?.[k]);
 
 export const ETAPAS_SDM: EtapaDef[] = [
-  { slug: "entenda", nome: "Entenda", aula: "A1.1", entenda: "Como você ganha sendo afiliada do SDM, o que você faz e o que o time faz por você." },
-  { slug: "afiliacao", nome: "Pedir afiliação", aula: "A1.3", entenda: "Você pede pra ser afiliada do SDM. O time confere e aprova; aí você recebe o seu link." },
+  { slug: "entenda", nome: "Como funciona", aula: "A1.1", entenda: "Como você ganha sendo afiliada do SDM, o que você faz e o que o time faz por você." },
+  { slug: "afiliacao", nome: "Pedir pra vender o SDM", aula: "A1.3", entenda: "Você pede pra ser afiliada do SDM. O time confere e aprova; aí você recebe o seu link." },
   { slug: "link", nome: "Meu link", aula: "A1.3", entenda: "O link que marca que a venda veio de você, com uma versão pra cada canal." },
-  { slug: "kit", nome: "Kit de divulgação", aula: "A1.4", entenda: "Peças prontas do time. Você nunca começa do zero: a IA só adapta pro seu país, sem mudar a promessa." },
+  { slug: "kit", nome: "Material pronto pra divulgar", aula: "A1.4", entenda: "Peças prontas do time. Você nunca começa do zero: a IA só adapta pro seu país, sem mudar a promessa." },
   { slug: "conta", nome: "Conta pra receber", aula: "A1.5", entenda: "A conta em dólar onde a comissão cai." },
-  { slug: "regras", nome: "Regras da afiliação", aula: "A1.6", entenda: "Regras curtas que protegem a sua conta e a marca." },
+  { slug: "regras", nome: "Regras pra vender", aula: "A1.6", entenda: "Regras curtas que protegem a sua conta e a marca." },
 ];
 
 export const ETAPAS_PROPRIO: EtapaDef[] = [
-  { slug: "entenda", nome: "Entenda", aula: "B1.1", entenda: "O que vai acontecer nos próximos passos: a IA faz o trabalho pesado, você escolhe, revisa e aprova." },
-  { slug: "ideias", nome: "Ideias de produto", aula: "B1.3", entenda: "A IA sugere 3 ideias ligadas ao que você conhece. Você escolhe entre opções explicadas, não numa tela em branco." },
-  { slug: "ficha", nome: "Ficha do produto", aula: "B1.3", entenda: "Poucas perguntas sobre o que você sabe. A IA completa a ficha: público, dor, promessa, provas reais e objeções." },
-  { slug: "oferta", nome: "Oferta", aula: "B1.5", entenda: "Nome, promessa, preço sugerido com o porquê, bônus reais e garantia." },
-  { slug: "mercado", nome: "Idioma e país", aula: "B1.5", entenda: "Até aqui tudo foi em português, pra você entender cada detalhe. Agora você escolhe pra quem vai vender: o país e o idioma. O ebook e a página saem nesse idioma, sempre com a tradução do lado." },
-  { slug: "ebook", nome: "Ebook", aula: "B1.6", entenda: "Sumário, capítulos um por um (com tradução), capa e estilo, e o PDF final." },
-  { slug: "revisao", nome: "Revisão", aula: "B1.7", entenda: "Um checklist antes de vender: entrega o que promete, sem promessa de cura ou ganho, nada copiado." },
+  { slug: "entenda", nome: "Como funciona", aula: "B1.1", entenda: "O que vai acontecer nos próximos passos: a IA faz o trabalho pesado, você escolhe, revisa e aprova." },
+  { slug: "ideias", nome: "Escolher a ideia", aula: "B1.3", entenda: "A IA sugere 3 ideias ligadas ao que você conhece. Você escolhe entre opções explicadas, não numa tela em branco." },
+  { slug: "ficha", nome: "Resumo do produto", aula: "B1.3", entenda: "Poucas perguntas sobre o que você sabe. A IA completa a ficha: público, dor, promessa, provas reais e objeções." },
+  { slug: "oferta", nome: "Preço e o que vem junto", aula: "B1.5", entenda: "Nome, promessa, preço sugerido com o porquê, bônus reais e garantia." },
+  { slug: "mercado", nome: "Pra quem vender", aula: "B1.5", entenda: "Até aqui tudo foi em português, pra você entender cada detalhe. Agora você escolhe pra quem vai vender: o país e o idioma. O ebook e a página saem nesse idioma, sempre com a tradução do lado." },
+  { slug: "ebook", nome: "Escrever o livro digital", aula: "B1.6", entenda: "Sumário, capítulos um por um (com tradução), capa e estilo, e o PDF final." },
+  { slug: "revisao", nome: "Conferir antes de vender", aula: "B1.7", entenda: "Um checklist antes de vender: entrega o que promete, sem promessa de cura ou ganho, nada copiado." },
   { slug: "pagina", nome: "Página de vendas", aula: "B2.2", entenda: "A IA escreve a página bloco por bloco, com o porquê de cada bloco. Você edita e aprova." },
-  { slug: "plataforma", nome: "Plataforma de venda", aula: "B2.4", entenda: "Onde o cliente paga: criar a conta, cadastrar o produto, subir o ebook e pegar o link do checkout." },
+  { slug: "plataforma", nome: "Onde a pessoa paga", aula: "B2.4", entenda: "Onde o cliente paga: criar a conta, cadastrar o produto, subir o ebook e pegar o link do checkout." },
   { slug: "conta", nome: "Conta pra receber", aula: "B2.5", entenda: "A conta em dólar onde o dinheiro das vendas cai." },
-  { slug: "teste", nome: "Teste até a compra", aula: "B2.6", entenda: "Você faz o caminho do cliente: abre a página, clica, chega no checkout e confere se o ebook chega." },
+  { slug: "teste", nome: "Fazer uma compra de teste", aula: "B2.6", entenda: "Você faz o caminho do cliente: abre a página, clica, chega no checkout e confere se o ebook chega." },
 ];
 
 export const ETAPAS_DIVULGACAO_BASE: EtapaDef[] = [{ slug: "divulgar", nome: "Como você vai divulgar?", aula: "3.4", entenda: "Anúncio pago ou vídeo orgânico (ou os dois). Cada um tem custo, tempo e velocidade diferentes." }];
 export const ETAPAS_PAGO: EtapaDef[] = [
-  { slug: "base-anuncios", nome: "Pago · Base de anúncios", aula: "P1.1", entenda: "Facebook seguro, portfólio, conta de anúncios, forma de pagamento e limite de gasto." },
-  { slug: "criativos", nome: "Pago · Criativos", aula: "P2.1", entenda: "3 anúncios de imagem e o texto de cada um, prontos pra baixar." },
-  { slug: "pixel", nome: "Pago · Pixel", aula: "P3.1", entenda: "O pixel conta quem clicou e quem comprou. Sem ele a Meta não aprende." },
-  { slug: "numeros", nome: "Pago · Números", aula: "P5.1", entenda: "Você digita os números da campanha e o app responde com o próximo passo." },
+  { slug: "base-anuncios", nome: "Anúncio pago · Preparar a conta", aula: "P1.1", entenda: "Facebook seguro, portfólio, conta de anúncios, forma de pagamento e limite de gasto." },
+  { slug: "criativos", nome: "Anúncio pago · Imagens e textos", aula: "P2.1", entenda: "3 anúncios de imagem e o texto de cada um, prontos pra baixar." },
+  { slug: "pixel", nome: "Anúncio pago · Código de rastreio", aula: "P3.1", entenda: "O pixel conta quem clicou e quem comprou. Sem ele a Meta não aprende." },
+  { slug: "numeros", nome: "Anúncio pago · Resultados", aula: "P5.1", entenda: "Você digita os números da campanha e o app responde com o próximo passo." },
 ];
 export const ETAPAS_ORG: EtapaDef[] = [
-  { slug: "perfil", nome: "Orgânico · Rede e perfil", aula: "O1.1", entenda: "Bio, nome, link da bio com contagem de cliques e o aquecimento do perfil." },
-  { slug: "roteiros", nome: "Orgânico · Roteiros e ideias", aula: "O2.1", entenda: "Roteiros por tipo (atrai, ensina, prova, vende), sem precisar aparecer." },
-  { slug: "numeros-org", nome: "Orgânico · Números", aula: "O5.1", entenda: "Visualizações e cliques de cada vídeo: o app aponta o campeão." },
+  { slug: "perfil", nome: "Sem pagar · Seu perfil", aula: "O1.1", entenda: "Bio, nome, link da bio com contagem de cliques e o aquecimento do perfil." },
+  { slug: "roteiros", nome: "Sem pagar · Roteiros dos vídeos", aula: "O2.1", entenda: "Roteiros por tipo (atrai, ensina, prova, vende), sem precisar aparecer." },
+  { slug: "numeros-org", nome: "Sem pagar · Resultados", aula: "O5.1", entenda: "Visualizações e cliques de cada vídeo: o app aponta o campeão." },
 ];
 
 /** Uma etapa "está pronta"? */
@@ -115,7 +115,7 @@ export function etapasDaPasta(e: EstadoPasta, textos: Record<string, { nome?: st
     } else if (estrutura.includes(def) && def.slug !== "afiliacao") {
       // trava em cadeia: qualquer etapa anterior da estrutura que não esteja pronta
       const falta = estrutura.slice(0, estrutura.indexOf(def)).find((x) => !esperaAfiliacao(x.slug) && !pronta(x.slug, e));
-      if (falta) travada = `Termine a etapa anterior: ${falta.nome}.`;
+      if (falta) travada = `Primeiro faça: ${falta.nome}.`;
     }
     const agora = !ok && !travada && !agoraMarcado && !(def.slug === "afiliacao" && emAnalise);
     if (agora) agoraMarcado = true;

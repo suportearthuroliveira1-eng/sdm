@@ -86,7 +86,7 @@ export function Chat({ nome, inicial, sugestoes, pastas, pastaInicial, aula, lig
       {!ligada ? <div className="warn">A Professora com IA ainda não está ligada neste app. Enquanto isso, use o glossário ou fale com o time.</div> : null}
       <div className="flex flex-col gap-2.5" aria-live="polite">
         <div className="max-w-[90%] self-start rounded-[16px_16px_16px_4px] bg-surface px-3.5 py-3 text-sm leading-normal">
-          Oi, {nome}! Pode perguntar qualquer coisa, mandar print do gerenciador ou do painel da rede, ou me explicar com as suas palavras o que aprendeu.
+          Oi, {nome}! Pode me perguntar qualquer coisa, do seu jeito. Se quiser, mande uma foto da tela que eu explico.
         </div>
         {msgs.map((m) =>
           m.eu ? (
@@ -116,12 +116,13 @@ export function Chat({ nome, inicial, sugestoes, pastas, pastaInicial, aula, lig
         </div>
       ) : null}
       <form className="sticky bottom-24 flex items-center gap-2 lg:bottom-4" onSubmit={(e) => { e.preventDefault(); void enviar(txt); }}>
-        <label className="press flex size-11 flex-none cursor-pointer items-center justify-center rounded-full border border-line-2 bg-surface" aria-label="Mandar print">
+        <label className="press flex min-h-11 flex-none cursor-pointer flex-col items-center justify-center rounded-2xl border border-line-2 bg-surface px-2 text-[0.7rem] font-semibold text-text-2" aria-label="Mandar foto da tela">
           <input type="file" accept="image/*" className="sr-only" onChange={async (e) => { const f = e.target.files?.[0]; if (f) setPrint(await reduzir(f)); e.target.value = ""; }} />
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F4F1F8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="11" r="2" /><path d="M21 17l-5-5-8 7" /></svg>
+          Foto
         </label>
         <label htmlFor="msg" className="sr-only">Sua mensagem</label>
-        <input id="msg" value={txt} onChange={(e) => setTxt(e.target.value)} placeholder="Escreva aqui" maxLength={2000} className="in min-h-11 rounded-[22px]" />
+        <input id="msg" value={txt} onChange={(e) => setTxt(e.target.value)} placeholder="Escreva sua pergunta" maxLength={2000} className="in min-h-11 rounded-[22px]" />
         <button className="flex size-11 flex-none cursor-pointer items-center justify-center rounded-full border-0 bg-accent text-accent-ink transition active:scale-95 disabled:opacity-50" disabled={enviando || !txt.trim() || !ligada} aria-label="Enviar">
           {enviando ? <Spinner /> : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>}
         </button>

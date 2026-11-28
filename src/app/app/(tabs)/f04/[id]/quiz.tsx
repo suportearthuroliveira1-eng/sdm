@@ -15,14 +15,14 @@ export function Quiz({ quiz, resultado }: { quiz: QuizPergunta[]; resultado: Bi 
       <span className="kk">RESPONDA COMO CLIENTE · AULA 4.5</span>
       {!fim && q ? (
         <>
-          <span className="text-[15px] font-bold">{pt ? q.q.pt : q.q.x}</span>
+          <span className="text-[0.9375rem] font-bold">{pt ? q.q.pt : q.q.x}</span>
           {(pt ? q.opcoes.pt : q.opcoes.x).map((o) => (
             <button key={o} type="button" onClick={() => setI(i + 1)} className="min-h-[46px] cursor-pointer rounded-[14px] border border-line-2 bg-surface px-3 text-left text-text">{o}</button>
           ))}
         </>
       ) : (
         <>
-          <span className="text-[15px] font-bold">{pt ? resultado.pt : resultado.x}</span>
+          <span className="text-[0.9375rem] font-bold">{pt ? resultado.pt : resultado.x}</span>
           <button type="button" className="b2" onClick={() => setI(0)}>Responder de novo</button>
         </>
       )}

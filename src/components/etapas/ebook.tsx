@@ -195,11 +195,11 @@ function Capitulos({ pastaId, eb, proxima }: { pastaId: string; eb: NonNullable<
               </button>
               {aberto === i && t ? (
                 <div className="flex flex-col gap-2 px-4 pb-4">
-                  {t.abertura ? <p className="m-0 text-[15px] font-semibold italic text-accent-2">{t.abertura}</p> : null}
+                  {t.abertura ? <p className="m-0 text-[0.9375rem] font-semibold italic text-accent-2">{t.abertura}</p> : null}
                   {t.paragrafos.map((p, k) => <p key={k} className="tx m-0">{p}</p>)}
                   {(t.secoes ?? []).map((sc, k) => (
                     <div key={`s${k}`} className="flex flex-col gap-1.5">
-                      <h4 className="m-0 mt-1 text-[15px] font-bold">{sc.titulo}</h4>
+                      <h4 className="m-0 mt-1 text-[0.9375rem] font-bold">{sc.titulo}</h4>
                       {sc.paragrafos.map((p, j) => <p key={j} className="tx m-0">{p}</p>)}
                     </div>
                   ))}
@@ -256,7 +256,7 @@ function Tema({ pastaId, eb }: { pastaId: string; eb: NonNullable<Eb> }) {
         <div className="flex aspect-[3/4] flex-col justify-center gap-2 rounded-lg p-4 shadow-lg" style={{ background: t.capa, color: "#fff" }}>
           <span className="block h-1 w-10" style={{ background: t.destaque }} />
           <span className="text-sm font-bold leading-tight">{eb.titulo}</span>
-          <span className="text-[10px] opacity-80">{eb.subtitulo}</span>
+          <span className="text-[0.75rem] opacity-80">{eb.subtitulo}</span>
         </div>
         <div className="grid grid-cols-3 gap-2">
           {(Object.keys(TEMAS) as TemaKey[]).map((k) => (

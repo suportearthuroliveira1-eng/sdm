@@ -52,7 +52,7 @@ export default async function PaginaBio({ params, searchParams }: PageProps<"/l/
         <span className="grid size-24 place-items-center rounded-full border-4 border-surface bg-accent text-4xl font-extrabold text-accent-ink shadow-2xl">{nome.slice(0, 1).toUpperCase()}</span>
         <div className="flex flex-col gap-2">
           <h1 className="m-0 text-2xl font-extrabold">{nome}</h1>
-          {frase ? <p className="m-0 whitespace-pre-line text-[15px] leading-relaxed text-text-2">{frase}</p> : null}
+          {frase ? <p className="m-0 whitespace-pre-line text-[0.9375rem] leading-relaxed text-text-2">{frase}</p> : null}
         </div>
         <div className="flex w-full flex-col gap-3">
           {destino ? (
@@ -61,7 +61,7 @@ export default async function PaginaBio({ params, searchParams }: PageProps<"/l/
             </a>
           ) : null}
           {links.map((l) => (
-            <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="press flex min-h-14 w-full items-center justify-center rounded-2xl border border-line-2 bg-surface px-5 text-[15px] font-bold text-text no-underline hover:border-accent">
+            <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="press flex min-h-14 w-full items-center justify-center rounded-2xl border border-line-2 bg-surface px-5 text-[0.9375rem] font-bold text-text no-underline hover:border-accent">
               {l.texto}
             </a>
           ))}

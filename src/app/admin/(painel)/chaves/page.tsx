@@ -27,7 +27,7 @@ export default async function Chaves() {
         <div key={k} className="acd flex flex-col gap-3 p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-col">
-              <span className="text-[17px] font-bold">{def.nome}</span>
+              <span className="text-[1.0625rem] font-bold">{def.nome}</span>
               <span className="font-mono text-xs text-muted">{k}</span>
             </div>
             {st.origem ? (

@@ -33,7 +33,7 @@ export default async function Pasta({ params }: PageProps<"/app/p/[id]">) {
     <div className="flex flex-col gap-4 lg:max-w-3xl">
       <div className="flex flex-col gap-1 pt-3 lg:pt-0">
         <span className="kk">{pasta.tipo === "sdm" ? "AFILIADA DO SDM" : "PRODUTO PRÓPRIO"}</span>
-        <h1 className="m-0 text-[26px] font-bold leading-tight lg:text-[30px]">{pasta.nome}</h1>
+        <h1 className="m-0 text-[1.625rem] font-bold leading-tight lg:text-[1.875rem]">{pasta.nome}</h1>
         <span className="mu">Fase: {FASES[fase]}{pasta.paisVenda ? ` · vende pra ${pasta.paisVenda.toUpperCase()}` : ""}</span>
       </div>
       {(pasta.dados as { fichaMudou?: boolean }).fichaMudou ? <div className="warn">Você mudou a ficha do produto. Confira a oferta, o ebook e a página: talvez precisem ser refeitos.</div> : null}
@@ -104,7 +104,7 @@ export default async function Pasta({ params }: PageProps<"/app/p/[id]">) {
                     {e.ok ? <span className="absolute -bottom-1 -right-1 grid size-[18px] place-items-center rounded-full border-2 border-bg bg-ok text-accent-ink"><Icone nome="check" tamanho={11} espessura={3} /></span> : null}
                   </span>
                   <span className="flex flex-1 flex-col gap-0.5">
-                    <span className="text-[15px] font-semibold">{e.nome}</span>
+                    <span className="text-[0.9375rem] font-semibold">{e.nome}</span>
                     <span className={`text-xs ${e.ok ? "text-ok" : e.agora ? "text-accent-2" : "text-muted"}`}>{sub}</span>
                   </span>
                   {!e.travada ? <span aria-hidden className="text-muted">›</span> : null}

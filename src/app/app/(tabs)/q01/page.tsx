@@ -1,3 +1,4 @@
+import { primeiroNome } from "@/lib/domain/nome";
 import { asc, eq } from "drizzle-orm";
 import type { Metadata } from "next";
 import { PageTitle } from "@/components/app/ui";
@@ -21,16 +22,16 @@ export default async function Q01({ searchParams }: PageProps<"/app/q01">) {
   const ativa = pastas.find((p) => p.id === student.produtoAtivo) ?? pastas[0];
   const agora = ativa?.etapas.find((e) => e.agora);
   const sugestoes = [
-    agora ? `Me explica a etapa "${agora.nome}"` : "Por onde eu começo?",
-    "O que é CTR?",
-    "Qual a diferença entre anúncio pago e vídeo orgânico?",
-    "O que eu faço agora no app?",
+    "O que eu faço agora?",
+    agora ? `Me explica o passo "${agora.nome}"` : "Como funciona o app?",
+    "Como eu ganho dinheiro com isso?",
+    "Divulgar pagando ou de graça: qual é melhor pra mim?",
   ];
   return (
     <>
       <PageTitle>Professora</PageTitle>
       <Chat
-        nome={student.nome.split(/\s+/)[0] ?? ""}
+        nome={primeiroNome(student.nome)}
         inicial={hist.map((h) => ({ id: h.id, eu: h.papel === "user", texto: h.texto }))}
         sugestoes={sugestoes}
         pastas={pastas.map((p) => ({ id: p.id, nome: p.nome }))}

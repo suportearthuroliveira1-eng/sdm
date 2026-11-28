@@ -12,7 +12,7 @@ export const FASES_PASTA: Record<"proprio" | "sdm", Fase[]> = {
   proprio: [
     { k: "comecar", nome: "Começar", icone: "info", cor: "var(--accent)", slugs: ["entenda"] },
     { k: "criar", nome: "Criar", icone: "lampada", cor: "var(--c-amber)", slugs: ["ideias", "ficha", "oferta", "mercado"] },
-    { k: "ebook", nome: "Ebook", icone: "livro", cor: "var(--ok)", slugs: ["ebook", "revisao"] },
+    { k: "ebook", nome: "Livro", icone: "livro", cor: "var(--ok)", slugs: ["ebook", "revisao"] },
     { k: "vender", nome: "Vender", icone: "carrinho", cor: "var(--c-sky)", slugs: ["pagina", "plataforma", "conta", "teste"] },
     { k: "divulgar", nome: "Divulgar", icone: "megafone", cor: "var(--c-pink)", slugs: DIVULGAR },
   ],

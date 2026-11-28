@@ -59,7 +59,7 @@ export default async function DV01({ params, searchParams }: PageProps<"/app/dv0
           <span className="grid size-12 shrink-0 place-items-center rounded-2xl" style={{ color: ABAS[i]!.cor, background: `color-mix(in srgb, ${ABAS[i]!.cor} 16%, transparent)` }}><Icone nome={ABAS[i]!.icone} tamanho={26} /></span>
           <div className="flex flex-col">
             <span className="kk">CRIATIVOS E ROTEIROS · PASSO {i + 1} DE {ABAS.length}</span>
-            <h1 className="m-0 text-[24px] font-bold leading-tight lg:text-[28px]">{ABAS[i]!.nome}</h1>
+            <h1 className="m-0 text-[1.5rem] font-bold leading-tight lg:text-[1.75rem]">{ABAS[i]!.nome}</h1>
           </div>
         </div>
         <p className="tx m-0">{ABAS[i]!.ajuda}</p>
@@ -92,7 +92,7 @@ export default async function DV01({ params, searchParams }: PageProps<"/app/dv0
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
               <h2 id="h-ads" className="m-0 text-lg font-bold">Anúncios ({ads.length})</h2>
-              <p className="mu m-0 text-[13px]">Cada um tem gancho (faz parar), meio (mostra o produto) e chamada (diz o que fazer). Baixe o criativo pronto em PNG.</p>
+              <p className="mu m-0 text-[0.8125rem]">Cada um tem gancho (faz parar), meio (mostra o produto) e chamada (diz o que fazer). Baixe o criativo pronto em PNG.</p>
             </div>
             <GerarButton pastaId={pasta.id} tipo="anuncio" label={ads.length ? "Gerar mais 3 anúncios" : "Gerar 3 anúncios"} className={ads.length ? "b2" : "b1"} />
           </div>
@@ -116,11 +116,11 @@ export default async function DV01({ params, searchParams }: PageProps<"/app/dv0
                     className="flex h-[180px] items-end rounded-xl bg-cover bg-center p-3"
                     style={{ backgroundColor: CORES[a.cor % 4], backgroundImage: imgFundo?.storagePath && urls[imgFundo.storagePath] ? `url(${urls[imgFundo.storagePath]})` : undefined }}
                   >
-                    <span className="rounded-lg bg-bg px-2 py-1.5 text-[15px] font-bold leading-snug"><T x={a.gancho.x} pt={a.gancho.pt} /></span>
+                    <span className="rounded-lg bg-bg px-2 py-1.5 text-[0.9375rem] font-bold leading-snug"><T x={a.gancho.x} pt={a.gancho.pt} /></span>
                   </div>
-                  <div className="flex flex-col gap-0.5"><span className="text-[11px] font-bold text-warn">GANCHO</span><span className="tx"><T x={a.gancho.x} pt={a.gancho.pt} /></span></div>
-                  <div className="flex flex-col gap-0.5"><span className="text-[11px] font-bold text-warn">MEIO</span><span className="tx"><T x={a.meio.x} pt={a.meio.pt} /></span></div>
-                  <div className="flex flex-col gap-0.5"><span className="text-[11px] font-bold text-warn">CHAMADA</span><span className="tx"><T x={a.chamada.x} pt={a.chamada.pt} /></span></div>
+                  <div className="flex flex-col gap-0.5"><span className="text-[0.75rem] font-bold text-warn">GANCHO</span><span className="tx"><T x={a.gancho.x} pt={a.gancho.pt} /></span></div>
+                  <div className="flex flex-col gap-0.5"><span className="text-[0.75rem] font-bold text-warn">MEIO</span><span className="tx"><T x={a.meio.x} pt={a.meio.pt} /></span></div>
+                  <div className="flex flex-col gap-0.5"><span className="text-[0.75rem] font-bold text-warn">CHAMADA</span><span className="tx"><T x={a.chamada.x} pt={a.chamada.pt} /></span></div>
                   <div className="flex flex-wrap gap-2">
                     <CopyButton text={a.texto.x} label="Copiar texto" />
                     {(["1:1", "4:5", "9:16"] as const).map((f) => (
@@ -168,7 +168,7 @@ export default async function DV01({ params, searchParams }: PageProps<"/app/dv0
               <div className="flex flex-col gap-2">
                 {(roteiro.conteudo as { roteiros: Roteiro[] }).roteiros.map((r, i) => (
                   <div key={i} className="cd gap-1">
-                    <span className="text-[11px] font-bold text-warn">ROTEIRO {i + 1} · {r.formato.toUpperCase()}</span>
+                    <span className="text-[0.75rem] font-bold text-warn">ROTEIRO {i + 1} · {r.formato.toUpperCase()}</span>
                     <span className="tx"><b>Gancho (0–2 s):</b> <T x={r.gancho.x} pt={r.gancho.pt} /></span>
                     <span className="tx"><b>Meio:</b> {r.meio}</span>
                     <span className="tx"><b>Chamada:</b> <T x={r.chamada.x} pt={r.chamada.pt} /></span>
@@ -213,7 +213,7 @@ export default async function DV01({ params, searchParams }: PageProps<"/app/dv0
       <section aria-labelledby="h-i" className="flex flex-col gap-3">
         <div>
           <h2 id="h-i" className="m-0 text-lg font-bold">Imagens ({imgs.length})</h2>
-          <p className="mu m-0 text-[13px]">Gere com IA ou envie a sua (foto, print, arte). Elas ficam guardadas na pasta e podem virar fundo dos criativos.</p>
+          <p className="mu m-0 text-[0.8125rem]">Gere com IA ou envie a sua (foto, print, arte). Elas ficam guardadas na pasta e podem virar fundo dos criativos.</p>
         </div>
         <ImagemForms id={pasta.id} promptBase={base?.img ?? vit?.promptImagem ?? ""} ia={ia} />
         {imgs.length ? (

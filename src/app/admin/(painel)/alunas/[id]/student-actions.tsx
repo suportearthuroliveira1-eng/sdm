@@ -69,7 +69,7 @@ function PasswordBox({ studentId }: { studentId: string }) {
   return (
     <form action={action} className="acd gap-3">
       <h2 className="text-base font-bold">Senha da aluna</h2>
-      <p className="mu text-[13px]">Defina uma senha pra ela entrar com e-mail e senha. Passe a senha pra ela por um canal seguro; ela pode trocar depois no app.</p>
+      <p className="mu text-[0.8125rem]">Defina uma senha pra ela entrar com e-mail e senha. Passe a senha pra ela por um canal seguro; ela pode trocar depois no app.</p>
       <div className="flex flex-wrap gap-2">
         <label htmlFor="nova-senha" className="sr-only">Nova senha</label>
         <input id="nova-senha" name="senha" type="text" autoComplete="off" required minLength={8} placeholder="8+ caracteres, letra e número" className="ain flex-[1_1_240px]" />

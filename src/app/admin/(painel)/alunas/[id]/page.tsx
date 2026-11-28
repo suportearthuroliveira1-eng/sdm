@@ -40,7 +40,7 @@ export default async function AD03({ params }: PageProps<"/admin/alunas/[id]">) 
       <Link href="/admin/alunas" className="text-sm text-muted hover:text-text">← Alunas</Link>
       <AdminHead id="AD03" t="Ficha da aluna" d={`${student.nome} · ${student.code}`} />
       <div>
-        <p className="mu text-[13px]">{student.email}{student.whatsapp ? ` · ${student.whatsapp}` : ""}{student.paisMora ? ` · mora em ${student.paisMora}` : ""}</p>
+        <p className="mu text-[0.8125rem]">{student.email}{student.whatsapp ? ` · ${student.whatsapp}` : ""}{student.paisMora ? ` · mora em ${student.paisMora}` : ""}</p>
       </div>
 
       <dl className="acd grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">

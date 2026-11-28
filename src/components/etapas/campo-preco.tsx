@@ -18,7 +18,7 @@ export function CampoPreco({ id, name, moeda, faixa, inicial, onChange }: { id: 
       <div className="flex flex-wrap items-center gap-2">
         <div className={`flex min-h-[46px] items-center rounded-[calc(var(--raio)-2px)] border bg-surface pl-3 ${alto ? "border-danger" : "border-line-2 focus-within:border-accent"}`}>
           <span className="text-sm font-bold text-muted">{SIMBOLO[moeda]}</span>
-          <input id={id} name={name} inputMode="decimal" value={v} onChange={(e) => set(e.target.value)} aria-invalid={alto} aria-describedby={`${id}-ajuda`} className="w-24 bg-transparent px-2 text-[15px] text-text focus:outline-none" />
+          <input id={id} name={name} inputMode="decimal" value={v} onChange={(e) => set(e.target.value)} aria-invalid={alto} aria-describedby={`${id}-ajuda`} className="w-24 bg-transparent px-2 text-[0.9375rem] text-text focus:outline-none" />
         </div>
         {n !== faixa.sugerido ? (
           <button type="button" className="rounded-full border border-ok-line bg-ok-bg px-3 py-2 text-xs font-bold text-ok" onClick={() => set(String(faixa.sugerido))}>

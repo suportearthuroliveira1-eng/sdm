@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { cookies } from "next/headers";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { SwRegister } from "@/components/pwa/sw-register";
 import { NavProgress } from "@/components/ux/nav-progress";
@@ -40,8 +41,9 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const tema = await temaApp();
+  const letra = (await cookies()).get("letra")?.value;
   return (
-    <html lang="pt-BR" className={`${jakarta.variable} h-full antialiased`} data-animacoes={tema && !tema.animacoes ? "off" : undefined}>
+    <html lang="pt-BR" className={`${jakarta.variable} h-full antialiased`} data-animacoes={tema && !tema.animacoes ? "off" : undefined} data-letra={letra === "grande" || letra === "enorme" ? letra : undefined}>
       {/* Aparência do Admin → Aparência (só cores validadas #RRGGBB entram aqui) */}
       {tema ? <head><style dangerouslySetInnerHTML={{ __html: cssDoTema(tema) }} /></head> : null}
       <body className="min-h-full">

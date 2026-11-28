@@ -75,7 +75,7 @@ export default async function AD02({ searchParams }: PageProps<"/admin/alunas">)
       </nav>
 
       <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
-        <table className="w-full border-collapse text-[13px]">
+        <table className="w-full border-collapse text-[0.8125rem]">
           <thead>
             <tr>
               {["ID", "Aluna", "País", "Trilha", "Onde está", "Funil", "Acessos", ""].map((h) => (
@@ -85,11 +85,11 @@ export default async function AD02({ searchParams }: PageProps<"/admin/alunas">)
           </thead>
           <tbody>
             {rows.length === 0 ? (
-              <tr><td colSpan={8} className="mu p-3 text-[13px]">Nenhuma aluna {q || f !== "todas" ? "encontrada" : "cadastrada ainda"}.</td></tr>
+              <tr><td colSpan={8} className="mu p-3 text-[0.8125rem]">Nenhuma aluna {q || f !== "todas" ? "encontrada" : "cadastrada ainda"}.</td></tr>
             ) : (
               rows.map((r) => (
                 <tr key={r.id}>
-                  <td className="mu border-b border-line-3 p-3 align-top text-[13px]">{r.code}</td>
+                  <td className="mu border-b border-line-3 p-3 align-top text-[0.8125rem]">{r.code}</td>
                   <td className="border-b border-line-3 p-3 align-top font-semibold">{r.nome}{r.ativo ? null : <span className="ml-2 text-xs font-normal text-danger">desativada</span>}<br /><span className="mu font-normal">{r.email}</span></td>
                   <td className="border-b border-line-3 p-3 align-top">{r.pais ?? "—"}</td>
                   <td className="border-b border-line-3 p-3 align-top">{trilha(r)}</td>
@@ -103,7 +103,7 @@ export default async function AD02({ searchParams }: PageProps<"/admin/alunas">)
           </tbody>
         </table>
       </div>
-      <span className="mu text-[13px]">&quot;Onde está&quot; (etapa da jornada) passa a aparecer quando as etapas do app existirem (Fase 2–3).</span>
+      <span className="mu text-[0.8125rem]">&quot;Onde está&quot; (etapa da jornada) passa a aparecer quando as etapas do app existirem (Fase 2–3).</span>
 
       <div className="grid gap-3.5 xl:grid-cols-2">
         <NewStudentForm />

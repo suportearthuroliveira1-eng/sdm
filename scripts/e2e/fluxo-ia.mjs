@@ -28,7 +28,7 @@ try {
     await p.waitForTimeout(600);
   }
   await p.waitForURL(/a06/); log("3 resultado IA ok"); await shot("a06");
-  await p.getByRole("link", { name: "Está certo" }).click(); await p.waitForURL(/caminho/);
+  await p.getByRole("link", { name: /está certo/i }).click(); await p.waitForURL(/caminho/);
   await p.locator("form").filter({ hasText: "Criar meu produto com a IA" }).getByRole("button", { name: "Escolher" }).click();
   await p.waitForURL(B + "/app"); log("4 início:", (await p.locator("#prox").innerText())); await shot("inicio");
   await p.getByRole("link", { name: "Fazer agora" }).click(); await p.waitForURL(/\/entenda/);
@@ -40,8 +40,8 @@ try {
   await p.getByLabel("O que você sabe desse assunto?").fill("Cozinho todo dia pra minha família depois do trabalho, faço marmitas no domingo e congelo. Sei aproveitar sobras e fazer lista de compras barata.");
   await p.getByLabel("O que você NÃO quer prometer?").fill("Emagrecimento e economia de valor certo.");
   await p.getByRole("button", { name: /Montar a ficha com as minhas respostas/ }).click();
-  await p.getByText("SUA FICHA", { exact: true }).waitFor(); log("8 ficha IA:", (await p.locator("dl").first().innerText()).replace(/\n/g, " | ").slice(0, 220)); await shot("ficha");
-  await p.getByRole("link", { name: /Ficha certa/ }).click(); await p.waitForURL(/\/oferta/);
+  await p.getByText("O resumo do seu produto", { exact: true }).waitFor(); log("8 ficha IA:", (await p.locator("dl").first().innerText()).replace(/\n/g, " | ").slice(0, 220)); await shot("ficha");
+  await p.getByRole("link", { name: /Está certo, próximo passo/ }).click(); await p.waitForURL(/\/oferta/);
   await p.getByRole("button", { name: /Montar a oferta/ }).click(); await p.getByText("PREÇO SUGERIDO").waitFor(); log("9 oferta:", (await p.locator(".cd").filter({ hasText: "PREÇO SUGERIDO" }).innerText()).replace(/\n/g, " ")); await shot("oferta");
   await p.getByRole("button", { name: "Aprovar a oferta" }).click(); await p.waitForURL(/\/mercado/); log("10 idioma e país");
   await p.getByRole("radio", { name: /Estados Unidos/ }).click(); await p.getByRole("button", { name: /Confirmar: vender em/ }).click(); await p.waitForURL(/\/ebook/); log("10b ebook");

@@ -22,7 +22,7 @@ export default async function V09({ params, searchParams }: PageProps<"/app/v09/
   return (
     <div className="flex flex-col gap-3.5">
       <PastaHead id={pasta.id} code={pasta.code} produto={vit?.nome ?? ""} k="BIBLIOTECA" t="Tudo desse produto" />
-      <p className="tx text-[13px]">Tudo que o app fez pra esse produto. Nada vai pro ar sem você aprovar.</p>
+      <p className="tx text-[0.8125rem]">Tudo que o app fez pra esse produto. Nada vai pro ar sem você aprovar.</p>
       <nav aria-label="Filtro" className="flex gap-2 overflow-x-auto pb-1">
         {chips.map(([k, l]) => (
           <Link key={k} href={`/app/v09/${pasta.id}?f=${k}`} className={`flex min-h-11 flex-none items-center rounded-[22px] border px-3 text-xs font-semibold no-underline ${f === k ? "border-accent bg-sel text-text" : "border-line-2 text-text-2"}`}>{l}</Link>
@@ -38,7 +38,7 @@ export default async function V09({ params, searchParams }: PageProps<"/app/v09/
                 <span className="kk">{(NOME_TIPO[it.tipo] ?? it.tipo).toUpperCase()}</span>
                 <span className="mu">{it.code} · v{it.versao} · {it.status}</span>
               </div>
-              <p className="tx m-0 line-clamp-5 whitespace-pre-line text-[13px]">{txt}</p>
+              <p className="tx m-0 line-clamp-5 whitespace-pre-line text-[0.8125rem]">{txt}</p>
               <div className="flex flex-wrap items-center gap-2">
                 <CopyButton text={txt} />
                 {it.tipo === "anuncio" ? <Link href={`/app/dv01/${pasta.id}#${it.id}`} className="mu">abrir criativo</Link> : null}

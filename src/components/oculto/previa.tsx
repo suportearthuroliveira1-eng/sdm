@@ -72,8 +72,8 @@ export function PreviaOculto(p: Props) {
       <section className="oc-ceu relative isolate flex min-h-[420px] flex-col items-center justify-between overflow-hidden rounded-3xl border border-c-amber/30 p-5 text-center">
         <CeuEstrelado />
         <div className="relative z-10 flex flex-col items-center gap-2">
-          <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-c-amber">Só pra convidadas</span>
-          <h1 className="oc-titulo m-0 text-[32px] font-extrabold leading-tight">País Oculto</h1>
+          <span className="text-[0.75rem] font-bold uppercase tracking-[0.3em] text-c-amber">Só pra convidadas</span>
+          <h1 className="oc-titulo m-0 text-[2rem] font-extrabold leading-tight">País Oculto</h1>
           <p className="m-0 max-w-xs text-sm text-text-2">{p.convite || `${p.nome}, existem mercados que quase ninguém do Brasil enxerga. Atrás desse portão estão eles e a estratégia pra chegar lá.`}</p>
         </div>
         <button type="button" onClick={tentarAbrir} aria-label="Portão trancado: ver como entrar" className={`relative z-10 my-4 grid size-36 place-items-center rounded-t-full border-4 border-[#3a2f57] ${tremeu ? "oc-treme" : ""}`} style={{ background: "repeating-linear-gradient(90deg, #6b4423 0 10px, #5a3a1e 10px 12px)" }}>
@@ -92,7 +92,7 @@ export function PreviaOculto(p: Props) {
             <div key={a.sigla} className="oc-revela relative flex aspect-[3/4] flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl border border-c-amber/30 bg-surface" style={{ animationDelay: `${i * 150}ms` }}>
               <span className="grid size-11 place-items-center rounded-xl text-sm font-extrabold text-accent-ink blur-[3px]" style={{ background: a.cor }}>{a.sigla}</span>
               <span className="text-xs font-bold blur-[4px]">{a.nome}</span>
-              <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 bg-bg/70 py-1.5 text-[10px] font-bold text-c-amber"><Icone nome="escudo" tamanho={11} /> secreto</span>
+              <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 bg-bg/70 py-1.5 text-[0.75rem] font-bold text-c-amber"><Icone nome="escudo" tamanho={11} /> secreto</span>
             </div>
           ))}
         </div>
@@ -104,16 +104,16 @@ export function PreviaOculto(p: Props) {
         {ENTREGA.map((e, i) => (
           <div key={e.t} className="oc-revela flex gap-3 rounded-2xl border border-line bg-surface p-3.5" style={{ animationDelay: `${200 + i * 120}ms` }}>
             <span className="oc-selo grid size-10 shrink-0 place-items-center rounded-full border-2 border-c-amber/70 text-c-amber" style={{ animationDelay: `${300 + i * 120}ms` }}><Icone nome={e.icone} tamanho={19} /></span>
-            <span className="flex flex-col gap-0.5"><span className="font-bold">{e.t}</span><span className="text-[13px] leading-snug text-text-2">{e.d}</span></span>
+            <span className="flex flex-col gap-0.5"><span className="font-bold">{e.t}</span><span className="text-[0.8125rem] leading-snug text-text-2">{e.d}</span></span>
           </div>
         ))}
       </section>
 
       {/* oferta */}
       <section id="oc-oferta" className="oc-convite scroll-mt-20 flex flex-col gap-3 rounded-3xl border-[1.5px] border-c-amber/70 p-5" style={{ background: "linear-gradient(160deg, #1a1030, #0b0814)" }}>
-        <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-c-amber">{encerrada ? "Turma fechada" : "Turma aberta"}</span>
-        <span className="text-[22px] font-extrabold leading-tight">{encerrada ? "As vagas desta turma acabaram" : "Entre no País Oculto"}</span>
-        {!encerrada && p.preco ? <span className="oc-titulo text-[28px] font-extrabold">{p.preco}</span> : null}
+        <span className="text-[0.75rem] font-bold uppercase tracking-[0.25em] text-c-amber">{encerrada ? "Turma fechada" : "Turma aberta"}</span>
+        <span className="text-[1.375rem] font-extrabold leading-tight">{encerrada ? "As vagas desta turma acabaram" : "Entre no País Oculto"}</span>
+        {!encerrada && p.preco ? <span className="oc-titulo text-[1.75rem] font-extrabold">{p.preco}</span> : null}
 
         {!encerrada && falta ? (
           <div className="flex flex-col gap-1.5">
@@ -122,7 +122,7 @@ export function PreviaOculto(p: Props) {
               {[["dias", falta.d], ["horas", falta.h], ["min", falta.m], ["seg", falta.s]].map(([r, v]) => (
                 <span key={r} className="flex flex-col items-center rounded-xl bg-bg/60 py-2">
                   <span key={String(v)} className="ia-msg text-xl font-extrabold tabular-nums text-c-amber">{String(v).padStart(2, "0")}</span>
-                  <span className="text-[10px] uppercase tracking-wide text-muted">{r}</span>
+                  <span className="text-[0.75rem] uppercase tracking-wide text-muted">{r}</span>
                 </span>
               ))}
             </div>
@@ -138,7 +138,7 @@ export function PreviaOculto(p: Props) {
 
         {!encerrada ? (
           <>
-            <a href={p.checkoutUrl} target="_blank" rel="noopener" className="press flex min-h-14 items-center justify-center gap-2 rounded-2xl text-[17px] font-extrabold text-[#2a1a0e] no-underline shadow-[0_0_30px_color-mix(in_srgb,var(--c-amber)_45%,transparent)]" style={{ background: "linear-gradient(135deg, #ffe08a, var(--c-amber), #ffb86b)" }}>
+            <a href={p.checkoutUrl} target="_blank" rel="noopener" className="press flex min-h-14 items-center justify-center gap-2 rounded-2xl text-[1.0625rem] font-extrabold text-[#2a1a0e] no-underline shadow-[0_0_30px_color-mix(in_srgb,var(--c-amber)_45%,transparent)]" style={{ background: "linear-gradient(135deg, #ffe08a, var(--c-amber), #ffb86b)" }}>
               <Icone nome="carrinho" tamanho={20} /> Quero a chave do País Oculto
             </a>
             <span className="text-center text-xs text-text-2">Compre com o mesmo e-mail do app. O acesso abre sozinho aqui nesta aba logo depois do pagamento.</span>
@@ -150,7 +150,7 @@ export function PreviaOculto(p: Props) {
             {pend ? "Salvando..." : "Me avise quando abrir"}
           </button>
         )}
-        <span className="text-center text-[11px] text-muted">A IA não promete resultado: ela mostra o caminho, você decide e faz.</span>
+        <span className="text-center text-[0.75rem] text-muted">A IA não promete resultado: ela mostra o caminho, você decide e faz.</span>
       </section>
     </div>
   );

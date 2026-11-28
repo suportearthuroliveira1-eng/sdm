@@ -27,7 +27,7 @@ try {
     await p.waitForTimeout(600);
   }
   await p.waitForURL(/a06/); log("diagnóstico ok");
-  await p.getByRole("link", { name: "Está certo" }).click(); await p.waitForURL(/caminho/);
+  await p.getByRole("link", { name: /está certo/i }).click(); await p.waitForURL(/caminho/);
   await p.locator("form").filter({ hasText: "Criar meu produto com a IA" }).getByRole("button", { name: "Escolher" }).click();
   await p.waitForURL(B + "/app");
   await p.getByRole("link", { name: "Fazer agora" }).click(); await p.waitForURL(/\/entenda/);
@@ -39,9 +39,9 @@ try {
   await p.getByRole("button", { name: "Escolher esta" }).first().click(); await p.waitForURL(/\/ficha/); log("ficha");
   await shot("ficha");
   await p.getByRole("button", { name: /A IA monta a ficha pra mim/ }).click();
-  await p.getByText("SUA FICHA", { exact: true }).waitFor(); log("ficha pronta com um botão");
+  await p.getByText("O resumo do seu produto", { exact: true }).waitFor(); log("ficha pronta com um botão");
   await shot("ficha-pronta");
-  await p.getByRole("link", { name: /Ficha certa/ }).click(); await p.waitForURL(/\/oferta/);
+  await p.getByRole("link", { name: /Está certo, próximo passo/ }).click(); await p.waitForURL(/\/oferta/);
   await shot("oferta-guia", false);
   log("OK");
 } catch (e) { log("ERRO", e.message); await shot("erro"); process.exitCode = 1; }

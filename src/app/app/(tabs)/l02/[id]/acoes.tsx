@@ -1,28 +1,35 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useTransition } from "react";
 import { marcarAula } from "@/lib/actions/aulas";
 
-export function AulaAcoes({ id, vista, feita }: { id: string; vista: boolean; feita: boolean }) {
+/** Fim da aula: um botão principal ("Terminei esta aula") e, depois, "Próxima aula". */
+export function AulaAcoes({ id, vista, prox }: { id: string; vista: boolean; prox: { id: string; titulo: string } | null }) {
   const [pending, start] = useTransition();
-  const [st, setSt] = useState({ vista, feita });
-  const [toast, setToast] = useState("");
-  const run = (o: "vista" | "feita") =>
-    start(async () => {
-      const r = await marcarAula(id, o);
-      if (r.ok) {
-        setSt((s) => ({ vista: true, feita: o === "feita" ? true : s.feita }));
-        setToast(o === "vista" ? "Aula marcada como vista." : "Boa! Marcado como feito.");
-        setTimeout(() => setToast(""), 2400);
-      }
-    });
-  return (
-    <div className="flex flex-col gap-2">
-      <div className="grid grid-cols-2 gap-2 lg:max-w-md">
-        <button className="b2" disabled={pending || st.vista} onClick={() => run("vista")}>{st.vista ? "Aula vista" : "Marcar como vista"}</button>
-        <button className="b2" disabled={pending || st.feita} onClick={() => run("feita")}>{st.feita ? "Já fiz" : "Já fiz o \"Agora faça\""}</button>
+  const [ok, setOk] = useState(vista);
+  if (ok)
+    return (
+      <div className="flex flex-col gap-2 lg:max-w-md">
+        <span className="good text-center font-bold">Aula concluída</span>
+        {prox ? <Link href={`/app/l02/${encodeURIComponent(prox.id)}`} className="b1 no-underline">Próxima aula: {prox.titulo}</Link> : <Link href="/app/l01" className="b1 no-underline">Voltar pras aulas</Link>}
       </div>
-      <p role="status" aria-live="polite" className="mu h-4">{toast}</p>
-    </div>
+    );
+  return (
+    <button type="button" className="b1 lg:max-w-md" disabled={pending} onClick={() => start(async () => { const r = await marcarAula(id, "vista"); if (r.ok) setOk(true); })}>
+      {pending ? "Salvando..." : "Terminei esta aula"}
+    </button>
+  );
+}
+
+/** Caixinha "já fiz a tarefa" dentro do bloco da tarefa. */
+export function TarefaFeita({ id, feita }: { id: string; feita: boolean }) {
+  const [pending, start] = useTransition();
+  const [ok, setOk] = useState(feita);
+  return (
+    <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-[0.95rem] font-semibold">
+      <input type="checkbox" className="size-5 accent-[var(--accent)]" checked={ok} disabled={pending || ok} onChange={() => start(async () => { const r = await marcarAula(id, "feita"); if (r.ok) setOk(true); })} />
+      {ok ? "Tarefa feita" : "Já fiz a tarefa"}
+    </label>
   );
 }

@@ -93,25 +93,25 @@ export function PaisOcultoApp({ nome, catalogo, jaAbriu, mapa, estrategias, prec
             <circle cx="32" cy="32" r="3.5" fill="#2a1a0e" />
           </svg>
           <div className="flex flex-col gap-1">
-            <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-c-amber">O mapa secreto</span>
+            <span className="text-[0.75rem] font-bold uppercase tracking-[0.25em] text-c-amber">O mapa secreto</span>
             <h1 className="oc-titulo m-0 text-2xl font-extrabold">País Oculto</h1>
             <p className="m-0 text-sm text-text-2">A IA cruza o que você sabe com mercados que quase ninguém do Brasil enxerga.</p>
           </div>
         </div>
         {!mapa ? (
-          <button type="button" onClick={() => pedirMapa(false)} disabled={revelando} className="press relative mt-5 flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl text-[16px] font-extrabold text-[#2a1a0e]" style={{ background: "linear-gradient(135deg, #ffe08a, var(--c-amber), #ffb86b)" }}>
+          <button type="button" onClick={() => pedirMapa(false)} disabled={revelando} className="press relative mt-5 flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl text-[1rem] font-extrabold text-[#2a1a0e]" style={{ background: "linear-gradient(135deg, #ffe08a, var(--c-amber), #ffb86b)" }}>
             <Icone nome="globo" tamanho={20} /> {revelando ? "Revelando..." : "Revelar os meus países ocultos"}
           </button>
         ) : (
-          <p className="oc-revela relative mt-4 mb-0 rounded-2xl border border-c-amber/30 bg-bg/50 p-3 text-[14px] font-semibold leading-snug text-text">{mapa.segredo_geral}</p>
+          <p className="oc-revela relative mt-4 mb-0 rounded-2xl border border-c-amber/30 bg-bg/50 p-3 text-[0.875rem] font-semibold leading-snug text-text">{mapa.segredo_geral}</p>
         )}
       </section>
 
       <div role="tablist" aria-label="País Oculto" className="sticky top-0 z-10 -mx-1 grid grid-cols-3 gap-1 rounded-2xl border border-c-amber/30 bg-bg/90 p-1 backdrop-blur">
         {([["mapa", "Mapa", "globo"], ["estrategia", "Estratégia", "escudo"], ["produtos", "Produtos", "livro"]] as const).map(([k, t, ic]) => (
-          <button key={k} type="button" role="tab" aria-selected={aba === k} onClick={() => setAba(k)} className={`flex min-h-11 items-center justify-center gap-1.5 rounded-xl text-[13px] font-bold transition-colors ${aba === k ? "bg-c-amber text-[#2a1a0e]" : "text-text-2 hover:text-text"}`}>
+          <button key={k} type="button" role="tab" aria-selected={aba === k} onClick={() => setAba(k)} className={`flex min-h-11 items-center justify-center gap-1.5 rounded-xl text-[0.8125rem] font-bold transition-colors ${aba === k ? "bg-c-amber text-[#2a1a0e]" : "text-text-2 hover:text-text"}`}>
             <Icone nome={ic} tamanho={15} /> {t}
-            {k === "produtos" && produtos.length ? <span className={`rounded-full px-1.5 text-[10px] ${aba === k ? "bg-[#2a1a0e]/15" : "bg-c-amber/20 text-c-amber"}`}>{produtos.length}</span> : null}
+            {k === "produtos" && produtos.length ? <span className={`rounded-full px-1.5 text-[0.75rem] ${aba === k ? "bg-[#2a1a0e]/15" : "bg-c-amber/20 text-c-amber"}`}>{produtos.length}</span> : null}
           </button>
         ))}
       </div>
@@ -183,18 +183,18 @@ function CartaPais({ i, p, m, ativo, onAbrir, temEstrategia }: { i: number; p: P
         {/* verso: revelado */}
         <div className={`oc-face oc-verso flex flex-col gap-2.5 overflow-hidden rounded-3xl [grid-area:1/1] border-[1.5px] bg-surface p-4 ${ativo ? "shadow-[0_0_34px_color-mix(in_srgb,var(--c-amber)_35%,transparent)]" : ""}`} style={{ borderColor: `color-mix(in srgb, ${p.cor} 60%, transparent)`, background: `linear-gradient(160deg, color-mix(in srgb, ${p.cor} 16%, var(--surface)), var(--surface) 55%)` }}>
           <div className="flex items-center gap-3">
-            <span className="grid size-12 shrink-0 place-items-center rounded-2xl text-[15px] font-extrabold text-accent-ink" style={{ background: p.cor }}>{p.sigla}</span>
+            <span className="grid size-12 shrink-0 place-items-center rounded-2xl text-[0.9375rem] font-extrabold text-accent-ink" style={{ background: p.cor }}>{p.sigla}</span>
             <span className="flex flex-col">
-              <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: p.cor }}>{i === 0 ? "O melhor pra você" : `Opção ${i + 1}`}</span>
-              <span className="text-[17px] font-bold leading-tight">{p.nome}</span>
+              <span className="text-[0.75rem] font-bold uppercase tracking-wider" style={{ color: p.cor }}>{i === 0 ? "O melhor pra você" : `Opção ${i + 1}`}</span>
+              <span className="text-[1.0625rem] font-bold leading-tight">{p.nome}</span>
             </span>
           </div>
           <div className="flex flex-wrap gap-1.5">
-            <span className="rounded-full bg-bg/60 px-2.5 py-1 text-[11px] font-bold text-text-2">{p.idioma}</span>
-            <span className="rounded-full bg-bg/60 px-2.5 py-1 text-[11px] font-bold text-text-2">{p.moeda}</span>
+            <span className="rounded-full bg-bg/60 px-2.5 py-1 text-[0.75rem] font-bold text-text-2">{p.idioma}</span>
+            <span className="rounded-full bg-bg/60 px-2.5 py-1 text-[0.75rem] font-bold text-text-2">{p.moeda}</span>
           </div>
-          <p className="m-0 text-[13px] leading-snug text-text"><b>Por que você:</b> {m.por_que_voce}</p>
-          <p className="m-0 text-[13px] leading-snug text-text-2"><b className="text-c-amber">A vantagem escondida:</b> {m.vantagem}</p>
+          <p className="m-0 text-[0.8125rem] leading-snug text-text"><b>Por que você:</b> {m.por_que_voce}</p>
+          <p className="m-0 text-[0.8125rem] leading-snug text-text-2"><b className="text-c-amber">A vantagem escondida:</b> {m.vantagem}</p>
           <button type="button" onClick={onAbrir} className="b1 mt-auto min-h-11 text-sm">{temEstrategia ? "Ver a estratégia secreta" : "Abrir a estratégia secreta"}</button>
         </div>
       </div>
@@ -207,7 +207,7 @@ function Dossie({ p, e, faixa, moeda, onCriar, onOutra, criando, gerando, marcad
   const partes: { t: string; icone: Parameters<typeof Icone>[0]["nome"]; corpo: React.ReactNode }[] = [
     { t: "O produto ideal", icone: "livro", corpo: (
       <div className="flex flex-col gap-1.5">
-        <span className="text-[17px] font-bold">{e.produto.nome_provisorio}</span>
+        <span className="text-[1.0625rem] font-bold">{e.produto.nome_provisorio}</span>
         <span className="mu">{e.produto.formato}</span>
         <BiLinha r="Pra quem" v={e.produto.publico} />
         <BiLinha r="A dor" v={e.produto.dor} />
@@ -233,8 +233,8 @@ function Dossie({ p, e, faixa, moeda, onCriar, onOutra, criando, gerando, marcad
     <section id="oc-dossie" className="flex scroll-mt-20 flex-col gap-3" aria-label={`Estratégia secreta: ${p.nome}`}>
       <div className="oc-ceu oc-revela relative isolate overflow-hidden rounded-3xl border border-c-amber/40 p-5">
         <CeuEstrelado n={18} />
-        <span className="relative text-[11px] font-bold uppercase tracking-[0.25em] text-c-amber">Estratégia secreta · {p.nome}</span>
-        <p className="relative mb-0 mt-2 text-[17px] font-bold leading-snug text-text">{e.segredo}</p>
+        <span className="relative text-[0.75rem] font-bold uppercase tracking-[0.25em] text-c-amber">Estratégia secreta · {p.nome}</span>
+        <p className="relative mb-0 mt-2 text-[1.0625rem] font-bold leading-snug text-text">{e.segredo}</p>
         <a href={`/api/oculto/${p.k}`} target="_blank" rel="noopener" className="relative mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl border border-c-amber/60 px-4 text-sm font-bold text-c-amber no-underline hover:bg-c-amber/10">
           <Icone nome="livro" tamanho={16} /> Baixar o dossiê em PDF
         </a>
@@ -243,18 +243,18 @@ function Dossie({ p, e, faixa, moeda, onCriar, onOutra, criando, gerando, marcad
         <article key={x.t} className="oc-revela flex gap-3 rounded-2xl border border-line bg-surface p-4" style={{ animationDelay: `${250 + i * 220}ms` }}>
           <span className="oc-selo grid size-10 shrink-0 place-items-center rounded-full border-2 border-c-amber/70 text-c-amber" style={{ animationDelay: `${350 + i * 220}ms` }}><Icone nome={x.icone} tamanho={20} /></span>
           <div className="flex flex-1 flex-col gap-1.5">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-c-amber">{x.t}</span>
+            <span className="text-[0.75rem] font-bold uppercase tracking-wider text-c-amber">{x.t}</span>
             {x.corpo}
           </div>
         </article>
       ))}
       <div className="sticky bottom-[calc(64px+max(env(safe-area-inset-bottom),12px))] z-10 -mx-4 flex flex-col gap-2 border-t border-c-amber/30 bg-bg/95 px-4 py-3 backdrop-blur lg:bottom-0 lg:mx-0 lg:rounded-t-2xl lg:border-x">
         {produto ? (
-          <a href={produto.agora?.href ?? `/app/p/${produto.id}`} className="press flex min-h-13 items-center justify-center gap-2 rounded-2xl py-3 text-[16px] font-extrabold text-[#2a1a0e] no-underline" style={{ background: "linear-gradient(135deg, #ffe08a, var(--c-amber), #ffb86b)" }}>
+          <a href={produto.agora?.href ?? `/app/p/${produto.id}`} className="press flex min-h-13 items-center justify-center gap-2 rounded-2xl py-3 text-[1rem] font-extrabold text-[#2a1a0e] no-underline" style={{ background: "linear-gradient(135deg, #ffe08a, var(--c-amber), #ffb86b)" }}>
             <Icone nome="livro" tamanho={20} /> Continuar o meu produto ({produto.feitas} de {produto.total})
           </a>
         ) : (
-          <button type="button" onClick={onCriar} disabled={criando} className="press flex min-h-13 items-center justify-center gap-2 rounded-2xl py-3 text-[16px] font-extrabold text-[#2a1a0e]" style={{ background: "linear-gradient(135deg, #ffe08a, var(--c-amber), #ffb86b)" }}>
+          <button type="button" onClick={onCriar} disabled={criando} className="press flex min-h-13 items-center justify-center gap-2 rounded-2xl py-3 text-[1rem] font-extrabold text-[#2a1a0e]" style={{ background: "linear-gradient(135deg, #ffe08a, var(--c-amber), #ffb86b)" }}>
             <Icone nome="varinha" tamanho={20} /> {criando ? "Criando..." : "Criar este produto com a IA"}
           </button>
         )}
@@ -303,7 +303,7 @@ function PlanoAcao({ k, plano, marcados }: { k: string; plano: Estrategia["plano
                 const ch = `${i}.${j}`;
                 const ok = feitos.has(ch);
                 return (
-                  <label key={ch} className={`flex min-h-10 cursor-pointer items-start gap-2 rounded-lg px-1 py-1 text-[13px] ${ok ? "text-muted line-through" : "text-text-2"}`}>
+                  <label key={ch} className={`flex min-h-10 cursor-pointer items-start gap-2 rounded-lg px-1 py-1 text-[0.8125rem] ${ok ? "text-muted line-through" : "text-text-2"}`}>
                     <input type="checkbox" checked={ok} onChange={(ev) => marcar(ch, ev.target.checked)} className="mt-0.5 size-4 shrink-0 accent-[var(--c-amber)]" />
                     {a}
                   </label>
@@ -335,8 +335,8 @@ function MeusProdutos({ produtos, onEstrategia }: { produtos: ProdutoOculto[]; o
             <div className="flex items-start gap-3">
               <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-c-amber/15 text-c-amber"><Icone nome="livro" tamanho={22} /></span>
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-c-amber">{p.pais}</span>
-                <span className="text-[16px] font-bold leading-snug">{p.nome}</span>
+                <span className="text-[0.75rem] font-bold uppercase tracking-wider text-c-amber">{p.pais}</span>
+                <span className="text-[1rem] font-bold leading-snug">{p.nome}</span>
               </span>
             </div>
             <div className="flex items-center gap-2">

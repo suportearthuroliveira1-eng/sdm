@@ -18,11 +18,11 @@ export default async function Acesso({ params }: PageProps<"/acesso/[token]">) {
         <Brand src={marca.icone} />
         <div className="flex flex-col gap-0.5">
           <span className="text-base font-bold">Sistema Dólar Mundial</span>
-          <span className="mu text-[13px]">com {marca.nomeAmanda ?? "Amanda Gomes"}</span>
+          <span className="mu text-[0.8125rem]">com {marca.nomeAmanda ?? "Amanda Gomes"}</span>
         </div>
       </div>
       <div className="mt-[18px] flex flex-col gap-2.5">
-        <h1 className="m-0 text-[30px] font-bold leading-[1.15]">Seu acesso chegou</h1>
+        <h1 className="m-0 text-[1.875rem] font-bold leading-[1.15]">Seu acesso chegou</h1>
         <p className="tx text-base text-muted">Toque em entrar. Esse link funciona uma vez e vale por 72 horas.</p>
       </div>
       <div className="mt-auto">

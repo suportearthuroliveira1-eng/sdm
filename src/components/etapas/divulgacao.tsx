@@ -31,7 +31,7 @@ export async function Divulgar({ p }: { p: P }) {
       {sug ? (
         <div className="cd gap-1.5 border border-c-sky/40">
           <span className="kk">SUGESTÃO DO SEU DIAGNÓSTICO</span>
-          <span className="text-[15px] font-bold">{sug === "pago" ? "Anúncio pago" : sug === "org" ? "Vídeo orgânico" : "Os dois"}</span>
+          <span className="text-[0.9375rem] font-bold">{sug === "pago" ? "Anúncio pago" : sug === "org" ? "Vídeo orgânico" : "Os dois"}</span>
           {res?.divulgacao?.porque ? <span className="tx">{res.divulgacao.porque}</span> : null}
           {resp.verba || resp.preferencia ? (
             <span className="mu">
@@ -44,7 +44,7 @@ export async function Divulgar({ p }: { p: P }) {
       <div className="grid gap-3 sm:grid-cols-2">
         {op.map((o) => (
           <form key={o.k} action={escolherDivulgacao.bind(null, p.id, o.k)} className={`flex flex-col gap-2 rounded-2xl border-[1.5px] p-4 ${p.divulgacao === o.k ? "border-accent bg-sel" : "border-line bg-surface"}`}>
-            <span className="flex flex-wrap items-center gap-2 text-lg font-bold">{o.t}{sug === o.k ? <span className="rounded-lg bg-c-sky/15 px-2 py-0.5 text-[11px] font-bold text-c-sky">SUGERIDO</span> : null}</span>
+            <span className="flex flex-wrap items-center gap-2 text-lg font-bold">{o.t}{sug === o.k ? <span className="rounded-lg bg-c-sky/15 px-2 py-0.5 text-[0.75rem] font-bold text-c-sky">SUGERIDO</span> : null}</span>
             <span className="mu"><b className="text-text-2">Custo:</b> {o.custo}</span>
             <span className="mu"><b className="text-text-2">Tempo por dia:</b> {o.tempo}</span>
             <span className="mu"><b className="text-text-2">Velocidade:</b> {o.vel}</span>
@@ -156,7 +156,7 @@ export async function Numeros({ p, org }: { p: P; org: boolean }) {
       <Link href="/app/q01" className="b2 no-underline">Perguntar pra Professora</Link>
       {hist.length ? (
         <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
-          <table className="w-full border-collapse text-[13px]">
+          <table className="w-full border-collapse text-[0.8125rem]">
             <thead><tr>{(org ? ["Data", "Views", "Seguidores", "Comentários"] : ["Data", "Gasto", "CPM", "CTR", "CPC", "Vendas"]).map((h) => <th key={h} className="border-b border-line px-3 py-2 text-left font-semibold text-muted">{h}</th>)}</tr></thead>
             <tbody>
               {hist.map((h) => (

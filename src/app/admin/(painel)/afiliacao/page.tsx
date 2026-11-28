@@ -21,20 +21,20 @@ export default async function Afiliacao() {
   return (
     <>
       <AdminHead id="AFILIAÇÃO" t="Pedidos de afiliação ao SDM" d={`${pend.length} em análise`} />
-      {pend.length === 0 ? <p className="mu text-[13px]">Nenhum pedido esperando.</p> : null}
+      {pend.length === 0 ? <p className="mu text-[0.8125rem]">Nenhum pedido esperando.</p> : null}
       <div className="grid gap-3 xl:grid-cols-2">
         {pend.map((r) => (
           <div key={r.id} className="acd">
             <span className="kk">{r.aluna} · {r.code}</span>
             <span className="text-base font-bold">{r.nome}</span>
-            <span className="mu text-[13px]">{r.email} · pediu em {new Date((r.dados as { afiliacao: { pedidoEm: string } }).afiliacao.pedidoEm).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}</span>
+            <span className="mu text-[0.8125rem]">{r.email} · pediu em {new Date((r.dados as { afiliacao: { pedidoEm: string } }).afiliacao.pedidoEm).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}</span>
             <Decidir pastaId={r.id} />
           </div>
         ))}
       </div>
       {resto.length ? (
         <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
-          <table className="w-full border-collapse text-[13px]">
+          <table className="w-full border-collapse text-[0.8125rem]">
             <thead><tr>{["Aluna", "Status", "Link / motivo"].map((h) => <th key={h} className="border-b border-line px-3 py-2.5 text-left font-semibold text-muted">{h}</th>)}</tr></thead>
             <tbody>
               {resto.map((r) => {

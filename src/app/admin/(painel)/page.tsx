@@ -59,29 +59,29 @@ export default async function AD01() {
         {kpis.map(([k, d, v]) => (
           <div key={k} className="acd">
             <span className="kk">{k}</span>
-            <span className="text-[26px] font-bold">{v}</span>
-            <span className="mu text-[13px]">{d}</span>
+            <span className="text-[1.625rem] font-bold">{v}</span>
+            <span className="mu text-[0.8125rem]">{d}</span>
           </div>
         ))}
       </div>
       <div className="acd">
         <span className="text-base font-bold">Jornada das alunas</span>
-        <span className="mu text-[13px]">Quantas chegaram em cada passo.</span>
+        <span className="mu text-[0.8125rem]">Quantas chegaram em cada passo.</span>
         {jornada.map(([label, v]) => (
           <div key={label} className="flex items-center gap-3">
-            <span className="w-[200px] shrink-0 text-[13px] sm:w-[260px]">{label}</span>
+            <span className="w-[200px] shrink-0 text-[0.8125rem] sm:w-[260px]">{label}</span>
             <div className="h-2.5 flex-1 overflow-hidden rounded-[5px] bg-line" role="img" aria-label={`${label}: ${v}`}>
               <div className="h-full rounded-[5px] bg-accent" style={{ width: `${(v / max) * 100}%` }} />
             </div>
-            <span className="mu w-[60px] text-right text-[13px]">{v}</span>
+            <span className="mu w-[60px] text-right text-[0.8125rem]">{v}</span>
           </div>
         ))}
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-3.5">
-        <div className="acd"><span className="kk">AULAS COM MAIS ABANDONO</span><span className="mu text-[13px]">[as 3 aulas com menor % assistido na semana · entra com o player na Fase 2]</span></div>
+        <div className="acd"><span className="kk">AULAS COM MAIS ABANDONO</span><span className="mu text-[0.8125rem]">[as 3 aulas com menor % assistido na semana · entra com o player na Fase 2]</span></div>
         <div className="acd">
           <span className="kk">DÚVIDAS DA SEMANA</span>
-          <span className="mu text-[13px]">[top 10 da professora, pago e orgânico separados · Fase 7]</span>
+          <span className="mu text-[0.8125rem]">[top 10 da professora, pago e orgânico separados · Fase 7]</span>
           <span aria-disabled="true" className="ab2 self-start opacity-50">Ver relatório</span>
         </div>
       </div>

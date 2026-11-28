@@ -27,18 +27,18 @@ export default async function V02() {
           <article key={v.id} className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4">
             <div className="flex items-center justify-between gap-2">
               <span className="kk">{v.code}</span>
-              {v.exemplo ? <span className="rounded-lg bg-warn-bg px-2 py-0.5 text-[10px] font-bold text-warn">EXEMPLO</span> : null}
+              {v.exemplo ? <span className="rounded-lg bg-warn-bg px-2 py-0.5 text-[0.75rem] font-bold text-warn">EXEMPLO</span> : null}
             </div>
             <h2 className="m-0 text-base font-bold leading-snug">{v.nome}</h2>
             <span className="mu">{[v.assunto, v.idioma ? IDIOMA[v.idioma] ?? v.idioma : null, v.paises.join(", ")].filter(Boolean).join(" · ")}</span>
             {v.resumo ? <p className="tx m-0">{v.resumo}</p> : null}
-            {v.promessa ? <p className="m-0 text-[13px] text-accent-2">&quot;{v.promessa}&quot;</p> : null}
+            {v.promessa ? <p className="m-0 text-[0.8125rem] text-accent-2">&quot;{v.promessa}&quot;</p> : null}
             <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
-              {v.seloOrg ? <span className="rounded-lg bg-ok-bg px-2 py-1 text-[11px] font-bold text-ok">Bom pra orgânico</span> : null}
-              {v.seloAd ? <span className="rounded-lg bg-sel px-2 py-1 text-[11px] font-bold text-accent-2">Bom pra anúncio</span> : null}
-              {v.funilIndicado ? <span className="rounded-lg border border-line-2 px-2 py-1 text-[11px] text-muted">Funil: {FUNIL[v.funilIndicado]}</span> : null}
+              {v.seloOrg ? <span className="rounded-lg bg-ok-bg px-2 py-1 text-[0.75rem] font-bold text-ok">Bom pra orgânico</span> : null}
+              {v.seloAd ? <span className="rounded-lg bg-sel px-2 py-1 text-[0.75rem] font-bold text-accent-2">Bom pra anúncio</span> : null}
+              {v.funilIndicado ? <span className="rounded-lg border border-line-2 px-2 py-1 text-[0.75rem] text-muted">Funil: {FUNIL[v.funilIndicado]}</span> : null}
             </div>
-            <span className="mu">Comissão: {v.comissaoValor ? `${v.comissaoValor}${v.comissaoTipo === "pct" ? "%" : ""}` : "[valor]"}</span>
+            <span className="mu">Comissão: {v.comissaoValor ? `${v.comissaoValor}${v.comissaoTipo === "pct" ? "%" : ""}` : "a combinar"}</span>
             {pastaDe.has(v.id) ? (
               <Link href={`/app/v05/${pastaDe.get(v.id)}`} className="b2 mt-1 no-underline">Abrir minha pasta</Link>
             ) : (

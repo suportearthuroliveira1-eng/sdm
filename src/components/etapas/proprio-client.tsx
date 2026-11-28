@@ -80,21 +80,28 @@ export function FichaEditavel({ pastaId, ficha }: { pastaId: string; ficha: Fich
   const campos: [keyof Ficha, string, string, string][] = [
     ["nome", "Nome", ficha.nome, ""],
     ["publico", "Pra quem é", ficha.publico.x, ficha.publico.pt],
-    ["dor", "Dor", ficha.dor.x, ficha.dor.pt],
-    ["promessa", "Promessa", ficha.promessa.x, ficha.promessa.pt],
-    ["o_que_e", "O que é", ficha.o_que_e.x, ficha.o_que_e.pt],
+    ["dor", "O problema que resolve", ficha.dor.x, ficha.dor.pt],
+    ["promessa", "O que a pessoa ganha", ficha.promessa.x, ficha.promessa.pt],
   ];
   return (
     <div className="flex flex-col gap-2">
-      <span className="kk">SUA FICHA</span>
+      <span className="text-[0.95rem] font-bold text-accent-2">O resumo do seu produto</span>
       <dl className="m-0 flex flex-col rounded-2xl border border-line bg-surface">
         {campos.map(([k, l, x, pt]) => <CampoFicha key={k} pastaId={pastaId} campo={k} label={l} x={x} pt={pt} />)}
-        <Linha label="Provas reais" v={ficha.provas_reais.length ? ficha.provas_reais.join(" · ") : "Nenhuma (a IA não inventa prova)"} />
-        <Linha label="Objeções" v={ficha.objecoes.map((o) => o.pt).join(" · ") || "—"} />
-        <Linha label="Não prometer" v={ficha.nao_prometer.join(" · ") || "—"} />
-        <Linha label="Ganchos" v={ficha.ganchos.map((g) => g.x).join(" · ")} />
       </dl>
-      <div className="cd"><span className="kk">POR QUE FUNCIONA</span><span className="tx">{ficha.por_que_funciona}</span></div>
+      <details className="group rounded-2xl border border-line bg-surface">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-3.5 font-semibold [&::-webkit-details-marker]:hidden">
+          Ver mais detalhes <span aria-hidden className="text-muted transition group-open:rotate-90">›</span>
+        </summary>
+        <dl className="m-0 flex flex-col border-t border-line">
+          <CampoFicha pastaId={pastaId} campo="o_que_e" label="O que é" x={ficha.o_que_e.x} pt={ficha.o_que_e.pt} />
+          <Linha label="Histórias reais" v={ficha.provas_reais.length ? ficha.provas_reais.join(" · ") : "Nenhuma (a IA não inventa história)"} />
+          <Linha label="O que pode fazer a pessoa desistir" v={ficha.objecoes.map((o) => o.pt).join(" · ") || "—"} />
+          <Linha label="O que você NÃO pode dizer" v={ficha.nao_prometer.join(" · ") || "—"} />
+          <Linha label="Frases pra chamar atenção" v={ficha.ganchos.map((g) => g.x).join(" · ")} />
+          <Linha label="Por que funciona" v={ficha.por_que_funciona} />
+        </dl>
+      </details>
     </div>
   );
 }
@@ -102,8 +109,8 @@ export function FichaEditavel({ pastaId, ficha }: { pastaId: string; ficha: Fich
 function Linha({ label, v }: { label: string; v: string }) {
   return (
     <div className="flex gap-2.5 border-b border-line-3 px-3.5 py-[11px] last:border-0">
-      <dt className="w-[110px] flex-none text-xs font-semibold text-muted">{label}</dt>
-      <dd className="m-0 flex-1 break-words text-[13px] leading-snug">{v}</dd>
+      <dt className="w-[120px] flex-none text-[0.85rem] font-semibold text-text-2">{label}</dt>
+      <dd className="m-0 flex-1 break-words text-[0.95rem] leading-snug">{v}</dd>
     </div>
   );
 }
@@ -115,7 +122,7 @@ function CampoFicha({ pastaId, campo, label, x, pt }: { pastaId: string; campo: 
   const [pending, start] = useTransition();
   return (
     <div className="flex gap-2.5 border-b border-line-3 px-3.5 py-[11px]">
-      <dt className="w-[110px] flex-none text-xs font-semibold text-muted">{label}</dt>
+      <dt className="w-[120px] flex-none text-[0.85rem] font-semibold text-text-2">{label}</dt>
       <dd className="m-0 flex flex-1 flex-col gap-1">
         {edit ? (
           <>
@@ -127,9 +134,9 @@ function CampoFicha({ pastaId, campo, label, x, pt }: { pastaId: string; campo: 
           </>
         ) : (
           <>
-            <span className="text-[13px] leading-snug">{x}</span>
-            {pt && pt !== x ? <span className="mu">{pt}</span> : null}
-            <button type="button" className="b3 min-h-9 self-start px-0 text-xs" onClick={() => setEdit(true)}>Corrigir este campo</button>
+            <span className="text-[0.95rem] leading-snug">{pt && pt !== x ? pt : x}</span>
+            {pt && pt !== x ? <span className="mu italic">{x}</span> : null}
+            <button type="button" className="b3 min-h-10 self-start px-0" onClick={() => setEdit(true)}>Mudar</button>
           </>
         )}
       </dd>
@@ -203,7 +210,7 @@ export function PaginaEditor({ itemId, status, blocos, formato }: { itemId: stri
                 </div>
               </>
             ) : (
-              <span className="whitespace-pre-line text-[15px] leading-normal">{pt ? b.pt : b.x}</span>
+              <span className="whitespace-pre-line text-[0.9375rem] leading-normal">{pt ? b.pt : b.x}</span>
             )}
             <span className="mu">Por que está aqui: {b.oq}</span>
             {edit !== i ? <button type="button" className="b3 min-h-9 self-start px-0 text-xs" onClick={() => { setEdit(i); setTxt(b.x); }}>Editar este bloco</button> : null}
@@ -249,13 +256,13 @@ export function MercadoEscolha({ pastaId, atual, sugerido, proxima, info, preco,
   return (
     <div className="flex flex-col gap-3">
       <div role="radiogroup" aria-label="Pra quem você vai vender" className="grid gap-2.5 sm:grid-cols-2">
-        {Object.entries(info).map(([k, m], i) => {
+        {Object.entries(info).sort(([a], [b]) => Number(b === sugerido) - Number(a === sugerido)).map(([k, m], i) => {
           const on = sel === k;
           return (
             <button key={k} type="button" role="radio" aria-checked={on} onClick={() => setSel(k)} style={{ animationDelay: `${i * 60}ms` }} className={`surge press flex flex-col items-start gap-1.5 rounded-2xl border-[1.5px] p-4 text-left text-text transition-colors ${on ? "border-c-sky bg-[color-mix(in_srgb,var(--c-sky)_12%,transparent)]" : "border-line bg-surface hover:border-c-sky/60"}`}>
-              {sugerido === k ? <span className="rounded-lg bg-c-sky/15 px-2 py-0.5 text-[11px] font-bold text-c-sky">SUGERIDO PELO DIAGNÓSTICO</span> : null}
+              {sugerido === k ? <span className="rounded-lg bg-c-sky/15 px-2 py-0.5 text-[0.75rem] font-bold text-c-sky">Sugerido pra você</span> : null}
               <span className="flex w-full items-center justify-between gap-2">
-                <span className="text-[17px] font-bold">{m.nome}</span>
+                <span className="text-[1.0625rem] font-bold">{m.nome}</span>
                 <span aria-hidden className={`grid size-6 place-items-center rounded-full border-[1.5px] ${on ? "border-c-sky bg-c-sky text-accent-ink" : "border-line-2"}`}>{on ? <Icone nome="check" tamanho={13} espessura={3} /> : null}</span>
               </span>
               <span className="text-sm text-text-2">{m.idioma} · {m.moeda}</span>
@@ -325,7 +332,7 @@ export function FichaPerguntas({ pastaId, inicial, temFicha }: { pastaId: string
       Object.entries(vals).forEach(([k, x]) => f.set(k, x));
       const r: R = await gerarFicha(pastaId, null, f).catch(() => ({ erro: "Não deu certo agora. Confira a internet e tente de novo." }));
       if (r.erro) return setErro(r.erro);
-      toast("Ficha pronta");
+      toast("Resumo pronto");
       router.refresh();
       setTimeout(() => document.getElementById("sua-ficha")?.scrollIntoView({ behavior: "smooth", block: "start" }), 400);
     });
@@ -338,14 +345,14 @@ export function FichaPerguntas({ pastaId, inicial, temFicha }: { pastaId: string
         <button type="button" onClick={gerar} disabled={ocupado} className="press surge flex items-center gap-4 rounded-2xl border-[1.5px] border-c-teal/70 p-4 text-left text-text" style={{ background: "linear-gradient(135deg, color-mix(in srgb, var(--c-teal) 18%, var(--surface)), color-mix(in srgb, var(--c-sky) 12%, var(--surface)))" }}>
           <span className="flutua grid size-12 shrink-0 place-items-center rounded-2xl bg-c-teal text-accent-ink">{gerando ? <Spinner /> : <Icone nome="varinha" tamanho={24} />}</span>
           <span className="flex flex-col gap-0.5">
-            <span className="text-[17px] font-bold">{abrir && !falta ? "Montar a ficha com as minhas respostas" : "A IA monta a ficha pra mim"}</span>
+            <span className="text-[1.0625rem] font-bold">{abrir && !falta ? "Montar a ficha com as minhas respostas" : "A IA monta a ficha pra mim"}</span>
             <span className="text-sm text-text-2">{abrir && !falta ? "A IA usa o que você escreveu + a ideia escolhida." : "Ela usa o seu diagnóstico e a ideia escolhida. Você confere tudo depois."}</span>
             <span className="text-xs font-bold text-c-teal">Leva uns 15 segundos</span>
           </span>
         </button>
       ) : null}
 
-      {!abrir ? (
+      {temFicha && !abrir ? null : !abrir ? (
         <button type="button" className="b3 self-center text-sm" onClick={() => setAbrir(true)}>Prefiro contar com as minhas palavras antes</button>
       ) : (
         <div className="surge flex flex-col gap-4 rounded-2xl border border-line bg-surface p-4">
@@ -359,9 +366,9 @@ export function FichaPerguntas({ pastaId, inicial, temFicha }: { pastaId: string
                   {ok ? <Icone nome="check" tamanho={15} espessura={3} /> : q.n}
                 </span>
                 <div className="flex flex-1 flex-col gap-1.5">
-                  <label htmlFor={`f-${q.k}`} className="flex flex-wrap items-center gap-2 text-[15px] font-bold">
+                  <label htmlFor={`f-${q.k}`} className="flex flex-wrap items-center gap-2 text-[0.9375rem] font-bold">
                     {q.t}
-                    {salvo === q.k ? <span className="text-[11px] font-normal text-ok">salvo</span> : null}
+                    {salvo === q.k ? <span className="text-[0.75rem] font-normal text-ok">salvo</span> : null}
                   </label>
                   <span className="mu text-sm">{q.ajuda}</span>
                   <textarea id={`f-${q.k}`} value={v[q.k]} maxLength={1500} placeholder={q.ex} onChange={(e) => setV({ ...v, [q.k]: e.target.value })} onBlur={() => salvar(q.k)} className="ta min-h-24" />

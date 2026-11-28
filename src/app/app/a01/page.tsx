@@ -15,7 +15,7 @@ export default async function A01() {
         <Brand src={marca.icone} />
         <div className="flex flex-col gap-0.5">
           <span className="text-base font-bold">Sistema Dólar Mundial</span>
-          <span className="mu text-[13px]">com {marca.nomeAmanda ?? "Amanda Gomes"}</span>
+          <span className="mu text-[0.8125rem]">com {marca.nomeAmanda ?? "Amanda Gomes"}</span>
         </div>
         {marca.fotoAmanda ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -23,7 +23,7 @@ export default async function A01() {
         ) : null}
       </div>
       <div className="mt-[18px] flex flex-col gap-2.5">
-        <h1 className="m-0 text-[30px] font-bold leading-[1.15]">Seu caminho pra ganhar em dólar, um passo por dia</h1>
+        <h1 className="m-0 text-[1.875rem] font-bold leading-[1.15]">Seu caminho pra ganhar em dólar, um passo por dia</h1>
         <p className="tx text-base text-muted">Você não precisa saber nada de internet. Aqui tudo é explicado antes, e você faz junto com a Amanda.</p>
       </div>
       <div className="mt-auto flex flex-col gap-2.5">

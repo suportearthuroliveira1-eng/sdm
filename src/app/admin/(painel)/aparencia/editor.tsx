@@ -78,7 +78,7 @@ export function EditorTema({ inicial }: { inicial: Tema }) {
                 <div className="flex min-w-0 flex-col">
                   <span className="text-sm font-bold">{l}</span>
                   <input aria-label={`${l} (código)`} value={t[k] as string} maxLength={7} onChange={(e) => setT({ ...t, [k]: e.target.value, preset: undefined })} className="w-24 bg-transparent font-mono text-xs text-muted focus:text-text focus:outline-none" />
-                  {d ? <span className="text-[11px] text-muted">{d}</span> : null}
+                  {d ? <span className="text-[0.75rem] text-muted">{d}</span> : null}
                 </div>
               </div>
             ))}

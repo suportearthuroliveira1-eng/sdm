@@ -1,3 +1,4 @@
+import { primeiroNome } from "@/lib/domain/nome";
 import "server-only";
 import { and, desc, eq, sql } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
@@ -35,7 +36,7 @@ export async function contextoDaAluna(studentId: string): Promise<string> {
   const est = await estadoDasPastas(rows.map((r) => r.id));
 
   const linhas: string[] = [];
-  linhas.push(`- Nome: ${student.nome.split(/\s+/)[0]}. Mora em: ${student.paisMora ?? "[não disse]"}. Idiomas: ${student.idiomas.join(", ") || "[não disse]"}.`);
+  linhas.push(`- Nome: ${primeiroNome(student.nome)}. Mora em: ${student.paisMora ?? "[não disse]"}. Idiomas: ${student.idiomas.join(", ") || "[não disse]"}.`);
   linhas.push(`- Primeiro acesso: ${student.diagnosticoEm ? "diagnóstico feito" : "diagnóstico AINDA NÃO feito"}; caminho escolhido: ${student.caminho ?? "ainda não escolheu"}.`);
 
   const r = (diag?.respostas ?? {}) as Record<string, unknown>;

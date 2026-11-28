@@ -20,7 +20,7 @@ export default async function Kit() {
           <div key={p.id} className="acd">
             <div className="flex items-center justify-between gap-2"><span className="kk">{p.tipo.toUpperCase()} · {p.idioma}</span><span className={p.ativo ? "text-xs text-ok" : "text-xs text-warn"}>{p.ativo ? "ativa" : "pausada"}</span></div>
             <span className="font-bold">{p.titulo}</span>
-            {p.texto ? <p className="mu m-0 whitespace-pre-line text-[13px]">{p.texto}</p> : null}
+            {p.texto ? <p className="mu m-0 whitespace-pre-line text-[0.8125rem]">{p.texto}</p> : null}
             <form action={alternarPeca.bind(null, p.id, !p.ativo)}><button className="ab2">{p.ativo ? "Pausar" : "Ativar"}</button></form>
           </div>
         ))}

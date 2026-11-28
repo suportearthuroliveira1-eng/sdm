@@ -29,7 +29,7 @@ export function SupportBox() {
   return (
     <div className="cd">
       <span className="text-sm font-bold">Ainda não deu certo?</span>
-      <span className="mu text-[13px]">Pode ser que a compra tenha sido feita com outro e-mail. O time confere pra você.</span>
+      <span className="mu text-[0.8125rem]">Pode ser que a compra tenha sido feita com outro e-mail. O time confere pra você.</span>
       {state.ok ? (
         <Notice tone="ok">{state.msg}</Notice>
       ) : open ? (

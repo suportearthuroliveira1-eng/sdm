@@ -1,5 +1,6 @@
 "use client";
 
+import { primeiroNome } from "@/lib/domain/nome";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
@@ -49,7 +50,7 @@ export function AppShell({ nome, isAdmin, marca = {}, children }: { nome: string
             // eslint-disable-next-line @next/next/no-img-element
             <img src={marca.icone} alt="" aria-hidden className="size-10 rounded-xl object-cover" />
           ) : (
-            <span aria-hidden className="flex size-10 items-center justify-center rounded-xl bg-accent text-[13px] font-bold text-accent-ink">SDM</span>
+            <span aria-hidden className="flex size-10 items-center justify-center rounded-xl bg-accent text-[0.8125rem] font-bold text-accent-ink">SDM</span>
           )}
           <span className="flex flex-col">
             <span className="text-sm font-bold text-text">Sistema Dólar Mundial</span>
@@ -93,7 +94,7 @@ export function AppShell({ nome, isAdmin, marca = {}, children }: { nome: string
         <header className="sticky top-0 z-10 hidden h-16 items-center justify-between border-b border-line bg-bg/90 px-10 backdrop-blur lg:flex">
           <span className="text-sm text-muted">{TABS.find((t) => t.href === ativa)?.label}</span>
           <span className="flex items-center gap-3 text-sm">
-            <span className="text-muted">Oi, {nome.split(/\s+/)[0]}</span>
+            <span className="text-muted">Oi, {primeiroNome(nome)}</span>
             <span aria-hidden className="flex size-8 items-center justify-center rounded-full bg-[#3B2F5C] text-xs font-bold">{inicial}</span>
           </span>
         </header>
@@ -113,7 +114,7 @@ export function AppShell({ nome, isAdmin, marca = {}, children }: { nome: string
                 key={t.href}
                 href={t.href}
                 aria-current={ativa === t.href ? "page" : undefined}
-                className={`flex h-14 flex-col items-center justify-center gap-1 text-[11px] no-underline ${ativa === t.href ? "font-bold text-text" : "text-muted"}`}
+                className={`flex h-14 flex-col items-center justify-center gap-1 text-[0.8rem] no-underline ${ativa === t.href ? "font-bold text-text" : "text-muted"}`}
               >
                 <span className={t.id === "OC" ? "text-c-amber" : undefined}>{t.icon}</span>
                 {t.label}
@@ -132,11 +133,11 @@ function MobileBack() {
     <div className="flex items-center gap-3 px-5 pt-4 lg:hidden">
       <button
         type="button"
-        aria-label="Voltar"
         onClick={() => (window.history.length > 1 ? router.back() : router.push("/app"))}
-        className="flex size-11 flex-none cursor-pointer items-center justify-center rounded-full border-0 bg-surface"
+        className="flex min-h-11 flex-none cursor-pointer items-center gap-1.5 rounded-full border-0 bg-surface pl-3 pr-4 text-[0.95rem] font-semibold text-text"
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F1F8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        Voltar
       </button>
     </div>
   );

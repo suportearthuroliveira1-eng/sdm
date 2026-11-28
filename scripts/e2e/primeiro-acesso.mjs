@@ -33,7 +33,7 @@ try {
   await p.waitForURL(/a06/); await p.waitForTimeout(1800); await shot("5-resultado");
   await p.getByRole("button", { name: "Por quê?" }).first().click(); await p.waitForTimeout(300); await shot("5b-por-que", true);
   log("resultado:", (await p.locator("main").innerText()).replace(/\n+/g, " | ").slice(0, 400));
-  await p.getByRole("link", { name: "Está certo" }).click(); await p.waitForURL(/caminho/); await p.waitForTimeout(1500); await shot("6-caminho", true);
+  await p.getByRole("link", { name: /está certo/i }).click(); await p.waitForURL(/caminho/); await p.waitForTimeout(1500); await shot("6-caminho", true);
   log("OK");
 } catch (e) { log("ERRO", e.message); await shot("erro", true); process.exitCode = 1; }
 await b.close();

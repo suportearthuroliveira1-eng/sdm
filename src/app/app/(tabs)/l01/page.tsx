@@ -15,10 +15,10 @@ export default async function L01() {
   const partes = [...new Set(j.modulos.map((m) => m.parte ?? ""))];
   return (
     <>
-      <PageTitle right={<span className="rounded-[10px] bg-ok-bg px-2.5 py-1 text-[11px] font-bold text-ok">PLANTÃO TODA SEMANA</span>}>Aulas</PageTitle>
+      <PageTitle right={<span className="rounded-[10px] bg-ok-bg px-2.5 py-1 text-[0.75rem] font-bold text-ok">PLANTÃO TODA SEMANA</span>}>Aulas</PageTitle>
       <div className="flex flex-col gap-3.5">
         <div className="flex flex-col gap-1.5">
-          <span className="mu text-[13px]">{j.vistas} de {j.total} aulas vistas</span>
+          <span className="mu text-[0.8125rem]">{j.vistas} de {j.total} aulas vistas</span>
           <Bar pct={pct} />
         </div>
         {j.proxima ? (
@@ -26,7 +26,7 @@ export default async function L01() {
             {PlayIcon}
             <span className="flex flex-col gap-0.5">
               <span className="kk">CONTINUAR DE ONDE PAROU</span>
-              <span className="text-[15px] font-bold">{j.proxima.titulo}</span>
+              <span className="text-[0.9375rem] font-bold">{j.proxima.titulo}</span>
               <span className="mu text-text-2">Aula {j.proxima.id}{j.proxima.minutos ? ` · ${j.proxima.minutos} min` : ""}</span>
             </span>
           </Item>
@@ -56,7 +56,7 @@ export default async function L01() {
                         ) : null}
                         <span className="flex items-center gap-3 p-3">
                         <span className="flex flex-1 flex-col gap-0.5">
-                          <span className={`text-[15px] font-bold ${m.lock.travado ? "text-muted" : ""}`}>{m.id} · {m.nome}</span>
+                          <span className={`text-[0.9375rem] font-bold ${m.lock.travado ? "text-muted" : ""}`}>{m.nome}</span>
                           <span className="mu">{m.lock.travado ? m.lock.motivo : `${vistas} de ${reais} aulas vistas`}</span>
                         </span>
                         <span className="mu text-base transition group-open:rotate-90" aria-hidden>›</span>
@@ -70,7 +70,7 @@ export default async function L01() {
                                 <span className="dot border-2 border-line-2">{LockIcon}</span>
                                 <span className="flex flex-1 flex-col gap-0.5">
                                   <span className="text-sm font-semibold">{a.titulo}</span>
-                                  <span className="mu">{a.id} · {a.lock.motivo}</span>
+                                  <span className="mu">{a.lock.motivo}</span>
                                 </span>
                               </div>
                             ) : (
@@ -84,7 +84,7 @@ export default async function L01() {
                                 ) : null}
                                 <span className="flex flex-1 flex-col gap-0.5">
                                   <span className="text-sm font-semibold">{a.titulo}</span>
-                                  <span className="mu">{a.id}{a.tipo ? ` · ${a.tipo}` : ""}{a.minutos ? ` · ${a.minutos} min` : ""}</span>
+                                  {a.minutos ? <span className="mu">{a.minutos} min</span> : null}
                                 </span>
                               </Link>
                             )}

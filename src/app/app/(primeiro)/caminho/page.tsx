@@ -31,8 +31,8 @@ export default async function Caminho() {
     <>
       <Passos atual={5} rotulo="Seu caminho" />
       <div className="surge flex flex-col gap-1">
-        <h1 className="m-0 text-[26px] font-bold leading-tight">Escolha seu caminho</h1>
-        <p className="m-0 text-[15px] text-text-2">Dá pra trocar ou somar depois.</p>
+        <h1 className="m-0 text-[1.625rem] font-bold leading-tight">Escolha seu caminho</h1>
+        <p className="m-0 text-[0.9375rem] text-text-2">Dá pra trocar ou somar depois.</p>
       </div>
       {ordem.map((o, i) => {
         const v = VIS[o.k as keyof typeof VIS];
@@ -42,13 +42,13 @@ export default async function Caminho() {
             <div className="flex items-center gap-3">
               <span className={`grid size-12 shrink-0 place-items-center rounded-2xl ${sug ? "flutua" : ""}`} style={{ color: v.cor, background: `color-mix(in srgb, ${v.cor} 16%, transparent)` }}><Icone nome={v.icone} tamanho={24} /></span>
               <span className="flex flex-1 flex-col">
-                {sug ? <span className="text-[10px] font-bold uppercase tracking-wider text-accent-2">Sugerido pra você</span> : null}
-                <span className="text-[17px] font-bold leading-snug">{o.t}</span>
+                {sug ? <span className="text-[0.75rem] font-bold uppercase tracking-wider text-accent-2">Sugerido pra você</span> : null}
+                <span className="text-[1.0625rem] font-bold leading-snug">{o.t}</span>
               </span>
             </div>
-            <span className="text-[14px] leading-snug text-text-2">{o.o}</span>
+            <span className="text-[0.875rem] leading-snug text-text-2">{o.o}</span>
             <div className="flex flex-wrap gap-1.5">
-              {v.chips.map((c) => <span key={c} className="rounded-full bg-bg/60 px-2.5 py-1 text-[11px] font-bold text-text-2">{c}</span>)}
+              {v.chips.map((c) => <span key={c} className="rounded-full bg-bg/60 px-2.5 py-1 text-[0.75rem] font-bold text-text-2">{c}</span>)}
             </div>
             <PraQueServe rotulo="Ver detalhes">
               <span className="flex flex-col gap-1"><span><b>Tempo:</b> {o.tempo}</span><span><b>Dinheiro:</b> {o.dinheiro}</span><span><b>Pra quem:</b> {o.quem}</span></span>

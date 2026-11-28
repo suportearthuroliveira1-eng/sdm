@@ -1,3 +1,4 @@
+import { primeiroNome } from "@/lib/domain/nome";
 import { SignJWT, jwtVerify, errors } from "jose";
 import { z } from "zod";
 
@@ -60,7 +61,7 @@ export function accessUrl(appUrl: string, token: string) {
 
 /** Mensagem pronta pro WhatsApp. Texto editável no admin (settings.msg_acesso_whatsapp). */
 export function whatsappAccessMessage(template: string, vars: { nome: string; link: string; horas?: number }) {
-  const primeiro = vars.nome.trim().split(/\s+/)[0] ?? vars.nome;
+  const primeiro = primeiroNome(vars.nome) || vars.nome;
   return template
     .replaceAll("{nome}", primeiro)
     .replaceAll("{link}", vars.link)

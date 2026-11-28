@@ -43,7 +43,7 @@ export async function ProprioEntenda({ p, proxima }: { p: P; proxima: string }) 
       <section className="surge flex items-center gap-3 rounded-3xl border border-line p-4" style={{ background: "radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--c-teal) 14%, transparent), transparent 55%), var(--surface)" }}>
         <span className="shrink-0"><Robo tamanho={76} /></span>
         <span className="flex flex-col gap-1">
-          <span className="text-[20px] font-bold leading-snug">Vamos criar o seu ebook</span>
+          <span className="text-[1.25rem] font-bold leading-snug">Vamos criar o seu ebook</span>
           <span className="text-sm text-text-2">A IA faz o trabalho pesado. Você escolhe e aprova. Tudo em português.</span>
         </span>
       </section>
@@ -61,11 +61,11 @@ export async function ProprioEntenda({ p, proxima }: { p: P; proxima: string }) 
               </span>
               <div className={`mb-3 flex flex-1 flex-col gap-1 rounded-2xl border p-3.5 ${i === 0 ? "bg-surface" : "border-transparent"}`} style={i === 0 ? { borderColor: `color-mix(in srgb, ${f.cor} 50%, transparent)` } : undefined}>
                 <span className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: f.cor }}>{i + 1}. {f.nome}</span>
-                  {i === 0 ? <span className="rounded-full px-2 py-0.5 text-[10px] font-bold text-accent-ink" style={{ background: f.cor }}>começa aqui</span> : null}
-                  <span className="ml-auto text-[11px] text-muted">{JORNADA_PROPRIO[f.k]?.tempo}</span>
+                  <span className="text-[0.75rem] font-bold uppercase tracking-wider" style={{ color: f.cor }}>{i + 1}. {f.nome}</span>
+                  {i === 0 ? <span className="rounded-full px-2 py-0.5 text-[0.75rem] font-bold text-accent-ink" style={{ background: f.cor }}>começa aqui</span> : null}
+                  <span className="ml-auto text-[0.75rem] text-muted">{JORNADA_PROPRIO[f.k]?.tempo}</span>
                 </span>
-                <span className="text-[15px] font-semibold leading-snug text-text">{JORNADA_PROPRIO[f.k]?.frase}</span>
+                <span className="text-[0.9375rem] font-semibold leading-snug text-text">{JORNADA_PROPRIO[f.k]?.frase}</span>
                 <span className="text-xs text-muted">{f.k === "divulgar" ? "Pago, orgânico ou os dois" : nomes(f.slugs)}</span>
               </div>
             </li>
@@ -103,17 +103,22 @@ export async function ProprioIdeias({ p }: { p: P }) {
       <div className={`grid gap-3 ${ideias.length === 4 ? "md:grid-cols-2" : "lg:grid-cols-3"}`}>
         {ideias.map((i, k) => (
           <article key={i.nome_provisorio + k} style={{ animationDelay: `${k * 90}ms` }} className={`surge flex flex-col gap-2 rounded-2xl border-[1.5px] p-4 transition-colors ${escolhida === i.nome_provisorio ? "border-c-amber bg-[color-mix(in_srgb,var(--c-amber)_10%,var(--surface))]" : "border-line bg-surface hover:border-c-amber/50"}`}>
-            <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-c-amber"><Icone nome="lampada" tamanho={14} /> Ideia {k + 1}{av && k === 0 ? " · a sua, ajustada" : ""}</span>
-            <span className="text-[17px] font-bold leading-snug">{i.nome_provisorio}</span>
-            <span className="mu">{i.formato}</span>
-            <span className="tx"><b>Pra quem:</b> {i.publico.pt}</span>
-            <span className="tx"><b>Dor:</b> {i.dor.pt}</span>
-            <span className="tx"><b>Promessa:</b> {i.promessa.pt}</span>
-            <span className="tx"><b>Por que vende:</b> {i.por_que_vende}</span>
+            <span className="flex items-center gap-2 text-[0.75rem] font-bold uppercase tracking-wider text-c-amber"><Icone nome="lampada" tamanho={14} /> Ideia {k + 1}{av && k === 0 ? " · a sua, ajustada" : ""}</span>
+            <span className="text-[1.0625rem] font-bold leading-snug">{i.nome_provisorio}</span>
+            <span className="text-[0.95rem] leading-snug text-text">{i.promessa.pt}</span>
             <div className="flex flex-wrap gap-1.5">
-              <span className={`rounded-lg px-2 py-1 text-[11px] font-bold ${i.concorrencia === "baixa" ? "bg-ok-bg text-ok" : i.concorrencia === "alta" ? "bg-warn-bg text-warn" : "bg-surface-2 text-text-2"}`}>Concorrência {i.concorrencia}</span>
-              <span className="rounded-lg bg-sel px-2 py-1 text-[11px] font-bold text-accent-2">{i.canal === "anuncio" ? "Bom pra anúncio" : i.canal === "organico" ? "Bom pra orgânico" : "Anúncio e orgânico"}</span>
+              <span className={`rounded-lg px-2 py-1 text-[0.8rem] font-bold ${i.concorrencia === "baixa" ? "bg-ok-bg text-ok" : i.concorrencia === "alta" ? "bg-warn-bg text-warn" : "bg-surface-2 text-text-2"}`}>{i.concorrencia === "baixa" ? "Pouca gente vende isso" : i.concorrencia === "alta" ? "Muita gente já vende isso" : "Algumas pessoas vendem isso"}</span>
+              <span className="rounded-lg bg-sel px-2 py-1 text-[0.8rem] font-bold text-accent-2">{i.canal === "anuncio" ? "Melhor com anúncio pago" : i.canal === "organico" ? "Dá pra divulgar sem pagar" : "Com ou sem anúncio pago"}</span>
             </div>
+            <details className="group">
+              <summary className="flex min-h-10 cursor-pointer list-none items-center gap-1 text-[0.9rem] font-semibold text-accent-2 [&::-webkit-details-marker]:hidden">Ver detalhes <span aria-hidden className="transition group-open:rotate-90">›</span></summary>
+              <div className="flex flex-col gap-1.5 pt-1">
+                <span className="tx"><b>Pra quem:</b> {i.publico.pt}</span>
+                <span className="tx"><b>O problema que resolve:</b> {i.dor.pt}</span>
+                <span className="tx"><b>Por que vende:</b> {i.por_que_vende}</span>
+                <span className="tx"><b>Formato:</b> {i.formato}</span>
+              </div>
+            </details>
             <EscolherIdeia pastaId={p.id} idx={k} escolhida={escolhida === i.nome_provisorio} />
           </article>
         ))}
@@ -132,13 +137,13 @@ export async function ProprioFicha({ p, proxima }: { p: P; proxima: string }) {
   return (
     <>
       <AvisoIa />
-      {ideia ? <div className="cd border-c-amber/40"><span className="kk">IDEIA ESCOLHIDA</span><span className="text-[15px] font-bold">{ideia.nome_provisorio}</span><span className="mu">{ideia.promessa.pt}</span></div> : null}
+      {ideia ? <div className="cd border-c-amber/40"><span className="kk">IDEIA ESCOLHIDA</span><span className="text-[0.9375rem] font-bold">{ideia.nome_provisorio}</span><span className="mu">{ideia.promessa.pt}</span></div> : null}
       <FichaPerguntas pastaId={p.id} inicial={resp} temFicha={Boolean(ficha)} />
       {ficha ? (
         <div id="sua-ficha" className="flex scroll-mt-20 flex-col gap-3">
           <FichaEditavel pastaId={p.id} ficha={ficha as never} />
           <BarraAcao>
-            <a href={proxima} className="b1 no-underline">Ficha certa, próxima etapa</a>
+            <a href={proxima} className="b1 no-underline">Está certo, próximo passo</a>
           </BarraAcao>
         </div>
       ) : null}
@@ -194,7 +199,7 @@ export async function ProprioPagina({ p, proxima }: { p: P; proxima: string }) {
           {(it.conteudo as { imagemPrompt?: string }).imagemPrompt ? (
             <div className="cd gap-1.5"><span className="kk">IMAGEM · PROMPT</span><span className="mu text-text-2">{(it.conteudo as { imagemPrompt: string }).imagemPrompt}</span><CopyButton text={(it.conteudo as { imagemPrompt: string }).imagemPrompt} label="Copiar prompt" className="self-start" /></div>
           ) : null}
-          <div className="warn">Publicar: onde a página fica ainda está [a definir pelo time]. Por enquanto, copie os blocos pra ferramenta de página.</div>
+          <div className="warn">Pra publicar: copie os blocos pra ferramenta de página que o time indicar. Se tiver dúvida, toque em Professora.</div>
           <a href={proxima} className="b1 no-underline">Próxima etapa</a>
         </>
       ) : null}
@@ -208,12 +213,11 @@ export function ProprioPlataforma({ p, proxima }: { p: P; proxima: string }) {
   return (
     <>
       <div className="cd gap-1.5">
-        <span className="kk">PASSO A PASSO · PLATAFORMA [A DEFINIR]</span>
+        <span className="kk">PASSO A PASSO</span>
         <span className="tx">1. Criar a sua conta na plataforma de pagamento.</span>
         <span className="tx">2. Cadastrar o produto com o nome e o preço da sua oferta.</span>
         <span className="tx">3. Subir o PDF do seu ebook.</span>
         <span className="tx">4. Copiar o link do checkout e colar aqui embaixo.</span>
-        <span className="mu">[prints do passo a passo quando o time definir a plataforma]</span>
       </div>
       <LinkTester pastaId={p.id} url={ck?.url} campo rotulo="Link do checkout" label="Colar e conferir se abre" permitirConfirmar />
       {ck?.ok ? <a href={proxima} className="b1 no-underline">Próxima etapa</a> : null}

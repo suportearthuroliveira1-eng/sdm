@@ -110,10 +110,10 @@ export function Diagnostico({ perguntas, inicial, inicio }: { perguntas: Pergunt
       role={papel}
       aria-checked={marcado}
       onClick={onClick}
-      className={`press surge flex min-h-[54px] items-center justify-between gap-3 rounded-[14px] border-[1.5px] px-4 text-left text-[15px] text-text transition-colors ${marcado ? "border-accent bg-sel font-bold" : "border-line-2 bg-surface hover:border-accent/60"}`}
+      className={`press surge flex min-h-[54px] items-center justify-between gap-3 rounded-[14px] border-[1.5px] px-4 text-left text-[0.9375rem] text-text transition-colors ${marcado ? "border-accent bg-sel font-bold" : "border-line-2 bg-surface hover:border-accent/60"}`}
     >
       <span>{o}</span>
-      <span aria-hidden className={`grid size-6 shrink-0 place-items-center border-[1.5px] text-[13px] ${papel === "radio" ? "rounded-full" : "rounded-md"} ${marcado ? "border-accent bg-accent text-accent-ink" : "border-line-2"}`}>
+      <span aria-hidden className={`grid size-6 shrink-0 place-items-center border-[1.5px] text-[0.8125rem] ${papel === "radio" ? "rounded-full" : "rounded-md"} ${marcado ? "border-accent bg-accent text-accent-ink" : "border-line-2"}`}>
         {marcado ? "✓" : ""}
       </span>
     </button>
@@ -125,7 +125,7 @@ export function Diagnostico({ perguntas, inicial, inicio }: { perguntas: Pergunt
 
       <div key={p.k} className="oc-revela flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
-          <h1 className="m-0 text-[22px] font-bold leading-snug">{p.q}</h1>
+          <h1 className="m-0 text-[1.375rem] font-bold leading-snug">{p.q}</h1>
           {t === "multipla" ? <p className="m-0 text-sm font-bold text-accent-2">Pode marcar mais de uma.</p> : t !== "texto" ? <p className="m-0 text-xs text-muted">Toque numa opção: ela já salva e vai pra próxima.</p> : null}
           {p.p ? <PraQueServe rotulo="Por que essa pergunta?">{p.p.charAt(0).toUpperCase() + p.p.slice(1)}</PraQueServe> : null}
         </div>

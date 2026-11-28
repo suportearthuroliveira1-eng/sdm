@@ -18,7 +18,7 @@ export function LangProvider({ idioma, children }: { idioma: string; children: R
             type="button"
             aria-selected={pt === v}
             onClick={() => setPt(v)}
-            className={`min-h-10 cursor-pointer rounded-[9px] border-0 text-[13px] text-text ${pt === v ? "bg-sel font-bold" : "bg-transparent"}`}
+            className={`min-h-10 cursor-pointer rounded-[9px] border-0 text-[0.8125rem] text-text ${pt === v ? "bg-sel font-bold" : "bg-transparent"}`}
           >
             {v ? "Tradução (português)" : `${nome} (pra postar)`}
           </button>

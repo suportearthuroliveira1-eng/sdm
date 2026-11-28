@@ -11,11 +11,11 @@ const BASE: Etapa[] = [
   { id: "inicio", nome: "Começar", fazendo: "Preparando a sua pasta" },
   { id: "ideias", nome: "3 ideias de produto", fazendo: "Pensando em 3 ideias ligadas ao que você gosta" },
   { id: "escolha", nome: "Escolher a melhor ideia", fazendo: "Escolhendo a ideia que mais combina com você" },
-  { id: "rascunho", nome: "Respostas da ficha", fazendo: "Escrevendo o que você sabe, a partir do diagnóstico" },
-  { id: "ficha", nome: "Ficha do produto", fazendo: "Definindo pra quem é, a dor e a promessa" },
-  { id: "oferta", nome: "Oferta", fazendo: "Montando nome, preço sugerido, bônus e garantia" },
-  { id: "mercado", nome: "Idioma e país", fazendo: "Usando o país sugerido pelo seu diagnóstico" },
-  { id: "sumario", nome: "Sumário do ebook", fazendo: "Organizando os capítulos" },
+  { id: "rascunho", nome: "Respostas do resumo", fazendo: "Escrevendo o que você sabe, a partir do diagnóstico" },
+  { id: "ficha", nome: "Resumo do produto", fazendo: "Definindo pra quem é, a dor e a promessa" },
+  { id: "oferta", nome: "Preço e o que vem junto", fazendo: "Montando nome, preço sugerido, bônus e garantia" },
+  { id: "mercado", nome: "Pra quem vender", fazendo: "Usando o país sugerido pelo seu diagnóstico" },
+  { id: "sumario", nome: "Capítulos do livro", fazendo: "Organizando os capítulos" },
 ];
 
 /** "A IA faz tudo": confirma, roda passo a passo com progresso real e para antes da Revisão. */
@@ -59,7 +59,7 @@ export function PilotoAutomatico({ pastaId, revisaoHref, titulo = "A IA faz tudo
       <button type="button" onClick={() => setFase("confirmar")} className="press surge group relative flex w-full items-center gap-4 overflow-hidden rounded-2xl border-[1.5px] border-c-amber/70 p-4 text-left text-text" style={{ background: "linear-gradient(135deg, color-mix(in srgb, var(--c-amber) 18%, var(--surface)), color-mix(in srgb, var(--c-pink) 14%, var(--surface)))" }}>
         <span className="flutua grid size-14 shrink-0 place-items-center rounded-2xl bg-c-amber text-accent-ink"><Icone nome="varinha" tamanho={28} /></span>
         <span className="flex flex-col gap-0.5">
-          <span className="text-[17px] font-bold">{titulo}</span>
+          <span className="text-[1.0625rem] font-bold">{titulo}</span>
           <span className="text-sm text-text-2">{descricao}</span>
           <span className="text-xs font-bold text-c-amber">{continuar ? "Ela continua de onde parou" : "Leva uns 4 a 5 minutos"}</span>
         </span>
@@ -77,7 +77,7 @@ export function PilotoAutomatico({ pastaId, revisaoHref, titulo = "A IA faz tudo
                   <p className="mu m-0 text-sm">Vou fazer estes passos, um de cada vez. O que já está pronto eu pulo. Tudo fica salvo e você pode mudar qualquer coisa depois.</p>
                 </div>
                 <ol className="m-0 flex list-none flex-col gap-1.5 p-0">
-                  {[...BASE.slice(1).map((e) => e.nome), "Capítulos do ebook", "Introdução e conclusão"].map((t, i) => (
+                  {[...BASE.slice(1).map((e) => e.nome), "Capítulos do livro", "Introdução e conclusão"].map((t, i) => (
                     <li key={t} className="surge flex items-center gap-2 text-sm" style={{ animationDelay: `${i * 50}ms` }}>
                       <span className="grid size-6 shrink-0 place-items-center rounded-full bg-c-amber/20 text-xs font-bold text-c-amber">{i + 1}</span>
                       {t}
@@ -120,7 +120,7 @@ export function PilotoAutomatico({ pastaId, revisaoHref, titulo = "A IA faz tudo
                     const st = i < atual ? "ok" : i === atual ? (fase === "erro" ? "erro" : "agora") : "falta";
                     return (
                       <li key={e.id} className={`flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm ${st === "agora" ? "bg-sel font-bold" : ""}`}>
-                        <span className={`grid size-5 shrink-0 place-items-center rounded-full border text-[10px] ${st === "ok" ? "border-ok bg-ok text-accent-ink" : st === "erro" ? "border-danger text-danger" : st === "agora" ? "border-accent" : "border-line-2"}`}>
+                        <span className={`grid size-5 shrink-0 place-items-center rounded-full border text-[0.75rem] ${st === "ok" ? "border-ok bg-ok text-accent-ink" : st === "erro" ? "border-danger text-danger" : st === "agora" ? "border-accent" : "border-line-2"}`}>
                           {st === "ok" ? <Icone nome="check" tamanho={11} espessura={3} /> : st === "erro" ? "!" : st === "agora" ? <span className="size-1.5 animate-pulse rounded-full bg-accent" /> : null}
                         </span>
                         <span className={st === "falta" ? "text-muted" : "text-text"}>{e.nome}</span>

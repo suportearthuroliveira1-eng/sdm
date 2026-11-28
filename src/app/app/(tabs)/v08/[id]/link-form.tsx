@@ -31,10 +31,9 @@ export function LinkForm({ id, valor, ultimo, produto }: { id: string; valor: st
       <button type="button" className="b2" onClick={() => setAjuda((a) => !a)} aria-expanded={ajuda}>Onde acho meu link? {ajuda ? "▴" : "▾"}</button>
       {ajuda ? (
         <div className="cd gap-1.5">
-          <span className="tx">1. Entre na [rede de afiliação] com sua conta.</span>
+          <span className="tx">1. Entre no site onde você pediu a afiliação, com a sua conta.</span>
           <span className="tx">2. Procure o {produto} e toque em &quot;Quero ser afiliada&quot; ou &quot;Promover&quot;.</span>
           <span className="tx">3. Copie o link que aparece e cole aqui em cima.</span>
-          <span className="mu">[print &quot;onde está o seu link&quot;]</span>
         </div>
       ) : null}
       {state?.ok ? (

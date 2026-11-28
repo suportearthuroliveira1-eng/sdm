@@ -32,7 +32,7 @@ export default async function AD08() {
     <>
       <AdminHead id="AD08" t="Acessos e webhooks" d="Hubla → o que libera no App" />
       <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
-        <table className="w-full border-collapse text-[13px]">
+        <table className="w-full border-collapse text-[0.8125rem]">
           <thead><tr><th className="border-b border-line px-3 py-2.5 text-left font-semibold text-muted">Acesso</th><th className="border-b border-line px-3 py-2.5 text-left font-semibold text-muted">Libera no App</th><th className="border-b border-line px-3 py-2.5 text-left font-semibold text-muted">Produtos mapeados</th></tr></thead>
           <tbody>
             {PRODUCTS.map((p) => {
@@ -41,7 +41,7 @@ export default async function AD08() {
                 <tr key={p}>
                   <td className="border-b border-line-3 p-3 font-semibold">{PRODUCT_DESC[p].nome}</td>
                   <td className="border-b border-line-3 p-3">{PRODUCT_DESC[p].libera}</td>
-                  <td className="border-b border-line-3 p-3">{n ? <span className="inline-block rounded-[10px] bg-ok-bg px-2 py-1 text-[11px] font-bold text-ok">{n} configurado{n > 1 ? "s" : ""}</span> : <span className="inline-block rounded-[10px] bg-warn-bg px-2 py-1 text-[11px] font-bold text-warn">falta mapear</span>}</td>
+                  <td className="border-b border-line-3 p-3">{n ? <span className="inline-block rounded-[10px] bg-ok-bg px-2 py-1 text-[0.75rem] font-bold text-ok">{n} configurado{n > 1 ? "s" : ""}</span> : <span className="inline-block rounded-[10px] bg-warn-bg px-2 py-1 text-[0.75rem] font-bold text-warn">falta mapear</span>}</td>
                 </tr>
               );
             })}

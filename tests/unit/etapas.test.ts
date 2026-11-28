@@ -7,15 +7,15 @@ describe("etapas da pasta (fluxo ideal)", () => {
   it("produto próprio começa no Entenda e trava o resto com motivo", () => {
     const et = etapasDaPasta(base);
     expect(et[0]).toMatchObject({ slug: "entenda", agora: true, ok: false });
-    expect(et[1]!.travada).toContain("Entenda");
+    expect(et[1]!.travada).toContain("Como funciona");
     expect(et.find((x) => x.slug === "divulgar")!.travada).toContain("Falta");
     expect(et.filter((x) => x.agora)).toHaveLength(1);
     // trava em cadeia: ficha e oferta também ficam fechadas
-    expect(et.find((x) => x.slug === "ficha")!.travada).toContain("Entenda");
-    expect(et.find((x) => x.slug === "oferta")!.travada).toContain("Entenda");
+    expect(et.find((x) => x.slug === "ficha")!.travada).toContain("Como funciona");
+    expect(et.find((x) => x.slug === "oferta")!.travada).toContain("Como funciona");
     const depois = etapasDaPasta({ ...base, dados: { feito: { entenda: true } } });
     expect(depois.find((x) => x.slug === "ideias")!.agora).toBe(true);
-    expect(depois.find((x) => x.slug === "ficha")!.travada).toContain("Ideias");
+    expect(depois.find((x) => x.slug === "ficha")!.travada).toContain("Escolher a ideia");
   });
   it("afiliada: link e kit só depois da aprovação", () => {
     const e = { ...base, tipo: "sdm" as const, dados: { feito: { entenda: true }, afiliacao: { status: "analise" } } };
@@ -48,7 +48,7 @@ describe("produto próprio · idioma e país", () => {
     const dados = { feito: { entenda: true }, ideia: { x: 1 }, ficha: { x: 1 }, oferta: { aprovada: true } };
     const sem = etapasDaPasta({ ...base, dados });
     expect(sem.find((e) => e.slug === "mercado")!.agora).toBe(true);
-    expect(sem.find((e) => e.slug === "ebook")!.travada).toContain("Idioma e país");
+    expect(sem.find((e) => e.slug === "ebook")!.travada).toContain("Pra quem vender");
     const com = etapasDaPasta({ ...base, dados: { ...dados, mercado: { pais: "eua" } } });
     expect(com.find((e) => e.slug === "ebook")!.agora).toBe(true);
   });

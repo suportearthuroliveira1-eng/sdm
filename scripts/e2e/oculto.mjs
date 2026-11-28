@@ -33,7 +33,7 @@ try {
     await p.waitForTimeout(600);
   }
   await p.waitForURL(/a06/); log("diagnóstico ok");
-  await p.getByRole("link", { name: "Está certo" }).click(); await p.waitForURL(/caminho/);
+  await p.getByRole("link", { name: /está certo/i }).click(); await p.waitForURL(/caminho/);
   await p.locator("form").filter({ hasText: "Ser afiliada do SDM" }).getByRole("button", { name: "Escolher" }).click();
   await p.waitForURL((u) => !u.pathname.includes("caminho"));
   const [{ id }] = (await db.query("select id from students where email = $1", [email])).rows;

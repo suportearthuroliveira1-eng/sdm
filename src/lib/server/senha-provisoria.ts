@@ -1,3 +1,4 @@
+import { primeiroNome } from "@/lib/domain/nome";
 import "server-only";
 import { env } from "@/lib/env";
 import { enviarEmail } from "@/lib/integrations/email";
@@ -16,7 +17,7 @@ export async function definirSenhaProvisoria(authUserId: string): Promise<string
 
 export function textoAcesso(nome: string, email: string, senha: string) {
   const url = `${env().APP_URL}/app/a01`;
-  const primeiro = nome.split(/\s+/)[0] || "";
+  const primeiro = primeiroNome(nome);
   return {
     assunto: "Seu acesso ao SDM chegou",
     texto: `Oi, ${primeiro}! Seu acesso ao SDM (Sistema Dólar Mundial) está liberado.\n\nEntre em: ${url}\nE-mail: ${email}\nSenha provisória: ${senha}\n\nNo primeiro acesso o app pede pra você criar a sua senha definitiva.`,
