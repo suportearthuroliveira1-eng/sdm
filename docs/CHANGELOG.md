@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-29 · Admin mais simples
+- **Menu em 5 grupos com nomes do dia a dia**:
+  - Dia a dia: Início, Alunas, Pedidos de afiliação.
+  - Aulas: Gravação das aulas, Aulas no app.
+  - Vendas: Hubla e acessos, País Oculto, Material do SDM.
+  - Cara do app: Foto, ícone e nome; Cores; Textos do app; Perguntas do diagnóstico.
+  - Configurações avançadas (recolhido): IA, Time, Chaves, Todas as configurações.
+- Cada item tem ícone e, quando ajuda, uma dica embaixo. Saíram os itens "em breve".
+- **No celular e no tablet**: barra no topo com o nome da tela e o botão "Menu", que abre o menu por cima. Antes a lateral ocupava metade da tela e cortava o conteúdo.
+- **Início do admin**: atalhos (criar aluna, gravação das aulas, liberar País Oculto, trocar foto e ícone). Saíram os quadros provisórios "[Fase 2]".
+
 ## 2026-11-28 · Gravação das aulas dentro do admin
 - Admin → **Gravação das aulas** (`/admin/gravacao`): as 130 aulas da versão final (v7, do PDF "SDM · Aulas finalizadas"), em 20 módulos mais o bônus, com objetivo e tarefa.
 - **Marcação**: Gravada, Editada e No ar (marcar uma fase marca as anteriores), "Parei aqui", data e anotação em cada aula. Fica salvo pra todo o time, com quem marcou.

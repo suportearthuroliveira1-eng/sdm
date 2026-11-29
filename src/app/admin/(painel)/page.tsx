@@ -1,6 +1,7 @@
 import { sql } from "drizzle-orm";
 import { requireAdmin } from "@/lib/auth/admin";
 import { db } from "@/lib/db";
+import Link from "next/link";
 import { AdminHead } from "./head";
 
 export const metadata = { title: "Visão geral" };
@@ -54,7 +55,20 @@ export default async function AD01() {
 
   return (
     <>
-      <AdminHead id="AD01" t="Visão geral" d="Como as alunas estão andando" />
+      <AdminHead id="INÍCIO" t="Visão geral" d="O que você mais faz por aqui e como as alunas estão andando." />
+      <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+        {[
+          { t: "Criar uma aluna", d: "e mandar a senha", href: "/admin/alunas" },
+          { t: "Gravação das aulas", d: "marcar o que já gravou", href: "/admin/gravacao" },
+          { t: "Liberar o País Oculto", d: "pra uma aluna", href: "/admin/pais-oculto" },
+          { t: "Trocar foto e ícone", d: "da Amanda e do app", href: "/admin/marca" },
+        ].map((a) => (
+          <Link key={a.t} href={a.href} className="flex min-h-[76px] flex-col justify-center gap-0.5 rounded-2xl border border-line bg-surface p-3.5 text-text no-underline hover:border-accent/60">
+            <span className="font-bold">{a.t} →</span>
+            <span className="text-[0.82rem] text-muted">{a.d}</span>
+          </Link>
+        ))}
+      </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3.5">
         {kpis.map(([k, d, v]) => (
           <div key={k} className="acd">
@@ -69,21 +83,13 @@ export default async function AD01() {
         <span className="mu text-[0.8125rem]">Quantas chegaram em cada passo.</span>
         {jornada.map(([label, v]) => (
           <div key={label} className="flex items-center gap-3">
-            <span className="w-[200px] shrink-0 text-[0.8125rem] sm:w-[260px]">{label}</span>
+            <span className="w-[42%] shrink-0 text-[0.85rem] sm:w-[260px]">{label}</span>
             <div className="h-2.5 flex-1 overflow-hidden rounded-[5px] bg-line" role="img" aria-label={`${label}: ${v}`}>
               <div className="h-full rounded-[5px] bg-accent" style={{ width: `${(v / max) * 100}%` }} />
             </div>
             <span className="mu w-[60px] text-right text-[0.8125rem]">{v}</span>
           </div>
         ))}
-      </div>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-3.5">
-        <div className="acd"><span className="kk">AULAS COM MAIS ABANDONO</span><span className="mu text-[0.8125rem]">[as 3 aulas com menor % assistido na semana · entra com o player na Fase 2]</span></div>
-        <div className="acd">
-          <span className="kk">DÚVIDAS DA SEMANA</span>
-          <span className="mu text-[0.8125rem]">[top 10 da professora, pago e orgânico separados · Fase 7]</span>
-          <span aria-disabled="true" className="ab2 self-start opacity-50">Ver relatório</span>
-        </div>
       </div>
     </>
   );
