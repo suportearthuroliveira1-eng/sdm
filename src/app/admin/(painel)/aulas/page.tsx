@@ -29,6 +29,15 @@ export default async function AdminAulas() {
     <section className="flex max-w-5xl flex-col gap-6">
       <AdminHead id="AULAS" t="Aulas e trilhas" d={`${mods.length} trilhas · ${aulas.length} aulas (${totalPub} publicadas). Capa, banner, ordem e em qual trilha cada aula fica.`} />
 
+      <div className="acd flex flex-wrap items-center justify-between gap-3">
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="font-bold">Levar as aulas pra outro lugar</span>
+          <span className="mu text-sm">Baixa um arquivo .zip com a planilha das aulas, os links dos vídeos, as capas e os banners.</span>
+        </div>
+        {/* Rota que devolve arquivo: link comum, sem pré-carregar. */}
+        <a href="/admin/aulas/exportar" download className="ab1">Exportar tudo</a>
+      </div>
+
       <details className="acd" open={comVideo === 0}>
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 font-bold [&::-webkit-details-marker]:hidden">
           Colar vídeos de várias aulas <span className="mu text-xs font-normal">{comVideo} de {aulas.length} aulas com vídeo</span>
