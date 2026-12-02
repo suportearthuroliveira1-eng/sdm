@@ -54,7 +54,7 @@ export async function signup(_p: FormState, form: FormData): Promise<FormState> 
   const { nome, email, senha } = parsed.data;
 
   if (!(await getSetting<boolean>("cadastro_aberto", true))) {
-    return { error: "O cadastro está fechado no momento. Use o e-mail da compra ou fale com o time." };
+    return { error: "Sua conta é criada na compra e o acesso chega no e-mail que você usou pra pagar. Toque em \"Não recebi meu acesso\" pra receber de novo." };
   }
   const rl = await rateLimit(`signup:ip:${await ip()}`, 5, 3600);
   if (!rl.ok) return { error: `Muitas contas criadas daqui. Tente de novo às ${hora(rl.retryAt)}.` };

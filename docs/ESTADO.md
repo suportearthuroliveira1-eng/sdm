@@ -1,6 +1,6 @@
 # Estado do projeto
 
-> Foto atual (reescrita a cada tarefa). Última atualização: **2026-11-28 (24ª tarefa: auditoria de UX para pessoa leiga de 80 anos e correções; ver docs/UX-AUDITORIA.md)** · branch `claude/intelligent-bohr-54teds`.
+> Foto atual (reescrita a cada tarefa). Última atualização: **2026-12-02 (25ª tarefa: entrega automática Hubla → e-mail com 7 dias de acesso; ADR-026)** · branch `claude/intelligent-bohr-54teds`.
 
 ## Fase atual
 **O app segue `docs/App_SDM_Fluxo_Ideal.pdf`** (dois caminhos + divulgação). **IA ligada em produção** (chave da OpenAI em Admin → Chaves e variáveis, tabela `app_secrets`). Quase tudo do app é configurável no admin, sem deploy: perguntas do diagnóstico e regras de decisão, regras do primeiro acesso, textos, IA (modelos, limites, regras base, Professora, prompt de cada agente com versões).
@@ -19,6 +19,12 @@
 | Admin | ✓ + Pedidos de afiliação, Kit do SDM, ficha da aluna com **Zerar a aluna**, **Personalizar**: Fluxo e textos, Diagnóstico e decisão, Inteligência artificial (AD04), Aparência, Chaves e variáveis · **Aulas e trilhas** (AD05: criar, mover, capa e banner), **País Oculto** (quem tem acesso, países, convite), **Marca** (foto da Amanda, ícone), **Time do admin**, nova aluna com senha provisória · ✗ AD06, AD07, AD09, AD12, AD13 |
 | Movimento / retorno ao toque | ✓ passos do produto (Passo X de N, trilha clicável, anterior/próxima, painel com Continuar e fases), barra de progresso no clique, esqueleto de carregamento, fade de tela, botões que afundam, spinners em formulários, toasts |
 
+## Entrega automática (2026-12-02)
+- Compra na Hubla (SDM ou País Oculto) → conta + 7 dias de app (e de País Oculto) + e-mail com botão de uso único pra criar a senha. Dia 8: `/app/fim-teste`, só aulas/glossário/perfil abertos.
+- E-mail sai de `acesso@sistemadolarmundial.com` (domínio raiz verificado no Resend; `mail.` não foi verificado). Tela: **Admin → Vendas → Entrega automática**.
+- Pra ligar em produção, faltam: colar a chave do Resend em Chaves, colar o token do webhook da Hubla, tocar em "Conectar os produtos" e em "Ligar a entrega automática". Até lá, as compras ficam guardadas sem liberar.
+- O link do botão "Continuar no app" do dia 8 está vazio (o time está definindo).
+
 ## Bloqueio principal
 - Nenhum pra IA: a chave está no admin. (Se quiser, depois põe `OPENAI_API_KEY` na Vercel também; o admin tem prioridade.)
 - Contexto v6 ainda não chegou (roteiros das aulas, regras dos agentes da seção 10). As regras de conteúdo dos agentes foram escritas a partir do prompt original (`src/lib/ai/regras.ts`).
@@ -27,7 +33,7 @@
 - **A01** ✓ visual do protótipo; login com **e-mail e senha** (sem código, decisão do Fellipe em 2026-11-05) + botão "Criar conta".
 - **Cadastro** `/app/cadastro` ✓ nome, e-mail, senha (8+, letra e número); sem confirmação por e-mail; com `cadastro_aberto`=true já libera SDM. E-mail que já existe não pode ser cadastrado de novo (proteção contra tomar conta alheia).
 - **Senha** `/app/senha` ✓ criar/trocar senha logada; o link de acesso leva pra cá na 1ª vez.
-- **A02** ✓ protótipo: "Reenviar meu acesso" (e-mail + WhatsApp) e "Falar com o time". Reenvio manda link novo pro WhatsApp **cadastrado** se `whatsapp_auto_send` e o provedor existirem; senão vira ticket. Resposta igual nos dois casos (não revela cadastro).
+- **A02** ✓ "Não recebi meu acesso": manda um botão de acesso novo pro **e-mail cadastrado** (serve de esqueci a senha); sem e-mail configurado, WhatsApp cadastrado ou ticket. Resposta igual em todos os casos (não revela cadastro).
 - **A03** ✓ protótipo (5 passos iPhone/Android, aviso iOS 16.4, "Já instalei" marca `instalado_em` e o "Agora faça" da aula 0.1). Print do passo: placeholder até o admin subir as imagens (AD10).
 - **Link de acesso** `/acesso/[token]` ✓ (botão "Entrar" protege o uso único contra a prévia do WhatsApp).
 - **Moldura do app** ✓ (`src/components/app/app-shell.tsx`): celular = menu de 5 abas embaixo só nas telas raiz e voltar nas subtelas (protótipo); web (≥1024px) = menu lateral fixo + cabeçalho + link "Painel admin" pra quem é admin.

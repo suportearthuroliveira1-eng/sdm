@@ -10,6 +10,9 @@ import { StudentActions } from "./student-actions";
 import { ZerarAluna } from "./zerar";
 import { SenhaProvisoria } from "./senha-provisoria";
 import { emailConfigurado } from "@/lib/integrations/email";
+import { dataCurta, situacaoAcesso } from "@/lib/domain/acesso";
+import { configOculto } from "@/lib/server/pais-oculto";
+import { PrazoAcesso } from "./prazo";
 
 export const metadata = { title: "Ficha da aluna" };
 
@@ -33,6 +36,15 @@ export default async function AD03({ params }: PageProps<"/admin/alunas/[id]">) 
       .from(sql`(select 1) as x`),
   ]);
   const active = Object.fromEntries(PRODUCTS.map((p) => [p, ents.some((e) => e.produto === p && isActive(e))])) as Record<(typeof PRODUCTS)[number], boolean>;
+  const sit = situacaoAcesso(ents);
+  const oc = await configOculto();
+  const naLista = oc.alunas.some((a) => a.toLowerCase() === id.toLowerCase());
+  const ateOc = oc.ate?.[id.toLowerCase()];
+  const textoPrazo = [
+    sit.vencido && sit.ate ? `App: venceu em ${dataCurta(sit.ate)} (só aulas)` : sit.ate ? `App: até ${dataCurta(sit.ate)} (faltam ${sit.diasRestantes} dia${sit.diasRestantes === 1 ? "" : "s"})` : sit.ativo ? "App: sem prazo" : "App: sem acesso",
+    naLista ? (ateOc ? `País Oculto: ${new Date(ateOc) > new Date() ? "até" : "venceu em"} ${dataCurta(new Date(ateOc))}` : "País Oculto: sem prazo") : "",
+  ].filter(Boolean).join(" · ");
+  const tomPrazo = sit.vencido ? "danger" : sit.diasRestantes != null && sit.diasRestantes <= 2 ? "warn" : sit.ativo ? "ok" : "muted";
   const fmt = (d: Date | null) => (d ? d.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }) : "—");
 
   return (
@@ -51,6 +63,8 @@ export default async function AD03({ params }: PageProps<"/admin/alunas/[id]">) 
       </dl>
 
       <StudentActions studentId={student.id} ativo={student.ativo} active={active} labels={PRODUCT_LABEL} />
+
+      <PrazoAcesso studentId={student.id} texto={textoPrazo} tom={tomPrazo} podeSemPrazo={admin?.papel === "admin" && Boolean(sit.ate)} temSdm={sit.ativo || sit.vencido} emailOk={await emailConfigurado()} />
 
       <SenhaProvisoria studentId={student.id} emailOk={await emailConfigurado()} />
 

@@ -19,7 +19,7 @@ export default async function Senha({ searchParams }: PageProps<"/app/senha">) {
         {user.trocarSenha
           ? "Você entrou com a senha provisória. Crie agora a sua senha definitiva: é com ela que você vai entrar das próximas vezes."
           : primeiro
-            ? "Pronto, você entrou. Crie uma senha pra entrar das próximas vezes só com e-mail e senha."
+            ? `Pronto, você entrou como ${user.email}. Crie uma senha: das próximas vezes você entra com este e-mail e a senha.`
             : `Conta: ${user.email}`}
       </p>
       <PasswordForm to={to} primeiro={primeiro} />

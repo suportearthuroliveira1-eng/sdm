@@ -10,8 +10,15 @@ import { fetchComPrazo } from "@/lib/supabase/fetch-com-prazo";
  */
 const PUBLIC_APP = ["/app/a01", "/app/a02", "/app/a03", "/app/cadastro"];
 
+/** Repassa o caminho pro servidor (a checagem do acesso vencido deixa abertas só as aulas). */
+function comCaminho(request: NextRequest) {
+  const headers = new Headers(request.headers);
+  headers.set("x-sdm-path", request.nextUrl.pathname);
+  return NextResponse.next({ request: { headers } });
+}
+
 export async function proxy(request: NextRequest) {
-  let response = NextResponse.next({ request });
+  let response = comCaminho(request);
   const url = SUPABASE_URL;
   const anon = SUPABASE_PUBLISHABLE_KEY;
 
@@ -21,7 +28,7 @@ export async function proxy(request: NextRequest) {
       getAll: () => request.cookies.getAll(),
       setAll: (list) => {
         list.forEach(({ name, value }) => request.cookies.set(name, value));
-        response = NextResponse.next({ request });
+        response = comCaminho(request);
         list.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
       },
     },

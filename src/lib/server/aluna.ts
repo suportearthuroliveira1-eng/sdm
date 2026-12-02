@@ -2,7 +2,7 @@ import "server-only";
 import { and, asc, eq, sql } from "drizzle-orm";
 import { cache } from "react";
 import { db, schema } from "@/lib/db";
-import { isActive, type Product } from "@/lib/domain/entitlements";
+import type { Product } from "@/lib/domain/entitlements";
 import { lessonLock, moduleLock, type LockReason, type UnlockCtx } from "@/lib/domain/unlock";
 import { requireStudent } from "@/lib/auth/session";
 
@@ -35,7 +35,8 @@ export const getJornada = cache(async () => {
       .innerJoin(schema.studentProducts, eq(schema.studentProducts.id, schema.sales.studentProductId))
       .where(and(eq(schema.studentProducts.studentId, student.id))),
   ]);
-  const produtos = entitlements.filter((e) => isActive(e)).map((e) => e.produto as Product);
+  // aulas: o que ela comprou continua aberto mesmo depois que o teste de 7 dias vence (decisão da dona, 2026-12-02)
+  const produtos = entitlements.filter((e) => e.status === "active").map((e) => e.produto as Product);
   const ctx: UnlockCtx = { trilhaPago: student.trilhaPago, trilhaOrg: student.trilhaOrg, temVenda: (venda[0]?.n ?? 0) > 0, produtos };
   const pmap = new Map(prog.map((p) => [p.lessonId, p]));
 

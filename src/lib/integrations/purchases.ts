@@ -3,14 +3,15 @@ import { and, eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { statusForKind } from "@/lib/domain/entitlements";
 import { getFlag } from "@/lib/server/settings";
-import { createStudent, findStudentByEmail, issueAccessLink, upsertEntitlements } from "@/lib/server/students";
+import { concederComPrazo, createStudent, diasDeTeste, findStudentByEmail, issueAccessLink, upsertEntitlements } from "@/lib/server/students";
+import { fimDoTeste } from "@/lib/domain/acesso";
+import { enviarEntrega } from "@/lib/server/entrega";
 import { errMsg, log } from "@/lib/server/log";
 import { hotmartWebhook } from "./webhooks/hotmart";
 import { hublaWebhook } from "./webhooks/hubla";
 import type { PurchaseEvent, PurchaseWebhook } from "./webhooks/types";
 import { whatsappSender } from "./whatsapp";
-import { enviarAcessoPorEmail } from "@/lib/server/senha-provisoria";
-import { adicionarAoOculto, configOculto, tirarDoOculto } from "@/lib/server/pais-oculto";
+import { adicionarAoOculto, configOculto, prazoNoOculto, tirarDoOculto } from "@/lib/server/pais-oculto";
 
 export const WEBHOOKS: Record<"hubla" | "hotmart", PurchaseWebhook> = { hubla: hublaWebhook, hotmart: hotmartWebhook };
 
@@ -37,25 +38,26 @@ export async function applyPurchase(ev: PurchaseEvent): Promise<ProcessResult> {
   if (!map) return { status: "erro", detalhe: `produto ${ev.externalProductId} não está no mapa (AD08)` };
 
   if (status === "active") {
-    const { student, created } = await createStudent({
+    const { student } = await createStudent({
       nome: ev.nome ?? ev.email.split("@")[0]!,
       email: ev.email,
       whatsapp: ev.whatsapp ?? undefined,
       pais: undefined,
-      acessos: [map.produto],
+      acessos: [],
     });
-    await upsertEntitlements(student.id, [map.produto], ev.provider, "active", ev.transactionId ?? undefined);
-    // conta nova: senha provisória por e-mail (ela cria a definitiva no 1º acesso)
-    let entrega = "";
-    if (created && student.authUserId) {
-      const r = await enviarAcessoPorEmail({ authUserId: student.authUserId, nome: student.nome, email: student.email }).catch((e) => ({ enviado: false, erro: errMsg(e) }));
-      entrega = r.enviado ? " · acesso enviado por e-mail" : ` · acesso NÃO enviado (${r.erro}): gere a senha em Admin → Alunas`;
+    let ate: Date | null = null;
+    if (map.produto === "sdm") {
+      // compra do SDM = acesso de teste de N dias (Admin → Entrega automática); nunca encurta quem já tem mais
+      ate = await concederComPrazo(student.id, "sdm", ev.provider, fimDoTeste(new Date(), await diasDeTeste()), ev.transactionId ?? undefined);
+    } else {
+      await upsertEntitlements(student.id, [map.produto], ev.provider, "active", ev.transactionId ?? undefined);
     }
-    if (created && map.produto === "sdm" && student.whatsapp && (await getFlag("whatsapp_auto_send"))) {
+    const r = await enviarEntrega({ studentId: student.id, compra: "sdm", ate });
+    if (map.produto === "sdm" && student.whatsapp && (await getFlag("whatsapp_auto_send"))) {
       const link = await issueAccessLink(student.id);
       await whatsappSender().send({ to: student.whatsapp, text: link.message });
     }
-    return { status: "processado", detalhe: `${student.code} +${map.produto}${entrega}` };
+    return { status: "processado", detalhe: `${student.code} +${map.produto}${ate ? ` até ${ate.toISOString().slice(0, 10)}` : ""} · ${r.detalhe}` };
   }
 
   const student = await findStudentByEmail(ev.email);
@@ -64,23 +66,24 @@ export async function applyPurchase(ev: PurchaseEvent): Promise<ProcessResult> {
   return { status: "processado", detalhe: `${student.code} ${map.produto}=${status}` };
 }
 
-/** Compra do País Oculto: cria a conta (se não existir) e entra na lista; reembolso/chargeback tira. */
+/**
+ * Compra do País Oculto: funciona igual ao SDM (decisão da dona, 2026-12-02): N dias de app
+ * e de País Oculto, e-mail de acesso. Reembolso ou chargeback tira os dois (o app só se veio dessa compra).
+ */
 async function aplicarOculto(ev: PurchaseEvent, status: NonNullable<ReturnType<typeof statusForKind>>): Promise<ProcessResult> {
   if (status === "active") {
-    let student = await findStudentByEmail(ev.email!);
-    let entrega = "";
-    if (!student) {
-      // conta nova só pelo País Oculto: precisa entrar no app (acesso sdm marcado com a origem, pra sair junto no reembolso)
-      const r = await createStudent({ nome: ev.nome ?? ev.email!.split("@")[0]!, email: ev.email!, whatsapp: ev.whatsapp ?? undefined, pais: undefined, acessos: [] });
-      student = r.student;
-      await upsertEntitlements(student.id, ["sdm"], ev.provider, "active", "pais-oculto");
-      if (student.authUserId) {
-        const e = await enviarAcessoPorEmail({ authUserId: student.authUserId, nome: student.nome, email: student.email }).catch((x) => ({ enviado: false, erro: errMsg(x) }));
-        entrega = e.enviado ? " · acesso enviado por e-mail" : ` · acesso NÃO enviado (${e.erro}): gere a senha em Admin → Alunas`;
-      }
-    }
+    const { student } = await createStudent({ nome: ev.nome ?? ev.email!.split("@")[0]!, email: ev.email!, whatsapp: ev.whatsapp ?? undefined, pais: undefined, acessos: [] });
+    const fim = fimDoTeste(new Date(), await diasDeTeste());
+    const ate = await concederComPrazo(student.id, "sdm", ev.provider, fim, "pais-oculto");
+    const cfg = await configOculto();
+    const jaSemPrazo = cfg.alunas.some((a) => a.toLowerCase() === student.id.toLowerCase()) && !cfg.ate?.[student.id.toLowerCase()];
     await adicionarAoOculto([student.id]);
-    return { status: "processado", detalhe: `${student.code} +país oculto${entrega}` };
+    if (!jaSemPrazo) {
+      const atual = cfg.ate?.[student.id.toLowerCase()];
+      await prazoNoOculto(student.id, atual && new Date(atual) > fim ? new Date(atual) : fim);
+    }
+    const r = await enviarEntrega({ studentId: student.id, compra: "oculto", ate: jaSemPrazo ? ate : fim });
+    return { status: "processado", detalhe: `${student.code} +país oculto até ${fim.toISOString().slice(0, 10)} · ${r.detalhe}` };
   }
   const student = await findStudentByEmail(ev.email!);
   if (!student) return { status: "ignorado", detalhe: "aluna não existe" };

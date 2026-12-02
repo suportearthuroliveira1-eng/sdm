@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Não recebi meu acesso" };
 export default function A02() {
   return (
     <Screen id="A02" head={{ k: "Acesso", t: "Não recebi meu acesso" }} back="/app/a01">
-      <p className="tx">O acesso chega no seu e-mail logo depois da compra, com uma senha provisória. Se não chegou (confira o spam), a gente reenvia.</p>
+      <p className="tx">O acesso chega no seu e-mail logo depois da compra, com um botão pra entrar. Não chegou, venceu ou esqueceu a senha? Digite o e-mail da compra: um botão novo chega nele (confira também o spam e a aba Promoções).</p>
       <ResendForm />
       <SupportBox />
     </Screen>

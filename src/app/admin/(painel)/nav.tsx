@@ -28,6 +28,7 @@ export const MENU: Grupo[] = [
   {
     t: "Vendas",
     itens: [
+      { label: "Entrega automática", href: "/admin/entrega", icone: "carta", dica: "Compra → e-mail com acesso" },
       { label: "Hubla e acessos", href: "/admin/acessos", icone: "carrinho" },
       { label: "País Oculto", href: "/admin/pais-oculto", icone: "globo" },
       { label: "Material do SDM", href: "/admin/kit", icone: "kit" },

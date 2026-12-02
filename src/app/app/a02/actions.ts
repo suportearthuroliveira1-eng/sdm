@@ -9,9 +9,9 @@ import { whatsappSender } from "@/lib/integrations/whatsapp";
 import { rateLimit } from "@/lib/server/rate-limit";
 import { getFlag } from "@/lib/server/settings";
 import { findStudentByEmail, issueAccessLink } from "@/lib/server/students";
-import { enviarAcessoPorEmail } from "@/lib/server/senha-provisoria";
+import { enviarEntrega } from "@/lib/server/entrega";
+import { situacaoAcesso, teveProduto } from "@/lib/domain/acesso";
 import { emailConfigurado } from "@/lib/integrations/email";
-import { supabaseAdmin } from "@/lib/supabase/server";
 
 export type TicketState = { ok: boolean; error?: string; msg?: string };
 
@@ -38,13 +38,11 @@ export async function requestResend(_p: TicketState, form: FormData): Promise<Ti
   const { email, whatsapp } = parsed.data;
   const student = await findStudentByEmail(email);
   let sent = false;
-  // e-mail com senha provisória: só pra conta que ainda não entrou ou que ainda está com a provisória
-  // (assim ninguém troca a senha de quem já usa o app)
-  if (student?.ativo && student.authUserId && (await emailConfigurado()) && (await rateLimit(`resend-mail:${email}`, 3, 3600)).ok) {
+  // e-mail com o botão de acesso (uso único): vai sempre pro e-mail CADASTRADO, o da compra.
+  // Serve também de "esqueci a senha": o botão entra e pede pra criar uma senha nova.
+  if (student?.ativo && (await emailConfigurado()) && (await rateLimit(`resend-mail:${email}`, 3, 3600)).ok) {
     const ents = await db().query.entitlements.findMany({ where: eq(schema.entitlements.studentId, student.id) });
-    const u = (await supabaseAdmin().auth.admin.getUserById(student.authUserId)).data.user;
-    const pendente = !student.ultimoAcesso || (u?.user_metadata as { trocar_senha?: boolean } | undefined)?.trocar_senha === true;
-    if (canEnterApp(ents) && pendente) sent = (await enviarAcessoPorEmail({ authUserId: student.authUserId, nome: student.nome, email: student.email }).catch(() => ({ enviado: false }))).enviado;
+    if (teveProduto(ents, "sdm")) sent = (await enviarEntrega({ studentId: student.id, compra: "reenvio", ate: situacaoAcesso(ents).ate }).catch(() => ({ ok: false }))).ok;
   }
   if (!sent && student?.ativo && student.whatsapp && (await getFlag("whatsapp_auto_send"))) {
     const ents = await db().query.entitlements.findMany({ where: eq(schema.entitlements.studentId, student.id) });

@@ -57,13 +57,21 @@ export const configOcultoSchema = z.object({
   /** frase do convite no Início */
   convite: z.string().trim().max(200).default(""),
   venda: vendaOcultoSchema.default(VENDA_PADRAO),
+  /** até quando cada aluna pode entrar (id → data ISO). Sem data: sem prazo (liberada pelo time). */
+  ate: z.record(z.string(), z.string()).default({}),
 });
 export type ConfigOculto = z.infer<typeof configOcultoSchema>;
-export const CONFIG_OCULTO_PADRAO: ConfigOculto = { ligado: true, alunas: [], desligados: [], convite: "", venda: VENDA_PADRAO };
+export const CONFIG_OCULTO_PADRAO: ConfigOculto = { ligado: true, alunas: [], desligados: [], convite: "", venda: VENDA_PADRAO, ate: {} };
 
-/** Liberada: está na lista e a área está ligada. O time (admin) sempre entra, pra conferir. */
-export function liberadaNoOculto(cfg: ConfigOculto, studentId: string, ehAdmin = false) {
-  return ehAdmin || (cfg.ligado && cfg.alunas.some((a) => a.toLowerCase() === studentId.toLowerCase()));
+/**
+ * Liberada: está na lista, a área está ligada e o prazo (compra = 7 dias) não venceu.
+ * O time (admin) sempre entra, pra conferir.
+ */
+export function liberadaNoOculto(cfg: ConfigOculto, studentId: string, ehAdmin = false, agora = new Date()) {
+  if (ehAdmin) return true;
+  if (!cfg.ligado || !cfg.alunas.some((a) => a.toLowerCase() === studentId.toLowerCase())) return false;
+  const ate = cfg.ate?.[studentId.toLowerCase()];
+  return !ate || new Date(ate).getTime() > agora.getTime();
 }
 
 export function catalogoAtivo(cfg: ConfigOculto) {

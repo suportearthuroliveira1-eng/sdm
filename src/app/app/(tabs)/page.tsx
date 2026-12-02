@@ -14,12 +14,14 @@ import { podeEntrarNoOculto } from "@/lib/server/pais-oculto";
 import { escassez } from "@/lib/domain/pais-oculto";
 import { requireStudent } from "@/lib/auth/session";
 import { marcaApp } from "@/lib/server/marca";
+import { dataCurta, situacaoAcesso } from "@/lib/domain/acesso";
 
 export const metadata: Metadata = { title: "Início" };
 
 // Início (aba 1) do fluxo ideal: I1 próximo passo, I2 meu caminho, I5 novidades.
 export default async function Inicio() {
-  const [j, pastas, fluxo, oculto, marca] = await Promise.all([getJornada(), minhasPastas(), configFluxo(), requireStudent().then(({ student }) => podeEntrarNoOculto(student.id)), marcaApp()]);
+  const [j, pastas, fluxo, oculto, marca, { entitlements }] = await Promise.all([getJornada(), minhasPastas(), configFluxo(), requireStudent().then(({ student }) => podeEntrarNoOculto(student.id)), marcaApp(), requireStudent()]);
+  const acesso = situacaoAcesso(entitlements);
   if (!j.student.boasVindasEm && !fluxo.pularBoasVindas) redirect("/app/a04"); // primeira vez: boas-vindas
   const prox = proximoPasso(j, pastas, passoPendente(j.student, fluxo));
   const parou = ondeParouValido(j.student.ultimaTela, prox.href);
@@ -35,6 +37,19 @@ export default async function Inicio() {
   return (
     <>
       <PageTitle k={`Oi, ${primeiroNome(j.student.nome)}`}>Seu caminho</PageTitle>
+      {acesso.ate && acesso.diasRestantes != null ? (
+        acesso.diasRestantes <= 2 ? (
+          <div role="status" className="mb-3.5 flex items-center gap-3 rounded-2xl border border-c-amber/60 bg-[color-mix(in_srgb,var(--c-amber)_10%,var(--surface))] p-3.5">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-c-amber text-accent-ink"><Icone nome="cadeado" tamanho={20} /></span>
+            <span className="flex flex-col">
+              <span className="font-bold leading-snug">{acesso.diasRestantes <= 1 ? "Hoje é o último dia do seu acesso" : `Faltam ${acesso.diasRestantes} dias do seu acesso`}</span>
+              <span className="text-[0.875rem] text-text-2">Vai até {dataCurta(acesso.ate)}. Depois disso as aulas continuam abertas.</span>
+            </span>
+          </div>
+        ) : (
+          <p className="mb-3.5 mt-0 flex items-center gap-2 text-[0.9375rem] text-text-2"><Icone nome="check" tamanho={16} /> Seu acesso vai até <b className="text-text">{dataCurta(acesso.ate)}</b></p>
+        )
+      ) : null}
       <div className="grid gap-3.5 lg:grid-cols-[1.4fr_1fr]">
         <div className="flex flex-col gap-3.5">
           {pilotoParado ? (

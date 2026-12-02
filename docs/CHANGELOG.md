@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-02 · Entrega automática do acesso (Hubla → e-mail, 7 dias)
+- **Compra na Hubla (SDM ou País Oculto)**: cria a conta, libera o app por 7 dias (o País Oculto também, se foi essa a compra) e manda o e-mail de acesso. Nunca encurta quem já tem mais tempo ou está sem prazo.
+- **E-mail novo no visual do app** (fundo escuro, lilás, Plus Jakarta Sans), saindo de `acesso@sistemadolarmundial.com` (domínio verificado no Resend):
+  - quem nunca entrou recebe o botão **Criar minha senha e entrar** (uso único, 72h), que abre o app logada e pede a senha;
+  - quem já usa o app recebe o aviso de liberação.
+  - Os dois avisos que a Hubla manda por compra não duplicam o e-mail.
+- **Dia 8**: o app trava com "Seu período de 7 dias acabou". Ficam abertas as aulas (inclusive as do que ela comprou), o glossário e o perfil. O botão de compra aparece quando o time colocar o link.
+- **Início**: "Seu acesso vai até 09/12"; nos 2 últimos dias, aviso em destaque.
+- **Não recebi meu acesso**: manda um botão novo pro e-mail da compra (serve de "esqueci a senha"). A tela do link mostra o e-mail com que ela vai entrar.
+- **Cadastro fecha** quando a entrega é ligada: "Primeira vez aqui?" leva pra receber o acesso no e-mail.
+- **Admin → Vendas → Entrega automática**: o que falta (chave do Resend, webhook e token da Hubla, produtos), botão "Conectar os produtos", ligar/pausar, prévia do e-mail, e-mail de teste, dias de acesso, link do fim do teste, remetente e últimas entregas.
+- **Ficha da aluna**: prazo do app e do País Oculto, com **+7 dias**, **Liberar sem prazo** e **Reenviar e-mail de acesso**.
+
 ## 2026-11-29 · Admin mais simples
 - **Menu em 5 grupos com nomes do dia a dia**:
   - Dia a dia: Início, Alunas, Pedidos de afiliação.

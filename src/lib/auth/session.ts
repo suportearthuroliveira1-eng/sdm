@@ -1,9 +1,11 @@
 import "server-only";
 import { and, eq, isNull, sql } from "drizzle-orm";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { db, schema } from "@/lib/db";
 import { canEnterApp } from "@/lib/domain/entitlements";
+import { abertaAposTeste, teveProduto } from "@/lib/domain/acesso";
 import { supabaseServer } from "@/lib/supabase/server";
 
 /**
@@ -21,7 +23,8 @@ export const getAuthUser = cache(async (): Promise<{ id: string; email: string |
 
 /**
  * Aluna da sessão, com entitlements. Liga auth_user_id no 1º login (por e-mail).
- * Sem sessão → A01. Sem SDM ativo ou desativada → A02.
+ * Sem sessão → A01. Sem SDM ou desativada → A02.
+ * Teste de 7 dias vencido: só aulas, glossário e perfil; o resto vai pro aviso (/app/fim-teste).
  */
 export const requireStudent = cache(async () => {
   const user = await getAuthUser();
@@ -43,8 +46,12 @@ export const requireStudent = cache(async () => {
   if (!student || !student.ativo) redirect("/app/a02");
 
   const ents = await db().query.entitlements.findMany({ where: eq(schema.entitlements.studentId, student.id) });
-  if (!canEnterApp(ents)) redirect("/app/a02");
+  const vencido = !canEnterApp(ents);
+  if (vencido) {
+    if (!teveProduto(ents, "sdm")) redirect("/app/a02");
+    if (!abertaAposTeste((await headers()).get("x-sdm-path"))) redirect("/app/fim-teste");
+  }
 
   await db().update(schema.students).set({ ultimoAcesso: new Date() }).where(eq(schema.students.id, student.id));
-  return { student, entitlements: ents };
+  return { student, entitlements: ents, vencido };
 });

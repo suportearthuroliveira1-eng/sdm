@@ -5,15 +5,21 @@ const id = "7f1d2c3e-4b5a-4c6d-8e9f-0a1b2c3d4e5f";
 
 describe("País Oculto", () => {
   it("só entra quem está na lista e com a área ligada", () => {
-    expect(liberadaNoOculto({ ligado: true, alunas: [id], desligados: [], convite: "", venda: VENDA_PADRAO }, id)).toBe(true);
-    expect(liberadaNoOculto({ ligado: false, alunas: [id], desligados: [], convite: "", venda: VENDA_PADRAO }, id)).toBe(false);
-    expect(liberadaNoOculto({ ligado: true, alunas: [], desligados: [], convite: "", venda: VENDA_PADRAO }, id)).toBe(false);
+    expect(liberadaNoOculto({ ligado: true, alunas: [id], desligados: [], convite: "", venda: VENDA_PADRAO, ate: {} }, id)).toBe(true);
+    expect(liberadaNoOculto({ ligado: false, alunas: [id], desligados: [], convite: "", venda: VENDA_PADRAO, ate: {} }, id)).toBe(false);
+    expect(liberadaNoOculto({ ligado: true, alunas: [], desligados: [], convite: "", venda: VENDA_PADRAO, ate: {} }, id)).toBe(false);
+  });
+  it("compra com prazo: entra até a data e depois não", () => {
+    const cfg = { ligado: true, alunas: [id], desligados: [], convite: "", venda: VENDA_PADRAO, ate: { [id]: "2026-12-09T12:00:00.000Z" } };
+    expect(liberadaNoOculto(cfg, id, false, new Date("2026-12-08T12:00:00Z"))).toBe(true);
+    expect(liberadaNoOculto(cfg, id, false, new Date("2026-12-10T12:00:00Z"))).toBe(false);
+    expect(liberadaNoOculto(cfg, id, true, new Date("2026-12-10T12:00:00Z"))).toBe(true);
   });
   it("o time sempre entra, mesmo fora da lista", () => {
-    expect(liberadaNoOculto({ ligado: false, alunas: [], desligados: [], convite: "", venda: VENDA_PADRAO }, id, true)).toBe(true);
+    expect(liberadaNoOculto({ ligado: false, alunas: [], desligados: [], convite: "", venda: VENDA_PADRAO, ate: {} }, id, true)).toBe(true);
   });
   it("países desligados somem do catálogo", () => {
-    const c = catalogoAtivo({ ligado: true, alunas: [], desligados: ["portugal"], convite: "", venda: VENDA_PADRAO });
+    const c = catalogoAtivo({ ligado: true, alunas: [], desligados: ["portugal"], convite: "", venda: VENDA_PADRAO, ate: {} });
     expect(c.some((p) => p.k === "portugal")).toBe(false);
     expect(c.length).toBe(CATALOGO_OCULTO.length - 1);
   });

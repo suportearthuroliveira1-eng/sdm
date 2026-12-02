@@ -10,9 +10,9 @@ import { marcaApp } from "@/lib/server/marca";
 export const maxDuration = 60;
 
 export default async function TabsLayout({ children }: LayoutProps<"/app">) {
-  const [{ student }, admin, fluxo, marca] = await Promise.all([requireStudent(), getAdmin(), configFluxo(), marcaApp()]);
+  const [{ student, vencido }, admin, fluxo, marca] = await Promise.all([requireStudent(), getAdmin(), configFluxo(), marcaApp()]);
   // Primeiro acesso obrigatório (Admin → Fluxo do app): sem terminar, não entra no app.
-  if (fluxo.onboardingObrigatorio && !admin) {
+  if (fluxo.onboardingObrigatorio && !admin && !vencido) {
     const falta = passoPendente(student, fluxo);
     if (falta) redirect(falta);
   }

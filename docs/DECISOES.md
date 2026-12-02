@@ -122,3 +122,16 @@
 - **Contexto**: a dona quer vender o País Oculto com prévia e escassez dentro do app.
 - **Decisão**: produto da Hubla listado em `pais_oculto.venda.hublaProdutos` libera a área (sem entitlement novo: não dá pra mexer no enum sem migration). Comprador sem conta ganha acesso `sdm` com `external_ref = 'pais-oculto'` (senão não entraria no app); reembolso tira os dois. Escassez só com vagas e prazo definidos pelo admin (regra 6: nada de número inventado).
 - **Consequência**: quando der pra migrar, o País Oculto pode virar um acesso próprio (`entitlement_product`).
+
+## ADR-026 · Entrega automática: 7 dias de acesso pela compra
+- **Contexto**: pedido do Fellipe (2026-12-02). Comprou o SDM ou o País Oculto → 7 dias de app, acesso chega no e-mail da compra e só com esse e-mail ela entra. Dia 8: o app trava, as aulas continuam (opção A da dona). Só pras compras depois de ligar.
+- **Decisão**:
+  - O prazo usa `entitlements.fim_em` do `sdm`, e o do País Oculto usa `pais_oculto.ate[id]`. Sem migration.
+  - A compra nunca encurta: quem está sem prazo continua sem prazo.
+  - O e-mail leva o link de acesso de uso único (já existia), e não mais a senha provisória: a aluna cria a senha no primeiro clique.
+  - O proxy repassa o caminho (`x-sdm-path`) e `requireStudent` manda quem venceu pra `/app/fim-teste`, menos nas telas de aula, glossário, perfil e senha.
+  - O botão "ligar" é a flag `auth_hubla_webhook`: desligada, os avisos ficam guardados sem liberar. Ligar também fecha `cadastro_aberto`.
+- **Consequência**:
+  - Quem comprou antes de ligar não recebe nada; dá pra reenviar pela ficha.
+  - O link de "continuar" do dia 8 fica vazio até o time definir (`link_pos_teste`).
+  - O plano grátis do Resend limita a 100 e-mails por dia.

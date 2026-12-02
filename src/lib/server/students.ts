@@ -6,6 +6,7 @@ import { env } from "@/lib/env";
 import { accessUrl, DEFAULT_WHATSAPP_TEMPLATE, signAccessToken, whatsappAccessMessage, ACCESS_LINK_HOURS } from "@/lib/auth/access-link";
 import type { StudentInput } from "@/lib/domain/csv";
 import type { EntitlementLike, Product } from "@/lib/domain/entitlements";
+import { DIAS_TESTE_PADRAO, fimDoTeste, novoPrazo } from "@/lib/domain/acesso";
 import { supabaseAdmin } from "@/lib/supabase/server";
 import { getSetting } from "./settings";
 import { log, errMsg } from "./log";
@@ -43,6 +44,46 @@ export async function upsertEntitlements(
       });
   }
 }
+
+/** Dias de acesso de quem compra (Admin → Entrega automática). */
+export async function diasDeTeste() {
+  const n = Number(await getSetting<number>("trial_dias", DIAS_TESTE_PADRAO));
+  return Number.isFinite(n) && n >= 1 && n <= 365 ? Math.round(n) : DIAS_TESTE_PADRAO;
+}
+
+/**
+ * Libera um produto com prazo (compra = teste de N dias). Nunca encurta o que ela já tem:
+ * sem prazo continua sem prazo. Devolve o prazo que ficou (null = sem prazo).
+ */
+export async function concederComPrazo(
+  studentId: string,
+  produto: Product,
+  origem: "manual" | "hubla" | "hotmart",
+  ate: Date,
+  externalRef?: string,
+): Promise<Date | null> {
+  const atual = await db().query.entitlements.findFirst({ where: and(eq(schema.entitlements.studentId, studentId), eq(schema.entitlements.produto, produto)) });
+  const fimEm = novoPrazo(atual ?? undefined, ate);
+  const ref = atual?.status === "active" ? (atual.externalRef ?? externalRef) : externalRef;
+  await db()
+    .insert(schema.entitlements)
+    .values({ studentId, produto, origem, status: "active", externalRef: ref, fimEm })
+    .onConflictDoUpdate({
+      target: [schema.entitlements.studentId, schema.entitlements.produto],
+      set: { status: "active", origem, externalRef: ref, fimEm, updatedAt: new Date() },
+    });
+  return fimEm;
+}
+
+/** Prazo novo pro acesso (admin: +7 dias ou sem prazo). Só mexe em acesso ativo. */
+export async function mudarPrazo(studentId: string, produto: Product, fimEm: Date | null) {
+  await db()
+    .update(schema.entitlements)
+    .set({ fimEm, updatedAt: new Date() })
+    .where(and(eq(schema.entitlements.studentId, studentId), eq(schema.entitlements.produto, produto), eq(schema.entitlements.status, "active")));
+}
+
+export { fimDoTeste };
 
 /** Cria (ou reaproveita pelo e-mail) a aluna, o usuário de auth e os acessos. */
 export async function createStudent(input: StudentInput) {

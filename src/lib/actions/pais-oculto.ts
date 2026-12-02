@@ -10,7 +10,7 @@ import { requireStudent } from "@/lib/auth/session";
 import { db, schema } from "@/lib/db";
 import { CATALOGO_OCULTO, catalogoAtivo, configOcultoSchema, type DadosOculto } from "@/lib/domain/pais-oculto";
 import { audit } from "@/lib/server/audit";
-import { adicionarAoOculto, configOculto, podeEntrarNoOculto, tirarDoOculto } from "@/lib/server/pais-oculto";
+import { adicionarAoOculto, configOculto, podeEntrarNoOculto, prazoNoOculto, tirarDoOculto } from "@/lib/server/pais-oculto";
 
 type R = { ok?: boolean; erro?: string };
 
@@ -162,6 +162,8 @@ export async function liberarOculto(_p: (R & { msg?: string }) | null, form: For
     else faltam.push(e);
   }
   await adicionarAoOculto(achadas);
+  // liberada pelo time: sem prazo (tira os 7 dias de quem veio da compra)
+  for (const id of achadas) await prazoNoOculto(id, null);
   revalidatePath("/admin/pais-oculto");
   revalidatePath("/app", "layout");
   await audit(admin.id, "oculto.liberar", { tipo: "setting", id: "pais_oculto" }, { alunas: achadas.length });

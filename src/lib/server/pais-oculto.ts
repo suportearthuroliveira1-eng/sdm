@@ -24,6 +24,7 @@ export async function configOculto(): Promise<ConfigOculto> {
     desligados: Array.isArray(o.desligados) ? o.desligados.filter((a): a is string => typeof a === "string") : [],
     convite: typeof o.convite === "string" ? o.convite : "",
     venda: venda.success ? venda.data : VENDA_PADRAO,
+    ate: o.ate && typeof o.ate === "object" ? Object.fromEntries(Object.entries(o.ate).filter(([, v]) => typeof v === "string")) : {},
   };
 }
 
@@ -49,4 +50,17 @@ export async function tirarDoOculto(id: string) {
   await db().execute(sql`update settings set value = jsonb_set(value, '{alunas}', (
       select coalesce(jsonb_agg(x), '[]'::jsonb) from jsonb_array_elements_text(coalesce(value->'alunas', '[]'::jsonb)) as t(x) where x <> ${id}
     ), true) where key = 'pais_oculto'`);
+}
+
+/**
+ * Prazo no País Oculto (compra = N dias). `null` tira o prazo (liberada pelo time, sem fim).
+ * Atômico no banco, como a lista.
+ */
+export async function prazoNoOculto(id: string, ate: Date | null) {
+  const chave = id.toLowerCase();
+  if (ate) {
+    await db().execute(sql`update settings set value = jsonb_set(value, '{ate}', coalesce(value->'ate', '{}'::jsonb) || jsonb_build_object(${chave}::text, ${ate.toISOString()}::text), true) where key = 'pais_oculto'`);
+  } else {
+    await db().execute(sql`update settings set value = jsonb_set(value, '{ate}', coalesce(value->'ate', '{}'::jsonb) - ${chave}::text, true) where key = 'pais_oculto'`);
+  }
 }

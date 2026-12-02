@@ -3,6 +3,9 @@ import { getSetting } from "@/lib/server/settings";
 import { log } from "@/lib/server/log";
 import { segredo } from "@/lib/server/segredos";
 
+/** Remetente padrão: domínio verificado no Resend (2026-12-02). Admin → Entrega automática troca. */
+export const REMETENTE_PADRAO = "SDM Sistema Dólar Mundial <acesso@sistemadolarmundial.com>";
+
 /** E-mail transacional pelo Resend (chave em Admin → Chaves). Sem chave: não envia e avisa. */
 export async function emailConfigurado() {
   return Boolean(await segredo("RESEND_API_KEY"));
@@ -11,7 +14,7 @@ export async function emailConfigurado() {
 export async function enviarEmail(m: { para: string; assunto: string; html: string; texto: string }): Promise<{ ok: boolean; erro?: string }> {
   const chave = await segredo("RESEND_API_KEY");
   if (!chave) return { ok: false, erro: "e-mail não configurado (Admin → Chaves → Resend)" };
-  const de = (await getSetting<string | null>("email_remetente", null)) || "SDM <onboarding@resend.dev>";
+  const de = (await getSetting<string | null>("email_remetente", null)) || REMETENTE_PADRAO;
   try {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
