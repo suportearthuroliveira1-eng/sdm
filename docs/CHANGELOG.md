@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-02 · Exportar as aulas pra outra área de membros
+- Admin → **Aulas no app** → botão **Exportar tudo** (`/admin/aulas/exportar`, papéis admin e conteúdo): baixa `sdm-aulas-AAAA-MM-DD.zip`.
+- **O que vem no ZIP**: `aulas.csv` (ordem do app, trilha, título, objetivo, tarefa, link do vídeo, capa, materiais, roteiro), `trilhas.csv`, `videos.csv` (aula + link), `glossario.csv`, `gravacao-aulas-v7.csv` (130 aulas e o que já foi gravado), `conteudo.json` (tudo junto), `imagens/trilhas` e `imagens/aulas` (capas e banners enviados pelo admin, com o nome da trilha/aula) e `LEIA-ME.txt`.
+- **Vídeos**: o app só guarda o link de cada aula (YouTube, Vimeo, Panda, Bunny, Drive, .mp4); o arquivo do vídeo fica na plataforma onde foi enviado, então o ZIP leva os links.
+- CSV com `;` e BOM (abre direto no Excel em português); célula que começaria fórmula ganha apóstrofo. ZIP sem dependência nova (`src/lib/domain/zip.ts`, sem compressão), em streaming, uma imagem por vez. Cada exportação fica na auditoria (`aulas.exportar`).
+- Testado com o conteúdo do repositório (19 trilhas, 117 aulas) e `unzip -t`; **não** testado em produção (o container não tem login de admin).
+
 ## 2026-11-29 · Admin mais simples
 - **Menu em 5 grupos com nomes do dia a dia**:
   - Dia a dia: Início, Alunas, Pedidos de afiliação.
