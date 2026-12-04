@@ -1,6 +1,6 @@
 # Estado do projeto
 
-> Foto atual (reescrita a cada tarefa). Última atualização: **2026-12-02 (25ª tarefa: entrega automática Hubla → e-mail com 7 dias de acesso; ADR-026)** · branch `claude/intelligent-bohr-54teds`.
+> Foto atual (reescrita a cada tarefa). Última atualização: **2026-12-04 (26ª tarefa: PWA completo; instalar em 1 toque, splash, atalhos, offline, versão nova)** · branch `claude/intelligent-bohr-54teds`.
 
 ## Fase atual
 **O app segue `docs/App_SDM_Fluxo_Ideal.pdf`** (dois caminhos + divulgação). **IA ligada em produção** (chave da OpenAI em Admin → Chaves e variáveis, tabela `app_secrets`). Quase tudo do app é configurável no admin, sem deploy: perguntas do diagnóstico e regras de decisão, regras do primeiro acesso, textos, IA (modelos, limites, regras base, Professora, prompt de cada agente com versões).
@@ -18,6 +18,16 @@
 | Perfil (U1–U6) | ✓ dados, meu caminho (somar/trocar/refazer diagnóstico), acessos, ajuda, trocar senha · ✗ editar dados, contas, avisos |
 | Admin | ✓ + Pedidos de afiliação, Kit do SDM, ficha da aluna com **Zerar a aluna**, **Personalizar**: Fluxo e textos, Diagnóstico e decisão, Inteligência artificial (AD04), Aparência, Chaves e variáveis · **Aulas e trilhas** (AD05: criar, mover, capa e banner), **País Oculto** (quem tem acesso, países, convite), **Marca** (foto da Amanda, ícone), **Time do admin**, nova aluna com senha provisória · ✗ AD06, AD07, AD09, AD12, AD13 |
 | Movimento / retorno ao toque | ✓ passos do produto (Passo X de N, trilha clicável, anterior/próxima, painel com Continuar e fases), barra de progresso no clique, esqueleto de carregamento, fade de tela, botões que afundam, spinners em formulários, toasts |
+
+## PWA (2026-12-04)
+- Arquivos:
+  - `public/sw.js` (v2: cache dos arquivos do app, offline, versão nova por SKIP_WAITING, push);
+  - `src/components/pwa/` (`pwa.tsx` registra e avisa, `convite.tsx` convite e passos, `estado.ts` aparelho/navegador/convite);
+  - `src/app/manifest.ts` (atalhos, prints, categorias);
+  - `public/splash` + `src/lib/domain/splash.json` (abertura no iPhone);
+  - `public/screenshots`.
+- A tela de abertura usa o ícone padrão. Se trocar o ícone em Admin → Marca, ela continua com o padrão até gerar de novo (`node scripts/gerar-splash.mjs`).
+- Notificações (push): o service worker já mostra. Falta o botão de ativar e as chaves VAPID.
 
 ## Entrega automática (2026-12-02)
 - Compra na Hubla (SDM ou País Oculto) → conta + 7 dias de app (e de País Oculto) + e-mail com botão de uso único pra criar a senha. Dia 8: `/app/fim-teste`, só aulas/glossário/perfil abertos.

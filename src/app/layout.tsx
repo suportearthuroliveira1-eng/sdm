@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import { SwRegister } from "@/components/pwa/sw-register";
+import { Pwa } from "@/components/pwa/pwa";
 import { NavProgress } from "@/components/ux/nav-progress";
 import { Toaster } from "@/components/ux/toaster";
 import { cssDoTema } from "@/lib/domain/tema";
 import { temaApp } from "@/lib/server/config-app";
 import { marcaApp } from "@/lib/server/marca";
+import splash from "@/lib/domain/splash.json";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -19,7 +20,9 @@ const METADATA_BASE: Metadata = {
   title: { default: "SDM", template: "%s · SDM" },
   description: "Sistema Dólar Mundial · área da aluna",
   applicationName: "SDM",
-  appleWebApp: { capable: true, title: "SDM", statusBarStyle: "black-translucent" },
+  // tela de abertura no iPhone (uma por tamanho de tela; geradas em public/splash)
+  appleWebApp: { capable: true, title: "SDM", statusBarStyle: "black-translucent", startupImage: splash },
+  formatDetection: { telephone: false },
   icons: {
     icon: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
     apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
@@ -50,7 +53,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <NavProgress />
         {children}
         <Toaster />
-        <SwRegister />
+        <Pwa />
       </body>
     </html>
   );

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { TabIcons } from "./icons";
+import { ConviteInstalar } from "@/components/pwa/convite";
 
 export const TABS = [
   { href: "/app", id: "I01", label: "Início", icon: TabIcons.inicio },
@@ -122,6 +123,7 @@ export function AppShell({ nome, isAdmin, marca = {}, children }: { nome: string
             ))}
           </nav>
         ) : null}
+        {raiz ? <ConviteInstalar /> : null}
       </div>
     </div>
   );

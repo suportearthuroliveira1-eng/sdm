@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-04 · App instalável de verdade (PWA)
+- **Convite de instalar** embaixo da tela do app (só no celular, pra quem ainda não instalou; "Agora não" esconde por 4 dias):
+  - Android com Chrome: instala com 1 toque.
+  - iPhone: abre os passos com o desenho do botão Compartilhar.
+  - Dentro do Instagram/Facebook/TikTok: explica como abrir no navegador e copia o link.
+- **Tela "Instalar no celular" (A03)** com os mesmos passos desenhados, detecção do celular e do navegador, e "já está instalado" quando aberta pelo ícone.
+- **Tela de abertura no iPhone** (11 tamanhos, em `public/splash`), **atalhos no ícone** (próximo passo, aulas, Professora, produtos) e **prints na hora de instalar** no Android (`public/screenshots`).
+- **Service worker v2**:
+  - os arquivos do app abrem do cache, com navigation preload;
+  - ícones, telas de abertura e imagens são atualizados por trás;
+  - nada da aluna fica guardado no aparelho.
+- **Sem internet**: aviso no topo quando cai e tela própria que abre o app sozinha quando volta.
+- **Versão nova**: aviso "Tem novidade no app · Atualizar" (ela escolhe a hora). Confere sozinho de hora em hora e quando ela volta pro app.
+- **Instalou**: abrir pelo ícone marca "Instalou" na ficha da aluna e o "Agora faça" da aula 0.1, sem precisar tocar em "Já instalei".
+- **Cara de app**: sem o "elástico" de rolagem, sem atraso de toque e sem o menu de copiar em botões quando aberto pelo ícone.
+
 ## 2026-12-02 · Entrega automática do acesso (Hubla → e-mail, 7 dias)
 - **Compra na Hubla (SDM ou País Oculto)**: cria a conta, libera o app por 7 dias (o País Oculto também, se foi essa a compra) e manda o e-mail de acesso. Nunca encurta quem já tem mais tempo ou está sem prazo.
 - **E-mail novo no visual do app** (fundo escuro, lilás, Plus Jakarta Sans), saindo de `acesso@sistemadolarmundial.com` (domínio verificado no Resend):

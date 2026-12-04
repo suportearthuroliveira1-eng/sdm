@@ -361,3 +361,21 @@ body {
   .nav-progress.is-on > div { width: 60%; }
   * { transition-duration: 0ms !important; }
 }
+
+/* ===== PWA: convite de instalar, versão nova e cara de app instalado ===== */
+.sobe { animation: sobe 380ms cubic-bezier(0.2, 0.9, 0.3, 1.05) both; }
+@keyframes sobe { from { opacity: 0; transform: translateY(24px); } }
+.desce { animation: desce 1.1s ease-in-out infinite; }
+@keyframes desce { 50% { transform: translateY(6px); } }
+
+/* sem atraso de toque duplo nos botões e links */
+a, button, [role="button"], input, select, textarea, label { touch-action: manipulation; }
+
+/* aberto pelo ícone: sem o "elástico" que mostra o fundo, sem menu de copiar em botões e imagens */
+@media (display-mode: standalone) {
+  html, body { overscroll-behavior-y: none; }
+  button, nav a, [role="tab"], img { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sobe, .desce { animation: none; }
+}

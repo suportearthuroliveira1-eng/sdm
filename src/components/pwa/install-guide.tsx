@@ -1,60 +1,43 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
+import { toast } from "@/components/ux/toaster";
+import { ListaPassos, passosInstalar } from "./convite";
+import { aparelho, assinar, estaInstalado, lerConvite, navegador, type Aparelho, type Navegador } from "./estado";
 
-type BIPEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
-type Dev = "iphone" | "android";
+const nada = () => () => {};
+const NOME: Record<"iphone" | "android", string> = { iphone: "iPhone", android: "Android" };
 
-const noop = () => () => {};
-function detect(): Dev | null {
-  const ua = navigator.userAgent;
-  if (/iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return "iphone";
-  if (/android/i.test(ua)) return "android";
-  return null;
-}
-
-// Passos copiados do protótipo (A03).
-const STEPS: Record<Dev, string[]> = {
-  iphone: [
-    "Abra este link no Safari.",
-    "Toque no botão Compartilhar (o quadrado com a seta pra cima).",
-    "Role e toque em \"Adicionar à Tela de Início\".",
-    "Toque em \"Adicionar\".",
-    "Abra o SDM pelo ícone novo e entre com seu e-mail.",
-  ],
-  android: [
-    "Abra este link no Chrome.",
-    "Toque nos 3 pontinhos no canto de cima.",
-    "Toque em \"Instalar app\" ou \"Adicionar à tela inicial\".",
-    "Confirme.",
-    "Abra o SDM pelo ícone novo.",
-  ],
-};
-const NOME: Record<Dev, string> = { iphone: "iPhone", android: "Android" };
-
+/**
+ * A03 · instalar. Detecta o celular e o navegador: Android com Chrome instala com 1 toque;
+ * iPhone mostra os passos com o desenho do botão; dentro do Instagram/Facebook explica como abrir no navegador.
+ */
 export function InstallGuide() {
   const router = useRouter();
-  const detected = useSyncExternalStore(noop, detect, () => null);
-  const [choice, setChoice] = useState<Dev | null>(null);
-  const dev: Dev = choice ?? detected ?? "iphone";
-  const [evt, setEvt] = useState<BIPEvent | null>(null);
+  const convite = useSyncExternalStore(assinar, lerConvite, () => null);
+  const amb = useSyncExternalStore(nada, () => `${aparelho()}|${navegador()}|${estaInstalado() ? 1 : 0}`, () => "iphone|safari|0");
+  const [apDetectado, nav, inst] = amb.split("|") as [Aparelho, Navegador, string];
+  const [escolha, setEscolha] = useState<"iphone" | "android" | null>(null);
+  const ap: "iphone" | "android" = escolha ?? (apDetectado === "android" ? "android" : "iphone");
+  // escolheu outro celular (ex.: vendo no computador): mostra o caminho do navegador padrão dele
+  const navDoPasso: Navegador = escolha && escolha !== apDetectado ? (escolha === "iphone" ? "safari" : "chrome") : nav;
   const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    const onPrompt = (e: Event) => {
-      e.preventDefault();
-      setEvt(e as BIPEvent);
-    };
-    window.addEventListener("beforeinstallprompt", onPrompt);
-    return () => window.removeEventListener("beforeinstallprompt", onPrompt);
-  }, []);
 
   const instalei = async () => {
     setBusy(true);
     const r = await fetch("/api/app/installed", { method: "POST" }).catch(() => null);
     router.push(r?.ok ? "/app" : "/app/a01");
   };
+
+  if (inst === "1") {
+    return (
+      <>
+        <div className="good">O SDM já está instalado: você abriu pelo ícone. Pode seguir.</div>
+        <button type="button" className="b1" onClick={instalei} disabled={busy}>Continuar</button>
+      </>
+    );
+  }
 
   return (
     <>
@@ -64,39 +47,57 @@ export function InstallGuide() {
             key={d}
             type="button"
             role="radio"
-            aria-checked={dev === d}
-            onClick={() => setChoice(d)}
-            className={`min-h-11 cursor-pointer rounded-[22px] border px-3.5 text-sm text-text ${dev === d ? "border-accent bg-sel font-bold" : "border-line-2 bg-surface"}`}
+            aria-checked={ap === d}
+            onClick={() => setEscolha(d)}
+            className={`min-h-11 cursor-pointer rounded-[22px] border px-3.5 text-sm text-text ${ap === d ? "border-accent bg-sel font-bold" : "border-line-2 bg-surface"}`}
           >
             {NOME[d]}
           </button>
         ))}
       </div>
 
-      {evt ? (
+      {convite && ap === "android" ? (
+        <button
+          type="button"
+          className="b1"
+          onClick={async () => {
+            await convite.prompt();
+            if ((await convite.userChoice).outcome === "accepted") {
+              toast("Instalado");
+              await instalei();
+            }
+          }}
+        >
+          Instalar agora (1 toque)
+        </button>
+      ) : null}
+
+      {navDoPasso === "dentro-de-app" ? (
+        <div className="warn">Você abriu o link de dentro do Instagram, Facebook ou TikTok. Daí não dá pra instalar: siga os passos pra abrir no navegador.</div>
+      ) : null}
+
+      <ListaPassos passos={passosInstalar(ap, navDoPasso)} />
+
+      {navDoPasso === "dentro-de-app" ? (
         <button
           type="button"
           className="b2"
           onClick={async () => {
-            await evt.prompt();
-            if ((await evt.userChoice).outcome === "accepted") await instalei();
-            setEvt(null);
+            try {
+              await navigator.clipboard.writeText(`${location.origin}/app`);
+              toast("Link copiado. Cole no navegador.");
+            } catch {
+              toast(`${location.origin}/app`);
+            }
           }}
         >
-          Instalar agora
+          Copiar o link do SDM
         </button>
+      ) : ap === "iphone" && navDoPasso !== "safari" ? (
+        <div className="warn">No iPhone, o jeito mais fácil é pelo Safari (a bússola azul).</div>
       ) : null}
 
-      <ol className="m-0 flex list-none flex-col gap-3.5 p-0" aria-label={`Passos no ${NOME[dev]}`}>
-        {STEPS[dev].map((t, i) => (
-          <li key={t} className="cd flex-row items-center gap-3">
-            <span className="dot bg-sel text-accent-2" aria-hidden>{i + 1}</span>
-            <span className="tx">{t}</span>
-          </li>
-        ))}
-      </ol>
-      {dev === "iphone" ? <div className="warn">No iPhone, use o Safari (a bússola azul) pra instalar.</div> : null}
-      <button type="button" className="b1" onClick={instalei} disabled={busy}>Já instalei</button>
+      <button type="button" className={convite && ap === "android" ? "b2" : "b1"} onClick={instalei} disabled={busy}>Já instalei</button>
     </>
   );
 }
