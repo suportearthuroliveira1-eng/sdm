@@ -22,11 +22,14 @@ export function AtivarEntrega({ ligado, pronto, cadastroAberto }: { ligado: bool
       <span className={`text-base font-bold ${ligado ? "text-ok-text" : ""}`}>{ligado ? "Ligada: as compras novas recebem o acesso sozinhas" : "Desligada: as compras ficam guardadas, sem liberar nem mandar e-mail"}</span>
       <span className="text-sm text-muted">
         {ligado
-          ? cadastroAberto ? "Atenção: o cadastro aberto está ligado (qualquer pessoa cria conta). Pause e ligue de novo pra fechar." : "Cadastro fechado: só entra quem comprou."
+          ? cadastroAberto ? "Atenção: o cadastro aberto está ligado (qualquer pessoa cria conta sem comprar)." : "Cadastro fechado: só entra quem comprou."
           : "Ao ligar, o cadastro aberto fecha: só entra no app quem comprou."}
       </span>
       {ligado ? (
-        <button type="button" className="ab2 self-start" disabled={pend} onClick={() => mudar(false)}>{pend ? "Pausando..." : "Pausar a entrega"}</button>
+        <div className="flex flex-wrap gap-2">
+          {cadastroAberto ? <button type="button" className="ab1" disabled={pend} onClick={() => mudar(true)}>{pend ? "Fechando..." : "Fechar o cadastro (só entra quem comprou)"}</button> : null}
+          <button type="button" className="ab2" disabled={pend} onClick={() => mudar(false)}>{pend ? "Pausando..." : "Pausar a entrega"}</button>
+        </div>
       ) : (
         <button type="button" className="ab1 self-start" disabled={pend || !pronto} onClick={() => mudar(true)}>{pend ? "Ligando..." : "Ligar a entrega automática"}</button>
       )}
